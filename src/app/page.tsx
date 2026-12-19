@@ -215,7 +215,7 @@ export default function HomePage() {
         <Reveal>
           <SectionHead eyebrow={security.eyebrow} title={security.title} text={security.text} center />
         </Reveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {security.items.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.08}>
               <div className="card-s h-full p-7">
@@ -250,7 +250,7 @@ export default function HomePage() {
                   }
                 >
                   {plan.highlight && (
-                    <span className="fl-chip absolute -top-3 left-7 bg-brand-gold text-brand-ink">Beliebt</span>
+                    <span className="fl-chip absolute -top-3 left-7 bg-brand-gold text-brand-ink">Für Teams</span>
                   )}
                   <p className={plan.highlight ? "text-sm text-white/70" : "text-sm text-brand-ink/55"}>{plan.for}</p>
                   <h3 className="mt-1 text-xl font-bold">{plan.name}</h3>

@@ -2,8 +2,8 @@ import type { ViewName } from "@/components/mockups/FinlyUI";
 
 /**
  * Every Finly feature with its own page under /funktionen/<slug>.
- * Sources: the live Finly app (modules, analysis steps, customer file), the old finly.ch and its changelog.
- * Only features that exist today. Planned work belongs on the roadmap (src/content/pages.ts).
+ * Sources: the live Finly app (modules, analysis steps, customer file). No texts from the old website.
+ * Only features that exist today. Anything in development carries a `status` and is on the roadmap (src/content/pages.ts).
  */
 export interface Feature {
   slug: string;
@@ -17,6 +17,8 @@ export interface Feature {
   explorer?: boolean;
   /** Show the animated AI demo (Claude records an application). */
   demo?: boolean;
+  /** Visible label for parts that are not available yet, e.g. "In Entwicklung". */
+  status?: string;
   points: { title: string; text: string }[];
   example: { title: string; steps: string[] };
 }
@@ -153,7 +155,7 @@ export const features: Feature[] = [
     view: "tender",
     points: [
       { title: "Daten aus der Analyse", text: "Fahrzeug, Lenker und Deckungswunsch sind schon erfasst." },
-      { title: "Offerten vergleichen", text: "Prämie und Selbstbehalt nebeneinander, die beste Offerte markiert." },
+      { title: "Offerten vergleichen", text: "Prämie und Selbstbehalt nebeneinander, die günstigste Offerte markiert." },
       { title: "Weiter zum Antrag", text: "Aus der gewählten Offerte wird der Antrag." },
     ],
     example: {
@@ -266,12 +268,13 @@ export const features: Feature[] = [
     icon: "BarChart3",
     group: "Verwalten",
     title: "Reporting und FINMA",
-    short: "Auswertungen zu Kunden, Policen und Courtagen, auch für das jährliche FINMA-Reporting.",
+    status: "FINMA-Reporting in Entwicklung",
+    short: "Auswertungen zu Kunden, Policen und Courtagen. Das FINMA-Reporting ist in Entwicklung.",
     intro:
-      "Finly wertet aus, was ohnehin im System steht: Kunden, Mandate, Policen nach Sparte und Courtagen. So hast du die Zahlen für das FINMA-Reporting bereit, statt sie jedes Jahr zusammenzusuchen.",
+      "Finly wertet aus, was ohnehin im System steht: Kunden, Mandate, Policen nach Sparte und Courtagen. Das FINMA-Reporting, also die Zahlen für die jährliche Meldung, ist in Entwicklung.",
     view: "reporting",
     points: [
-      { title: "FINMA-Reporting", text: "Die Zahlen für die jährliche Meldung als Versicherungsvermittler aus deinen Daten in Finly." },
+      { title: "FINMA-Reporting (in Entwicklung)", text: "Geplant: die Zahlen für die jährliche Meldung als Versicherungsvermittler aus deinen Daten in Finly." },
       { title: "Nach Sparte und Versicherer", text: "Policen und Volumen nach Sparte und Anbieter ausgewertet." },
       { title: "Pro Berater und Team", text: "Wie entwickeln sich Abschlüsse und Courtagen im Team?" },
     ],
@@ -280,7 +283,7 @@ export const features: Feature[] = [
       steps: [
         "Im Januar öffnest du das Reporting für das Vorjahr.",
         "Policen, Mandate und Courtagen sind nach Sparte gruppiert.",
-        "Die Zahlen übernimmst du für das FINMA-Reporting.",
+        "Sobald das FINMA-Reporting verfügbar ist, kommen die Zahlen für die Meldung direkt aus Finly.",
       ],
     },
   },
@@ -378,7 +381,7 @@ export function relatedFeatures(feature: Feature) {
 export const featuresMeta = {
   title: "Funktionen",
   description:
-    "Alle Funktionen von Finly im Überblick: Bedarfsanalyse, Kundendossier, Leads, Mandate, Ausschreibungen, Policen, Courtagen, FINMA-Reporting, Aufgaben, Dokumente und Teams.",
+    "Alle Funktionen von Finly im Überblick: Bedarfsanalyse, Kundendossier, Leads, Mandate, Ausschreibungen, Policen, Courtagen, Reporting, Aufgaben, Dokumente und Teams.",
 };
 
 export const featuresHero = {

@@ -1,5 +1,5 @@
 /**
- * Company, contact and navigation data for finly.ch.
+ * Company, contact and navigation data for the Finly website.
  * Finly is operated by Finpath GmbH (decision Fynn, 19.12.2026).
  */
 export const company = {
@@ -15,11 +15,10 @@ export const company = {
   /** TODO(Fynn): Eigene Finly-Adresse? Bis dahin landen Anfragen bei Finpath. */
   email: "info@finpath.ch",
   linkedin: "https://www.linkedin.com/company/finpath-gmbh/",
-  youtube: "https://www.youtube.com/@Finly-25",
 } as const;
 
 export const links = {
-  app: "https://app.finly.ch/",
+  app: "https://app.finpath.ch/",
   demo: `mailto:${company.email}?subject=${encodeURIComponent("Finly: Demo anfragen")}`,
   offer: `mailto:${company.email}?subject=${encodeURIComponent("Finly: Offerte für unser Büro")}`,
   feedback: `mailto:${company.email}?subject=${encodeURIComponent("Finly: Wunsch für die Roadmap")}`,
@@ -29,7 +28,6 @@ export const links = {
 
 export const mainNav = [
   { label: "Funktionen", href: "/funktionen" },
-  { label: "Vergleich", href: "/vergleich" },
   { label: "Preise", href: "/#preise" },
   { label: "Roadmap", href: "/roadmap" },
   { label: "Partner", href: "/partner" },
@@ -43,7 +41,6 @@ export const footer = {
       links: [
         { label: "Alle Funktionen", href: "/funktionen" },
         { label: "Bedarfsanalyse", href: "/funktionen/bedarfsanalyse" },
-        { label: "Vergleich", href: "/vergleich" },
         { label: "Preise", href: "/#preise" },
         { label: "Roadmap", href: "/roadmap" },
       ],
@@ -63,14 +60,13 @@ export const footer = {
       title: "Folge uns",
       links: [
         { label: "LinkedIn", href: company.linkedin },
-        { label: "YouTube", href: company.youtube },
         { label: "Finpath", href: links.finpath },
       ],
     },
   ],
   legal: [
     { label: "Impressum", href: "/impressum" },
-    { label: "Datenschutz", href: "/datenschutz" },
+    { label: "Datenschutz", href: "https://www.finpath.ch/datenschutz" },
     { label: "AGB", href: "/agb" },
   ],
 };

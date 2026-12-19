@@ -26,7 +26,7 @@ export function AiDemo({ className }: { className?: string }) {
           <span className="h-2.5 w-2.5 rounded-full bg-[#f0868b]" />
           <span className="h-2.5 w-2.5 rounded-full bg-brand-gold" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#8fd19e]" />
-          <span className="ml-3 rounded-md bg-white px-3 py-0.5 text-[11px] text-finly-navy/50">app.finly.ch</span>
+          <span className="ml-3 rounded-md bg-white px-3 py-0.5 text-[11px] text-finly-navy/50">app.finpath.ch</span>
           <span className="ml-auto flex items-center gap-1.5 text-[10px] font-semibold text-[#c2424a]">
             <span className="fl-pulse h-2 w-2 rounded-full bg-[#e5484d]" /> Aufnahme
           </span>

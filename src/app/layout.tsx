@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     template: `%s – ${site.name}`,
   },
   description: site.description,
+  // Shared only with selected prospects until Fynn approves the public launch (rule 19.12.2026).
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   openGraph: {
     siteName: site.name,
     locale: site.locale,

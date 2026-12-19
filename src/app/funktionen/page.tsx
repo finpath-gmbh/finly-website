@@ -55,6 +55,11 @@ export default function FunktionenPage() {
                             </span>
                             <h3 className="text-xl font-semibold">{f.title}</h3>
                           </div>
+                          {f.status && (
+                            <span className="mt-3 w-fit rounded-full bg-brand-gold-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+                              {f.status}
+                            </span>
+                          )}
                           <p className="mt-3 flex-1 text-brand-ink/70">{f.short}</p>
                           <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-purple">
                             Mehr erfahren
@@ -81,8 +86,8 @@ export default function FunktionenPage() {
             <SmartLink href={links.demo} className="btn-primary">
               Demo anfragen <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </SmartLink>
-            <Link href="/vergleich" className="btn-secondary">
-              Finly im Vergleich
+            <Link href="/roadmap" className="btn-secondary">
+              Zur Roadmap
             </Link>
           </div>
         </div>

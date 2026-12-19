@@ -46,6 +46,11 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
               </span>
               <p className="eyebrow mt-6">{feature.group}</p>
               <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">{feature.title}</h1>
+              {feature.status && (
+                <span className="mt-4 inline-block rounded-full bg-brand-gold-soft px-3 py-1 text-sm font-semibold text-brand-ink">
+                  {feature.status}
+                </span>
+              )}
               <p className="lead mt-5 max-w-2xl">{feature.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <SmartLink href={links.demo} className="btn-primary">

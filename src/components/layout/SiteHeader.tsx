@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useId, useState, useSyncExternalStore } from "react";
@@ -9,7 +8,7 @@ import { Menu, X } from "lucide-react";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { cn } from "@/lib/cn";
 import { links, mainNav } from "@/content/site";
-import wordmark from "../../../public/images/brand/finly-wordmark.png";
+import { Wordmark } from "@/components/brand/Wordmark";
 
 function subscribeToScroll(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -33,8 +32,8 @@ export function SiteHeader() {
       )}
     >
       <div className="container-fp flex h-20 items-center gap-4">
-        <Link href="/" className="shrink-0" aria-label="Finly – zur Startseite">
-          <Image src={wordmark} alt="Finly" loading="eager" className="h-9 w-auto sm:h-10" />
+        <Link href="/" className="shrink-0" aria-label="Finly – eine Lösung der Finpath GmbH, zur Startseite">
+          <Wordmark />
         </Link>
         <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Hauptnavigation">
           {mainNav.map((item) => (

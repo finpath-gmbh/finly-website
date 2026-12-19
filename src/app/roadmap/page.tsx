@@ -18,15 +18,14 @@ export default function RoadmapPage() {
         <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <h2 className="flex items-center gap-3 text-2xl font-bold">
-              <CheckCircle2 className="h-6 w-6 text-brand-purple" aria-hidden="true" /> Bereits umgesetzt
+              <CheckCircle2 className="h-6 w-6 text-brand-purple" aria-hidden="true" /> Heute verfügbar
             </h2>
             <ol className="relative mt-8 space-y-6 border-l-2 border-dashed border-brand-purple/20 pl-8">
               {r.done.map((item, i) => (
                 <li key={item.title} className="relative">
                   <span className="absolute top-1.5 -left-[2.4rem] h-4 w-4 rounded-full border-4 border-white bg-brand-purple ring-2 ring-brand-purple/20" />
                   <Reveal delay={i * 0.03}>
-                    <p className="text-sm font-semibold text-brand-gold">{item.date}</p>
-                    <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
+                    <h3 className="text-lg font-semibold">{item.title}</h3>
                     <p className="mt-1 text-brand-ink/65">{item.text}</p>
                   </Reveal>
                 </li>
@@ -78,7 +77,7 @@ export default function RoadmapPage() {
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">Dir fehlt etwas?</h2>
             <p className="mt-3 max-w-2xl text-brand-ink/70">
-              Die meisten Neuerungen kommen aus Wünschen unserer Nutzer. Sag uns, was dir im Alltag fehlt.
+              Viele Neuerungen entstehen aus dem Alltag in der Beratung. Sag uns, was dir fehlt.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

@@ -1,6 +1,6 @@
 /**
- * All texts of the finly.ch home page.
- * Facts come from the old finly.ch (features, prices, changelog) and from Finpath.
+ * All texts of the Finly home page.
+ * Facts come from the Finly app and from Finpath. No texts or images from the old website (rule Fynn 19.12.2026).
  * Never invent figures, customers or testimonials here. Missing facts stay a visible TODO.
  */
 
@@ -17,7 +17,7 @@ export const hero = {
   text: "Finly begleitet dich durch den ganzen Beratungsprozess: vom ersten Lead über die Bedarfsanalyse und das Mandat bis zur Police und zur Abrechnung. Du erfasst alles einmal, und es steht überall dort, wo du es brauchst.",
   primary: { label: "Demo anfragen" },
   secondary: { label: "Zur App" },
-  badges: ["Anbieter aus der Schweiz", "Täglich im Einsatz bei Finpath", "Persönlicher Support"],
+  badges: ["Eine Lösung der Finpath GmbH", "Täglich im Einsatz bei Finpath", "Persönlicher Support"],
 };
 
 export const values = [
@@ -81,7 +81,7 @@ export const journey = {
     { icon: "Send", title: "Ausschreibung", text: "Aus den Analysedaten eine Ausschreibung erstellen, zum Beispiel für die Motorfahrzeugversicherung." },
     { icon: "FileSignature", title: "Antrag", text: "Offerten, Anträge und Policen verknüpft, mit KI-Unterstützung im Antragsmanagement." },
     { icon: "ShieldCheck", title: "Police", text: "Policen mit Versicherer, Prämie und Dokumenten direkt beim Kunden." },
-    { icon: "Receipt", title: "Abrechnung", text: "Courtagen pro Berater aufteilen, Honorare per QR-Rechnung abrechnen, alles fürs FINMA-Reporting bereit." },
+    { icon: "Receipt", title: "Abrechnung", text: "Courtagen pro Berater aufteilen, Honorare per QR-Rechnung abrechnen. FINMA-Reporting in Entwicklung." },
   ],
 };
 
@@ -119,7 +119,7 @@ export const features = {
     {
       icon: "BarChart3",
       title: "Reporting und FINMA",
-      text: "Auswertungen nach Sparte, Versicherer und Berater, mit den Zahlen für das FINMA-Reporting.",
+      text: "Auswertungen nach Sparte, Versicherer und Berater. Das FINMA-Reporting ist in Entwicklung.",
     },
   ],
 };
@@ -144,24 +144,29 @@ export const practice = {
 
 export const security = {
   eyebrow: "Datenschutz & Sicherheit",
-  title: "Deine Kundendaten in guten Händen",
-  text: "Finanzdaten sind sensibel. Finly ist so gebaut, dass du jederzeit weisst, wer was sieht und bearbeitet.",
+  title: "So geht Finly mit Kundendaten um",
+  text: "Finanzdaten sind sensibel. Mit Rollen und Berechtigungen legst du fest, wer was sieht und bearbeitet.",
   items: [
     {
       icon: "Lock",
       title: "Rollen und Berechtigungen",
-      text: "Ein Arbeitsbereich pro Büro, Teams und Rollen. Der Innendienst arbeitet mit, ohne alles ändern zu können.",
+      text: "Jedes Büro verwaltet seine Daten in einem eigenen Arbeitsbereich, mit Teams und Rollen. Der Innendienst arbeitet mit, ohne alles ändern zu können.",
+    },
+    {
+      icon: "ShieldCheck",
+      title: "Deine Daten bleiben deine",
+      text: "Die Finpath GmbH nutzt die Daten in deinem Arbeitsbereich nicht für eigene Zwecke. Einsicht nimmt sie nur, soweit es für Betrieb und IT-Support nötig ist.",
     },
     {
       icon: "Server",
       title: "Datenstandort",
-      // TODO(Fynn): Serverstandort EU von Afraz bestätigen lassen. Nie «Daten bleiben in der Schweiz» schreiben.
-      text: "Finly läuft auf Servern in der EU, verschlüsselt übertragen und täglich gesichert. TODO: Serverstandort EU und Sicherung bestätigen.",
+      // TODO(Fynn): Serverstandort, Verschlüsselung und Sicherung von Afraz bestätigen lassen (mit Beleg). Keine absoluten Aussagen.
+      text: "Finly läuft auf Servern in der EU. Details zu Bearbeitungsorten findest du in der Datenschutzerklärung der Finpath GmbH. TODO: Serverstandort bestätigen.",
     },
     {
       icon: "BadgeCheck",
-      title: "Schweizer Anbieter",
-      text: "Finly gehört zur Finpath GmbH in Glattbrugg. Support von Leuten, die den Schweizer Beratungsmarkt kennen.",
+      title: "Finpath GmbH als Ansprechpartnerin",
+      text: "Finly ist eine Lösung der Finpath GmbH in Glattbrugg. Support von Leuten, die den Schweizer Beratungsmarkt kennen.",
     },
   ],
 };
@@ -205,7 +210,7 @@ export const pricing = {
     text: "Hier unterstützen wir dich mit dem, was bei Finpath selbst täglich läuft. Preis auf Anfrage.",
     items: [
       { icon: "Send", title: "Datenübernahme", text: "Über Standard-Exporte inklusive. Manueller Umzug nach Aufwand." },
-      { icon: "Sparkles", title: "KI-Einrichtung", text: "Claude datenschutzkonform eingerichtet, mit allen Anweisungen als Lernpaket." },
+      { icon: "Sparkles", title: "KI-Einrichtung", text: "Claude für dein Büro eingerichtet, mit Datenschutz-Weisung und allen Anweisungen als Lernpaket." },
       { icon: "Megaphone", title: "Marketing as a Service", text: "Website, Inhalte und Kampagnen für dein Büro." },
       { icon: "Headset", title: "Innendienst auf Abruf", text: "Unterstützung bei Anträgen und Administration." },
     ],
@@ -233,7 +238,7 @@ export const faq = {
     },
     {
       q: "Brauche ich eine Installation?",
-      a: "Nein. Finly läuft im Browser auf Computer, Tablet und Handy. Du meldest dich unter app.finly.ch an.",
+      a: "Nein. Finly läuft im Browser auf Computer, Tablet und Handy. Du meldest dich unter app.finpath.ch an.",
     },
     {
       q: "Kann ich die Bedarfsanalyse an meinen Beratungsstil anpassen?",
@@ -249,11 +254,11 @@ export const faq = {
     },
     {
       q: "Setzt Finly künstliche Intelligenz ein?",
-      a: "Ja, dort wo sie Arbeit abnimmt, zum Beispiel im Antragsmanagement. Auf Wunsch richten wir dir zusätzlich den KI-Assistenten Claude datenschutzkonform ein, so wie wir ihn bei Finpath im Alltag nutzen. Entschieden und gesendet wird immer von einem Menschen.",
+      a: "Ja, dort wo sie Arbeit abnimmt, zum Beispiel im Antragsmanagement. Auf Wunsch richten wir dir zusätzlich den KI-Assistenten Claude mit Datenschutz-Weisung ein, so wie wir ihn bei Finpath im Alltag nutzen. Entschieden und gesendet wird immer von einem Menschen.",
     },
     {
       q: "Wer steht hinter Finly?",
-      a: "Finly gehört zur Finpath GmbH, einem unabhängigen Finanz- und Versicherungsbroker aus Glattbrugg. Finpath berät seine eigenen Kunden jeden Tag mit Finly.",
+      a: "Finly ist eine Lösung der Finpath GmbH, eines unabhängigen Finanz- und Versicherungsbrokers aus Glattbrugg. Finpath entwickelt Finly weiter und berät seine eigenen Kunden jeden Tag damit.",
     },
     {
       q: "Wie starte ich?",

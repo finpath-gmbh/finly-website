@@ -46,7 +46,7 @@ export function FinlyApp({
         <span className="h-2.5 w-2.5 rounded-full bg-[#f0868b]" />
         <span className="h-2.5 w-2.5 rounded-full bg-brand-gold" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#8fd19e]" />
-        <span className="ml-3 rounded-md bg-white px-3 py-0.5 text-[11px] text-finly-navy/50">app.finly.ch</span>
+        <span className="ml-3 rounded-md bg-white px-3 py-0.5 text-[11px] text-finly-navy/50">app.finpath.ch</span>
       </div>
       <div className="flex">
         <ul className={cn("shrink-0 space-y-0.5 border-r border-finly-navy/10 py-3 max-sm:hidden", compactNav ? "w-12" : "w-40")}>
@@ -671,7 +671,7 @@ export function CommissionView() {
   );
 }
 
-/** Reporting with figures by line of business, e.g. for the yearly FINMA report. */
+/** Reporting with figures by line of business. The FINMA report itself is in development. */
 export function ReportingView() {
   const rows = [
     ["Krankenversicherung", 46, "128"],
@@ -682,7 +682,7 @@ export function ReportingView() {
   return (
     <FinlyApp active="reporting" title="Reporting 2026" compactNav>
       <div className="mb-3 flex flex-wrap gap-2 text-[10px]">
-        <Tag tone="navy">FINMA-Reporting</Tag>
+        <Tag tone="navy">Policen</Tag>
         <Tag tone="backlog">Courtagen</Tag>
         <Tag tone="backlog">Berater</Tag>
       </div>
