@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useId, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useRef, useSyncExternalStore } from "react";
 import { Menu, X } from "lucide-react";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { cn } from "@/lib/cn";
@@ -16,19 +14,18 @@ function subscribeToScroll(onChange: () => void) {
 }
 
 export function SiteHeader() {
-  const pathname = usePathname();
-  const menuId = useId();
+  const menuRef = useRef<HTMLDetailsElement>(null);
   const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 12, () => false);
-  // The menu stays open only on the page where it was opened, so navigating closes it.
-  const [openOn, setOpenOn] = useState<string | null>(null);
-  const open = openOn === pathname;
-  const closeMenu = () => setOpenOn(null);
+  // Close the menu after a link is clicked (client-side navigation keeps the header mounted).
+  const closeMenu = () => {
+    if (menuRef.current) menuRef.current.open = false;
+  };
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition",
-        (scrolled || open) && "bg-brand-paper/85 shadow-[0_1px_0_rgba(81,45,109,0.08)] backdrop-blur-xl",
+        "fixed inset-x-0 top-0 z-50 transition has-[details[open]]:bg-brand-paper/95 has-[details[open]]:backdrop-blur-xl",
+        scrolled && "bg-brand-paper/85 shadow-[0_1px_0_rgba(81,45,109,0.08)] backdrop-blur-xl",
       )}
     >
       <div className="container-fp flex h-20 items-center gap-4">
@@ -54,27 +51,17 @@ export function SiteHeader() {
             Demo anfragen
           </SmartLink>
         </div>
-        <button
-          type="button"
-          className="ml-auto rounded-full p-2 text-brand-purple lg:hidden"
-          onClick={() => setOpenOn(open ? null : pathname)}
-          aria-expanded={open}
-          aria-controls={menuId}
-          aria-label={open ? "Menü schliessen" : "Menü öffnen"}
-        >
-          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </button>
-      </div>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id={menuId}
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            className="container-fp lg:hidden"
+        {/* <details> opens and closes without JavaScript, so the menu also works in static previews. */}
+        <details ref={menuRef} className="group ml-auto lg:hidden">
+          <summary
+            className="cursor-pointer list-none rounded-full p-2 text-brand-purple [&::-webkit-details-marker]:hidden"
+            aria-label="Menü öffnen oder schliessen"
           >
-            <nav aria-label="Menü" className="glass-card mb-4 space-y-2 p-5">
+            <Menu aria-hidden="true" className="group-open:hidden" />
+            <X aria-hidden="true" className="hidden group-open:block" />
+          </summary>
+          <div className="container-fp absolute inset-x-0 top-20">
+            <nav aria-label="Menü" className="glass-card mb-4 space-y-2 bg-white! p-5 shadow-xl">
               {mainNav.map((item) => (
                 <Link
                   key={item.href}
@@ -94,9 +81,9 @@ export function SiteHeader() {
                 </SmartLink>
               </div>
             </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </details>
+      </div>
     </header>
   );
 }
