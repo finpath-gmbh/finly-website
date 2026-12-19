@@ -21,6 +21,8 @@ export const links = {
   app: "https://app.finpath.ch/",
   demo: `mailto:${company.email}?subject=${encodeURIComponent("Finly: Demo anfragen")}`,
   offer: `mailto:${company.email}?subject=${encodeURIComponent("Finly: Offerte für unser Büro")}`,
+  // TODO: Noch keine Selbst-Registrierung in Finly. Bis dahin richtet Finpath den Zugang nach Mail ein.
+  start: `mailto:${company.email}?subject=${encodeURIComponent("Finly: kostenlos starten")}`,
   feedback: `mailto:${company.email}?subject=${encodeURIComponent("Finly: Wunsch für die Roadmap")}`,
   partner: `mailto:${company.email}?subject=${encodeURIComponent("Finly: Interesse am Partnerprogramm")}`,
   finpath: "https://finpath.ch/",

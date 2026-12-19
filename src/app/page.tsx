@@ -274,8 +274,8 @@ export default function HomePage() {
                       </li>
                     ))}
                   </ul>
-                  <SmartLink href={links.offer} className={plan.highlight ? "btn-gold mt-7 w-full" : "btn-secondary mt-7 w-full"}>
-                    Offerte anfragen
+                  <SmartLink href={links.start} className={plan.highlight ? "btn-gold mt-7 w-full" : "btn-secondary mt-7 w-full"}>
+                    Kostenlos starten
                   </SmartLink>
                 </div>
               </Reveal>
