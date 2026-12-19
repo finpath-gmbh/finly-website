@@ -17,7 +17,7 @@ export const hero = {
   text: "Finly begleitet dich durch den ganzen Beratungsprozess: vom ersten Lead über die Bedarfsanalyse und das Mandat bis zur Police und zur Abrechnung. Du erfasst alles einmal, und es steht überall dort, wo du es brauchst.",
   primary: { label: "Demo anfragen" },
   secondary: { label: "Zur App" },
-  badges: ["Eine Lösung der Finpath GmbH", "Täglich im Einsatz bei Finpath", "Persönlicher Support"],
+  badges: ["Eine Schweizer Lösung", "Täglich im Einsatz bei Brokern und Beratern", "Persönlicher Support"],
 };
 
 export const values = [
