@@ -4,7 +4,6 @@ import { AnalysisExplorer } from "@/components/mockups/AnalysisExplorer";
 import { DashboardView, KanbanView, MandateView } from "@/components/mockups/FinlyUI";
 import { ProgressCard, SignedCard } from "@/components/mockups/Mockups";
 import { AiSection } from "@/components/sections/AiSection";
-import { Todo } from "@/components/ui/LegalPage";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -237,7 +236,6 @@ export default function HomePage() {
             <SectionHead eyebrow={pricing.eyebrow} title={pricing.title} text={pricing.text} center />
           </Reveal>
           <div className="mx-auto mt-8 max-w-xl">
-            <Todo>{pricing.todo}</Todo>
           </div>
           <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3">
             {pricing.plans.map((plan, i) => (
@@ -283,32 +281,16 @@ export default function HomePage() {
           <p className="mt-6 text-center text-sm text-brand-ink/55">{pricing.note}</p>
 
           <div className="mx-auto mt-10 max-w-5xl">
-            <h3 className="text-center text-xl font-bold">{pricing.addons.title}</h3>
-            <ul className="mt-5 grid gap-4 md:grid-cols-2">
-              {pricing.addons.items.map((a) => (
-                <li key={a.name} className="card-s flex flex-wrap items-center justify-between gap-4 p-6">
-                  <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2 font-semibold">
-                      {a.name}
-                      {a.badge && <span className="fl-chip bg-brand-gold-soft text-brand-ink">{a.badge}</span>}
-                    </p>
-                    <p className="mt-1 text-sm text-brand-ink/65">{a.text}</p>
-                  </div>
-                  {a.price === "TODO" ? (
-                    <p className="text-right">
-                      <span className="block font-bold">Preis folgt</span>
-                      <span className="block text-xs font-semibold text-red-700">TODO: Preis festlegen</span>
-                    </p>
-                  ) : (
-                    <p className="text-right whitespace-nowrap">
-                      <span className="text-sm font-semibold">CHF </span>
-                      <span className="text-2xl font-bold">{a.price}</span>
-                      <span className="block text-xs text-brand-ink/55">{a.unit}</span>
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <div className="card-s flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:gap-6">
+              <p className="shrink-0 text-sm font-semibold text-brand-purple">{pricing.included.title}</p>
+              <div className="min-w-0">
+                <p className="flex items-center gap-2 font-semibold">
+                  {pricing.included.name}
+                  <span className="fl-chip bg-brand-gold-soft text-brand-ink">{pricing.included.badge}</span>
+                </p>
+                <p className="mt-1 text-sm text-brand-ink/65">{pricing.included.text}</p>
+              </div>
+            </div>
           </div>
 
           <Reveal>

@@ -126,10 +126,10 @@ export const features: Feature[] = [
     icon: "Presentation",
     group: "Beraten",
     title: "Advisely",
-    status: "Beta · Zusatzlizenz",
+    status: "Beta · in jeder Lizenz",
     short: "Interaktive Beratung statt langer PDF-Berichte: Vorsorge, Steuern und Vergleiche live im Gespräch.",
     intro:
-      "Advisely ist das Beratungstool, mit dem Finpath selbst berät. Statt eines langen PDF-Berichts zeigst du deiner Kundin Vorsorge, Steuern und Vergleiche interaktiv. Advisely ist in der Beta-Phase und kommt als Zusatzlizenz zu Finly.",
+      "Advisely ist das Beratungstool, mit dem Finpath selbst berät. Statt eines langen PDF-Berichts zeigst du deiner Kundin Vorsorge, Steuern und Vergleiche interaktiv. Advisely ist in der Beta-Phase und in jeder Finly-Lizenz enthalten. Am meisten bringt es mit den Claude-Lernpaketen aus Support Plus, weil Claude Advisely dann aus den Daten in Finly befüllt.",
     view: "advisely",
     points: [
       { title: "Interaktiv statt PDF", text: "Die Kundin sieht live, was jede Entscheidung bewirkt." },
@@ -144,6 +144,33 @@ export const features: Feature[] = [
         "Im Beratungsgespräch öffnest du Advisely und zeigst die Lücke im Erwerbsausfall.",
         "Ihr vergleicht zwei Varianten direkt am Bildschirm.",
         "Die Kundin entscheidet, du hältst die Empfehlung fest.",
+      ],
+    },
+  },
+  {
+    slug: "peerly",
+    icon: "Share2",
+    group: "Beraten",
+    title: "Peerly: Empfehlungen",
+    // TODO(Fynn): Ist Peerly für Lizenznehmer heute verfügbar und in der Lizenz enthalten?
+    status: "TODO: Verfügbarkeit bestätigen",
+    short: "Persönliche Empfehlungslinks mit Erklärvideos. Kunden empfehlen dich mit einem Klick weiter.",
+    intro:
+      "Zufriedene Kunden empfehlen gern weiter, wenn es einfach ist. Mit Peerly bekommt jede Kundin ihren persönlichen Link. Wer ihn öffnet, sieht kurze Erklärvideos zu deiner Beratung. Finpath nutzt Peerly selbst.",
+    view: "peerly",
+    points: [
+      { title: "Persönlicher Link", text: "Jede Kundin hat ihren eigenen Empfehlungslink." },
+      { title: "Kurze Erklärvideos", text: "Wer den Link öffnet, versteht in wenigen Minuten, wie du berätst." },
+      { title: "Kein Aufwand für die Kundin", text: "Weiterempfehlen mit einem Klick." },
+      // TODO(Fynn): weitere Peerly-Funktionen ergänzen, die heute verfügbar sind.
+    ],
+    example: {
+      title: "Beispiel: Empfehlung nach dem Abschluss",
+      steps: [
+        "Nach der Beratung erhält die Kundin ihren Peerly-Link.",
+        "Sie teilt ihn mit einer Freundin.",
+        "Die Freundin schaut die Erklärvideos.",
+        "Sie meldet sich bei dir für ein Erstgespräch.",
       ],
     },
   },
@@ -408,7 +435,7 @@ export function relatedFeatures(feature: Feature) {
 export const featuresMeta = {
   title: "Funktionen",
   description:
-    "Alle Funktionen von Finly im Überblick: Bedarfsanalyse, Advisely, Kundendossier, Leads, Mandate, Ausschreibungen, Policen, Courtagen, Reporting, Aufgaben, Dokumente und Teams.",
+    "Alle Funktionen von Finly im Überblick: Bedarfsanalyse, Advisely, Peerly, Kundendossier, Leads, Mandate, Ausschreibungen, Policen, Courtagen, Reporting, Aufgaben, Dokumente und Teams.",
 };
 
 export const featuresHero = {

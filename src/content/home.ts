@@ -121,6 +121,16 @@ export const features = {
       title: "Reporting und FINMA",
       text: "Auswertungen nach Sparte, Versicherer und Berater. Das FINMA-Reporting ist in Entwicklung.",
     },
+    {
+      icon: "Presentation",
+      title: "Advisely (Beta)",
+      text: "Interaktive Beratung statt PDF-Bericht: Vorsorge, Steuern und Vergleiche live im Gespräch. In jeder Lizenz enthalten.",
+    },
+    {
+      icon: "Share2",
+      title: "Peerly",
+      text: "Persönliche Empfehlungslinks mit kurzen Erklärvideos. Deine Kunden empfehlen dich mit einem Klick weiter.",
+    },
   ],
 };
 
@@ -174,24 +184,23 @@ export const security = {
 export const pricing = {
   eyebrow: "Preise",
   title: "Faire Lizenzen. Hilfe, wenn du sie willst.",
-  text: "Drei Lizenzen, je nachdem, wie viel Unterstützung du willst. Dazu Zusatzlizenzen und Dienste nach Bedarf.",
-  // Lizenzmodell Fynn 19.12.2026 (13:59). Offen: pro Berater oder pro Büro?
-  todo: "Lizenzmodell vom 19.12.2026. Noch offen: Gilt der Preis pro Berater oder pro Büro?",
-  note: "Alle Preise in CHF pro Monat, exkl. MWST. Monatlich kündbar.",
+  text: "Drei Lizenzen pro Berater, je nachdem, wie viel Unterstützung du willst. Advisely ist immer dabei.",
+  // Lizenzmodell Fynn 19.12.2026: pro Berater, 10 % Rabatt bei jährlicher Zahlung, Mengenrabatt für mehrere Lizenzen.
+  note: "Alle Preise in CHF pro Berater und Monat, exkl. MWST. Monatlich kündbar. Bei jährlicher Zahlung 10 % Rabatt. Mengenrabatt für Büros mit mehreren Beratern auf Anfrage.",
   plans: [
     {
       name: "Self-Service",
       for: "Für alle, die selbst starten",
       price: "39",
-      unit: "/ Monat",
-      features: ["Alle Funktionen von Finly", "Bedarfsanalyse, CRM, Mandate und Policen", "Anleitungen und Vorlagen", "Ohne persönlichen Support"],
+      unit: "/ Berater / Monat",
+      features: ["Alle Funktionen von Finly", "Bedarfsanalyse, CRM, Mandate und Policen", "Advisely (Beta) inklusive", "Anleitungen und Vorlagen", "Ohne persönlichen Support"],
       highlight: false,
     },
     {
       name: "Support",
       for: "Mit persönlicher Hilfe",
       price: "79",
-      unit: "/ Monat",
+      unit: "/ Berater / Monat",
       features: ["Alles aus Self-Service", "Support per Mail und WhatsApp", "Hilfe bei Einrichtung und Fragen"],
       highlight: true,
     },
@@ -199,24 +208,21 @@ export const pricing = {
       name: "Support Plus",
       for: "Mit First-Level-Support und KI",
       price: "129",
-      unit: "/ Monat",
+      unit: "/ Berater / Monat",
       features: [
         "Alles aus Support",
         "First-Level-Support für dein ganzes Team",
-        "Zugriff auf alle Claude-Lernpakete, z. B. Beratungsbericht und Vergleiche",
+        "Zugriff auf alle Claude-Lernpakete, z. B. Beratungsbericht, Vergleiche und Advisely befüllen",
         "Neue Lernpakete laufend dazu",
       ],
       highlight: false,
     },
   ],
-  addons: {
-    title: "Zusatzlizenzen",
-    items: [
-      // TODO(Fynn): Preis für die Advisely-Lizenz festlegen.
-      { name: "Advisely", badge: "Beta", price: "TODO", unit: "/ Monat", text: "Interaktive Beratung statt PDF: Vorsorge, Steuern und Vergleiche live im Gespräch." },
-      // TODO(Fynn): Innendienst-Lizenz noch gewünscht? Preis aus dem Vorschlag vom 19.12.
-      { name: "Innendienst", badge: "", price: "19", unit: "/ Person / Monat", text: "Zugriff auf Kunden, Leads und Aufgaben, ohne eigene Kundenerfassung." },
-    ],
+  included: {
+    title: "In jeder Lizenz enthalten",
+    name: "Advisely",
+    badge: "Beta",
+    text: "Interaktive Beratung statt PDF: Vorsorge, Steuern und Vergleiche live im Gespräch. Am meisten bringt Advisely mit den Claude-Lernpaketen aus Support Plus: Dann befüllt Claude Advisely aus den Daten in Finly. Ohne Lernpakete füllst du Advisely selbst aus.",
   },
   services: {
     title: "Zusatzdienste",
@@ -229,7 +235,8 @@ export const pricing = {
       {
         icon: "FileText",
         title: "KI-Berichtspaket (Beta)",
-        text: "Wir richten deine KI mit deinen bisherigen Beratungsberichten ein. Danach erstellt sie Vergleiche und Berichtsentwürfe automatisch aus den Kundendaten in Finly. Du prüfst und gibst frei.",
+        // Fynn 19.12.2026: gelernt aus über 250 Kundenberichten von dipl. Finanzberatern IAF, alle Kundendaten entfernt.
+        text: "Deine KI lernt aus über 250 Beratungsberichten von dipl. Finanzberatern IAF, wie ein guter Bericht aufgebaut ist. Alle Kundendaten sind vorher entfernt. Danach erstellt sie Vergleiche und Berichtsentwürfe aus den Daten in Finly. Du prüfst und gibst frei.",
       },
     ],
   },
@@ -264,7 +271,7 @@ export const faq = {
     },
     {
       q: "Kann mein Innendienst mitarbeiten?",
-      a: "Ja. Mit der Innendienst-Lizenz sieht der Innendienst Leads und Kunden und erledigt Aufgaben, ohne selbst neue Leads oder Kunden anzulegen.",
+      a: "Ja. Über Rollen sieht der Innendienst Leads und Kunden und erledigt Aufgaben, ohne alles ändern zu können.",
     },
     {
       q: "Übernehmt ihr meine bestehenden Daten?",

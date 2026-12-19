@@ -787,6 +787,40 @@ export function AdviselyView() {
   );
 }
 
+export function PeerlyView() {
+  return (
+    <div className="fl-window font-sans" aria-hidden="true">
+      <div className="flex items-center gap-2 border-b border-finly-navy/10 bg-[#f4f5fb] px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#f0868b]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-brand-gold" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#8fd19e]" />
+        <span className="ml-3 rounded-md bg-white px-3 py-0.5 text-[11px] text-finly-navy/50">Peerly · Empfehlungen</span>
+      </div>
+      <div className="grid gap-3 bg-white p-4 sm:grid-cols-[0.8fr_1.2fr] sm:p-5">
+        <div className="rounded-2xl bg-finly-navy p-4 text-white">
+          <p className="text-[10px] tracking-wide text-white/60 uppercase">Link von Anna M.</p>
+          <p className="mt-1 text-sm font-semibold">Anna empfiehlt dir ihre Beraterin</p>
+          <div className="mt-3 space-y-2">
+            {["Wie läuft eine Beratung ab?", "Was kostet mich das?", "Wer ist meine Beraterin?"].map((t, i) => (
+              <p key={t} className="flex items-center gap-2 rounded-lg bg-white/10 px-2.5 py-2 text-[10.5px]">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-finly-gold text-[8px] text-finly-navy">▶</span>
+                <span className="min-w-0 flex-1">{t}</span>
+                <span className="text-white/50">{i + 1}:{i === 1 ? "10" : "30"}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+        <Card title="Dein persönlicher Link">
+          <p className="truncate rounded-lg bg-finly-lilac/40 px-2.5 py-2 text-[10.5px] text-finly-navy">Empfehlungslink von Anna M.</p>
+          <p className="fl-pulse mt-3 rounded-full bg-finly-navy py-2 text-center text-[10.5px] font-semibold text-white">Mit einem Klick teilen</p>
+          <p className="mt-3 text-[10.5px] leading-relaxed text-black/60">Wer den Link öffnet, sieht die Erklärvideos zu deiner Beratung.</p>
+          <p className="pt-2 text-[9px] text-black/40">Beispieldaten</p>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
 export const views = {
   dashboard: DashboardView,
   expectations: ExpectationsView,
@@ -805,6 +839,7 @@ export const views = {
   commission: CommissionView,
   reporting: ReportingView,
   advisely: AdviselyView,
+  peerly: PeerlyView,
 };
 
 export type ViewName = keyof typeof views;
