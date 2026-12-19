@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks every prerendered page after `npm run build`.
-// Each page needs: a <title>, a meta description, a canonical link on https://finly.ch,
+// Each page needs: a <title>, a meta description, a canonical link on https://finly.finpath.ch,
 // exactly one <h1>, and alt text on every <img>. Error pages are skipped.
 // Route templates of dynamic routes (for example "blog/[slug].html") are skipped too:
 // Next.js writes them as an empty or fallback shell, never as a page a visitor gets.
@@ -32,7 +32,7 @@ for (const file of htmlFiles(root)) {
   if (!/<meta name="description" content="[^"]+"/.test(html)) issues.push("missing meta description");
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
   if (!canonical) issues.push("missing canonical link");
-  else if (!canonical[1].startsWith("https://finly.ch")) issues.push(`canonical points to ${canonical[1]}`);
+  else if (!canonical[1].startsWith("https://finly.finpath.ch")) issues.push(`canonical points to ${canonical[1]}`);
   const h1 = count(html, /<h1[\s>]/g);
   if (h1 !== 1) issues.push(`${h1} <h1> elements (need exactly 1)`);
   const imgs = html.match(/<img\b[^>]*>/g) || [];

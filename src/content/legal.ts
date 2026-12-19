@@ -1,7 +1,7 @@
-import { company } from "./site";
+import { company, links } from "./site";
 
 /**
- * Imprint and terms of the Finly website. The privacy policy is Finpath's: https://www.finpath.ch/datenschutz
+ * Imprint and terms of the Finly website. The privacy policy is Finpath's: https://finpath.ch/datenschutz
  * The terms are a draft written on 19.12.2026.
  * TODO(Fynn): the terms must be checked legally before go-live.
  */
@@ -56,7 +56,7 @@ export const agbSections: { title: string; html: string }[] = [
   },
   {
     title: "6. Daten, Datenschutz und Auftragsbearbeitung",
-    html: `<p>Die Daten, die der Kunde in Finly erfasst, gehören dem Kunden. Jeder Kunde verwaltet seine Daten in einem eigenen Arbeitsbereich (Workspace). Finpath nutzt diese Daten nicht für eigene Zwecke und nimmt nur Einsicht, soweit es für den technischen Betrieb, die Wartung und den IT-Support nötig ist. Finpath bearbeitet sie nur zur Erbringung der Leistungen, nach den Weisungen des Kunden und als Auftragsbearbeiterin im Sinne von Art. 9 DSG. Finpath verpflichtet ihre Mitarbeitenden und Unterauftragsbearbeiter zur Vertraulichkeit, trifft angemessene Sicherheitsmassnahmen und informiert den Kunden ohne Verzug über Verletzungen der Datensicherheit. Die eingesetzten Unterauftragsbearbeiter und Bearbeitungsorte stehen in der Datenschutzerklärung der Finpath GmbH (www.finpath.ch/datenschutz). Auf Wunsch schliessen die Parteien einen separaten Auftragsbearbeitungsvertrag ab.</p>`,
+    html: `<p>Die Daten, die der Kunde in Finly erfasst, gehören dem Kunden. Jeder Kunde verwaltet seine Daten in einem eigenen Arbeitsbereich (Workspace). Finpath nutzt diese Daten nicht für eigene Zwecke und nimmt nur Einsicht, soweit es für den technischen Betrieb, die Wartung und den IT-Support nötig ist. Finpath bearbeitet sie nur zur Erbringung der Leistungen, nach den Weisungen des Kunden und als Auftragsbearbeiterin im Sinne von Art. 9 DSG. Finpath verpflichtet ihre Mitarbeitenden und Unterauftragsbearbeiter zur Vertraulichkeit, trifft angemessene Sicherheitsmassnahmen und informiert den Kunden ohne Verzug über Verletzungen der Datensicherheit. Die eingesetzten Unterauftragsbearbeiter und Bearbeitungsorte stehen in der Datenschutzerklärung der Finpath GmbH (<a href="${links.privacy}">finpath.ch/datenschutz</a>). Auf Wunsch schliessen die Parteien einen separaten Auftragsbearbeitungsvertrag ab.</p>`,
   },
   {
     title: "7. Verfügbarkeit und Support",

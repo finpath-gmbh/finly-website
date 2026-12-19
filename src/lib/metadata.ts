@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "./site";
+import { ogImage, site } from "./site";
 
 interface PageMeta {
   title: string;
@@ -23,6 +23,8 @@ export function pageMetadata(meta: PageMeta, path: string, options: { absoluteTi
       siteName: site.name,
       locale: site.locale,
       type: "website",
+      // A page's openGraph replaces the layout's, so the picture must be repeated here.
+      images: [ogImage],
     },
   };
 }

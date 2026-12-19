@@ -3,7 +3,7 @@ import { Poppins } from "next/font/google";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { site } from "@/lib/site";
+import { ogImage, site } from "@/lib/site";
 import "./globals.css";
 
 /** Self-hosted by next/font at build time: visitors' browsers never contact Google. */
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: site.locale,
     type: "website",
+    images: [ogImage],
   },
 };
 

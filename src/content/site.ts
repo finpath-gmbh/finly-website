@@ -26,6 +26,8 @@ export const links = {
   feedback: `mailto:${company.email}?subject=${encodeURIComponent("Finly: Wunsch für die Roadmap")}`,
   partner: `mailto:${company.email}?subject=${encodeURIComponent("Finly: Interesse am Partnerprogramm")}`,
   finpath: "https://finpath.ch/",
+  /** Finly uses Finpath's privacy policy (rule Fynn 19.12.2026). */
+  privacy: "https://finpath.ch/datenschutz",
 } as const;
 
 export const mainNav = [
@@ -68,7 +70,7 @@ export const footer = {
   ],
   legal: [
     { label: "Impressum", href: "/impressum" },
-    { label: "Datenschutz", href: "https://www.finpath.ch/datenschutz" },
+    { label: "Datenschutz", href: links.privacy },
     { label: "AGB", href: "/agb" },
   ],
 };
