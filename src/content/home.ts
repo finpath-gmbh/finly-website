@@ -194,7 +194,7 @@ export const pricing = {
       for: "Für Einzelunternehmer",
       price: "0",
       unit: "für immer",
-      features: ["1 Berater", "Bis 10 neue Kunden pro Monat", "Bis 10 digitale Signaturen pro Monat", "Bedarfsanalyse, CRM, Mandate und Policen", "Advisely (Beta) inklusive", "Ohne Support und ohne Claude-Anbindung"],
+      features: ["1 Berater", "Bis 5 neue Kunden pro Monat", "Bis 10 digitale Signaturen pro Monat", "Bedarfsanalyse, CRM, Mandate und Policen", "Advisely (Beta) inklusive", "Ohne Support und ohne Claude-Anbindung"],
       highlight: false,
     },
     {
