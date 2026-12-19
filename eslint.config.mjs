@@ -12,8 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Old v2.2 source kept for reference while porting.
-    "legacy/**",
   ]),
 ]);
 
