@@ -134,6 +134,7 @@ export const features: Feature[] = [
     intro:
       "Advisely ist das Beratungstool, mit dem Finpath selbst berät. Statt eines langen PDF-Berichts zeigst du deiner Kundin Vorsorge, Steuern und Vergleiche interaktiv. Advisely ist in der Beta-Phase und in jeder Finly-Lizenz enthalten. Am meisten bringt es mit den Claude-Lernpaketen aus Support Plus, weil Claude Advisely dann aus den Daten in Finly befüllt.",
     view: "advisely",
+    flow: "advisely",
     points: [
       { title: "Interaktiv statt PDF", text: "Die Kundin sieht live, was jede Entscheidung bewirkt." },
       { title: "Vergleiche im Gespräch", text: "Varianten nebeneinander, verständlich als Grafik statt als Tabelle." },
@@ -156,23 +157,24 @@ export const features: Feature[] = [
     group: "Beraten",
     title: "Peerly: Empfehlungen",
     // Fynn 19.12.2026: Peerly ist für Lizenznehmer verfügbar.
-    short: "Persönliche Empfehlungslinks mit Erklärvideos. Kunden empfehlen dich mit einem Klick weiter.",
+    short: "Deine Kunden empfehlen dich direkt aus dem Beratungsbericht weiter, per WhatsApp oder Mail.",
     intro:
-      "Zufriedene Kunden empfehlen gern weiter, wenn es einfach ist. Mit Peerly bekommt jede Kundin ihren persönlichen Link. Wer ihn öffnet, sieht kurze Erklärvideos zu deiner Beratung. Finpath nutzt Peerly selbst.",
+      "Zufriedene Kunden empfehlen gern weiter, wenn es einfach ist. Peerly ist der Empfehlungsteil von Advisely: Am Ende des Beratungsberichts klickt deine Kundin auf «Empfehlen», gibt den Vornamen der Person ein und teilt einen persönlichen Link per WhatsApp oder Mail. Wer den Link öffnet, sieht eine persönliche Begrüssung, ein kurzes Video zu deiner Beratung und kann ein Erstgespräch anfragen. Finpath nutzt Peerly selbst.",
     view: "peerly",
     flow: "peerly",
     points: [
-      { title: "Persönlicher Link", text: "Jede Kundin hat ihren eigenen Empfehlungslink." },
-      { title: "Kurze Erklärvideos", text: "Wer den Link öffnet, versteht in wenigen Minuten, wie du berätst." },
-      { title: "Kein Aufwand für die Kundin", text: "Weiterempfehlen mit einem Klick." },
+      { title: "Direkt aus dem Bericht", text: "Die Empfehlung beginnt dort, wo die Kundin den Nutzen deiner Beratung gerade gesehen hat." },
+      { title: "In drei Schritten", text: "Eigene Angaben, Vorname der Person, Link erstellen. Fertig in rund einer Minute." },
+      { title: "Persönliche Nachricht", text: "Vorschlag auf Hochdeutsch oder Schweizerdeutsch, anpassbar, per WhatsApp, Mail oder zum Kopieren." },
+      { title: "Persönliche Seite", text: "Die empfohlene Person wird mit Namen begrüsst und kann direkt ein Erstgespräch anfragen." },
     ],
     example: {
-      title: "Beispiel: Empfehlung nach dem Abschluss",
+      title: "Beispiel: Empfehlung nach der Beratung",
       steps: [
-        "Nach der Beratung erhält die Kundin ihren Peerly-Link.",
-        "Sie teilt ihn mit einer Freundin.",
-        "Die Freundin schaut die Erklärvideos.",
-        "Sie meldet sich bei dir für ein Erstgespräch.",
+        "Anna sieht in ihrem Bericht, was die Beratung gebracht hat, und klickt auf «Empfehlen».",
+        "Sie gibt ihre Angaben und den Vornamen ihrer Freundin Lara ein und erstellt den Link.",
+        "Sie schickt Lara die vorgeschlagene Nachricht per WhatsApp.",
+        "Lara öffnet den Link, schaut das Video und fragt ein Erstgespräch an.",
       ],
     },
   },

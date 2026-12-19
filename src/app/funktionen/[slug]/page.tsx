@@ -64,7 +64,7 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
             </div>
             <div className="fp-enter fp-delay-1">
               {feature.explorer ? (
-                <AnalysisExplorer start="budget" id="feature" />
+                <AnalysisExplorer id="feature" />
               ) : feature.flow ? (
                 <FeatureFlow flow={feature.flow} />
               ) : (

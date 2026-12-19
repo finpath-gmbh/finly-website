@@ -129,7 +129,7 @@ export const features = {
     {
       icon: "Share2",
       title: "Peerly",
-      text: "Persönliche Empfehlungslinks mit kurzen Erklärvideos. Deine Kunden empfehlen dich mit einem Klick weiter.",
+      text: "Deine Kunden empfehlen dich direkt aus dem Beratungsbericht weiter, mit persönlichem Link per WhatsApp oder Mail.",
     },
   ],
 };

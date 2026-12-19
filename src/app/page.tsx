@@ -94,7 +94,7 @@ export default function HomePage() {
             </ul>
           </Reveal>
           <Reveal delay={0.1}>
-            <AnalysisExplorer start="versicherungen" id="home" />
+            <AnalysisExplorer id="home" />
           </Reveal>
         </div>
       </section>
