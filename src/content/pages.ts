@@ -102,9 +102,8 @@ export const ai = {
     { icon: "ListChecks", key: "aufgabe", title: "Aufgaben an Claude geben", text: "Du gibst eine Aufgabe in Finly an Claude. Claude arbeitet die Punkte ab, schreibt den Stand in die Aktivität und setzt sie auf «Claude Freigabe»." },
     { icon: "FileSignature", key: "antrag", title: "Anträge erfassen", text: "Unterschriebener Antrag rein, Claude legt ihn in Finly ab, ergänzt die Daten und erstellt die Aufgabe für den Innendienst." },
     { icon: "Receipt", key: "abo", title: "Abos und Rechnungen", text: "Neue Kundenabos werden angelegt und in der Finly-Aufgabe protokolliert." },
-    { icon: "Mail", key: "mail", title: "Mails und Nachrichten", text: "Antworten werden als Entwurf vorbereitet. Gesendet wird erst nach deiner Freigabe." },
-    { icon: "Mic", key: "sprache", title: "Sprachnachrichten", text: "Kommen per WhatsApp oder Mail rein, werden lokal auf dem eigenen Computer in Text umgewandelt und als Notiz abgelegt. Die Antwort geht nach deiner Freigabe auf dem gleichen Weg zurück." },
-    { icon: "FileText", key: "unterlagen", title: "Unterlagen und Website", text: "Factsheets, Präsentationen und Änderungen an der Website entstehen im Gespräch mit Claude." },
+    { icon: "Mail", key: "mail", title: "Mails beantworten", text: "Claude liest die Kundenmail in Outlook, prüft zum Beispiel die Franchise mit Priminfo und bereitet die Antwort als Entwurf vor. Gesendet wird erst nach deiner Freigabe." },
+    { icon: "Mic", key: "sprache", title: "WhatsApp und Sprachnachrichten", text: "Kommen per WhatsApp oder Mail rein, werden lokal auf dem eigenen Computer in Text umgewandelt und als Notiz abgelegt. Die Antwort geht nach deiner Freigabe auf dem gleichen Weg zurück." },
   ],
   privacy: {
     title: "Mit Blick auf den Datenschutz eingerichtet",

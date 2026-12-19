@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import {
-  AudioLines, Bot, Check, FileText, Mail, MessageCircle, MousePointer2, Paperclip, QrCode, Receipt, SquarePen, Sparkles,
+  AudioLines, Bot, Check, FileText, Mail, MousePointer2, Paperclip, Receipt, Scissors, Sparkles,
 } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
@@ -14,7 +14,7 @@ import { FinlySideNav } from "./FinlyUI";
  * Sample data only. With reduced motion the final state is shown without animation.
  */
 
-export type SceneKey = "aufgabe" | "antrag" | "abo" | "mail" | "sprache" | "unterlagen";
+export type SceneKey = "aufgabe" | "antrag" | "abo" | "mail" | "sprache";
 
 function Row({ label, value, step }: { label: string; value: string; step: number }) {
   return (
@@ -88,19 +88,72 @@ function TypeTag({ tone, children, className }: { tone: "green" | "yellow"; chil
   );
 }
 
-/** Channel badge for connected inboxes. */
-function Channel({ kind, className }: { kind: "whatsapp" | "mail"; className?: string }) {
+/** Swiss QR-bill sample: invoice on top, payment part with receipt below. No logo, sample data only. */
+function QrInvoice() {
+  const cells = [
+    "1111111001011111110", "1000001010101000001", "1011101001101011101", "1011101110001011101", "1011101010101011101",
+    "1000001001001000001", "1111111010101111111", "0000000110100000000", "1101011011011010110", "0110100101100101001",
+    "1010111000110011010", "0011000111001101100", "1111111001010010101", "1000001011100111010", "1011101000111010001",
+    "1011101101000101101", "1011101010111000110", "1000001001010110011", "1111111011001011101",
+  ];
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[8.5px] font-semibold",
-        kind === "whatsapp" ? "bg-[#dcf8c6] text-[#128c4a]" : "bg-finly-lilac text-finly-navy",
-        className,
-      )}
-    >
-      {kind === "whatsapp" ? <MessageCircle className="h-2.5 w-2.5" /> : <Mail className="h-2.5 w-2.5" />}
-      {kind === "whatsapp" ? "WhatsApp" : "Mail"}
-    </span>
+    <div className="fl-peek absolute inset-2 z-10 overflow-hidden rounded-lg bg-white text-[7.5px] leading-tight text-black shadow-[0_10px_40px_rgba(11,20,101,0.25)] ring-1 ring-black/10">
+      <div className="flex justify-between gap-3 px-3 pt-2.5">
+        <div>
+          <p className="font-semibold">Dein Büro GmbH</p>
+          <p className="text-black/60">Musterstrasse 1 · 8000 Zürich</p>
+        </div>
+        <div className="text-right text-black/60">
+          <p>Familie Keller</p>
+          <p>Beispielweg 5 · 8152 Glattbrugg</p>
+        </div>
+      </div>
+      <div className="px-3 pt-2">
+        <p className="text-[11px] font-bold text-finly-navy">Rechnung</p>
+        <p className="text-black/55">Nr. 2027-0001 · Datum 01.01.2027 · zahlbar innert 30 Tagen</p>
+        <div className="mt-1.5 flex justify-between border-y border-black/10 py-1">
+          <span>Beratungsabo Familie, Januar 2027</span>
+          <span className="font-semibold">gemäss Preisliste</span>
+        </div>
+      </div>
+      <p className="mt-2 flex items-center gap-1 border-t border-dashed border-black/40 px-2 text-black/40">
+        <Scissors className="-mt-1.5 h-2.5 w-2.5 bg-white" />
+      </p>
+      <div className="grid grid-cols-[0.8fr_1.2fr] gap-2 px-3 pt-1 pb-2.5">
+        <div className="border-r border-dashed border-black/40 pr-2">
+          <p className="text-[8.5px] font-bold">Empfangsschein</p>
+          <p className="mt-1 font-semibold">Konto / Zahlbar an</p>
+          <p className="text-black/70">CH00 0000 0000 0000 0000 0 · Dein Büro GmbH</p>
+          <p className="mt-1 font-semibold">Zahlbar durch</p>
+          <p className="text-black/70">Familie Keller</p>
+          <p className="mt-1 flex gap-3 font-semibold">
+            <span>Währung<span className="block font-normal">CHF</span></span>
+            <span>Betrag<span className="mt-0.5 block h-3 w-12 border border-dashed border-black/40" /></span>
+          </p>
+        </div>
+        <div className="grid grid-cols-[auto_1fr] gap-2">
+          <div>
+            <p className="text-[8.5px] font-bold">Zahlteil</p>
+            <span className="relative mt-1 grid h-[57px] w-[57px] grid-cols-[repeat(19,1fr)]">
+              {cells.join("").split("").map((c, i) => (
+                <span key={i} className={c === "1" ? "bg-black" : "bg-white"} />
+              ))}
+              <span className="absolute top-1/2 left-1/2 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-black ring-1 ring-white">
+                <span className="text-[8px] leading-none font-bold text-white">+</span>
+              </span>
+            </span>
+          </div>
+          <div>
+            <p className="font-semibold">Konto / Zahlbar an</p>
+            <p className="text-black/70">CH00 0000 0000 0000 0000 0 · Dein Büro GmbH</p>
+            <p className="mt-1 font-semibold">Referenz</p>
+            <p className="text-black/70">00 00000 00000 00000 00000 00000</p>
+            <p className="mt-1 font-semibold">Zahlbar durch</p>
+            <p className="text-black/70">Familie Keller</p>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -241,129 +294,155 @@ const scenes: Record<SceneKey, { nav: string; path: string; claude: Parameters<t
         </div>
         <TaskCard title="AM: Abo / Finpath" note="Protokoll von Claude · Abo angelegt" />
         <Approve label="Rechnung freigeben" />
-        <div className="fl-peek absolute inset-3 z-10 rounded-xl bg-white p-3 text-[9.5px] shadow-[0_10px_40px_rgba(11,20,101,0.25)] ring-1 ring-black/10">
-          <p className="flex items-center justify-between text-[11px] font-semibold">
-            Rechnungsvorschau <span className="text-black/40">Entwurf</span>
-          </p>
-          <div className="mt-2 grid grid-cols-2 gap-2 text-black/70">
-            <p><span className="block text-black/40">Von</span>Dein Büro</p>
-            <p><span className="block text-black/40">An</span>Familie Keller</p>
-            <p><span className="block text-black/40">Leistung</span>Beratungsabo Familie, Januar</p>
-            <p><span className="block text-black/40">Betrag</span>laut Preisliste</p>
-          </div>
-          <div className="mt-2 flex items-center gap-2 border-t border-dashed border-black/20 pt-2">
-            <QrCode className="h-9 w-9 text-black" strokeWidth={1.4} />
-            <p className="text-black/55">Zahlteil mit QR-Code. Wird erst nach deiner Freigabe versendet.</p>
-          </div>
-        </div>
+        <QrInvoice />
       </>
     ),
   },
   mail: {
     nav: "kunden",
-    path: "app.finpath.ch/kunden/marco-brunner",
+    path: "Outlook · Posteingang",
     claude: {
-      attachment: "Mail von Marco Brunner",
-      request: "Er fragt, ob er die Franchise erhöhen soll. Antwort vorbereiten.",
-      answer: "Ich prüfe seine Police und das Budget aus der Analyse und schreibe einen Entwurf.",
-      done: "Entwurf liegt im Dossier. Gesendet wird erst, wenn du freigibst.",
+      attachment: "Neue Mail von Marco Brunner",
+      request: "Frage zur Franchise. Bitte prüfen und Antwort vorbereiten.",
+      answer: "Ich vergleiche seine Franchise mit Priminfo und nehme das Budget aus der Analyse dazu.",
+      done: "Vergleich in der Notiz, Antwort als Entwurf in Outlook. Gesendet wird erst nach deiner Freigabe.",
     },
     main: (
       <>
-        <div className="flex items-center justify-between">
-          <p className="text-[13px] font-semibold">Marco Brunner · Notizen</p>
-          <Status from="Offen" to="Entwurf" />
+        <div className="grid grid-cols-[92px_1fr] overflow-hidden rounded-lg border border-black/10 text-[9.5px]">
+          <div className="space-y-1 bg-[#f3f6fb] p-2 text-black/65 max-sm:hidden">
+            <p className="font-semibold text-[#0f6cbd]">Posteingang</p>
+            <p>Entwürfe</p>
+            <p>Gesendet</p>
+            <p>Archiv</p>
+          </div>
+          <div className="min-w-0 max-sm:col-span-2">
+            <div className="relative h-9 border-b border-black/10">
+              <div className="fl-h1 absolute inset-0 flex items-center px-2 text-black/35">Keine neuen Nachrichten</div>
+              <div className="fl-s1 absolute inset-0 flex items-center gap-2 border-l-[3px] border-[#0f6cbd] bg-[#eaf2fc] px-2">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c7d9f2] text-[8px] font-semibold text-[#0f6cbd]">MB</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-bold">Marco Brunner</span>
+                  <span className="block truncate text-black/60">Frage zur Franchise</span>
+                </span>
+                <span className="text-black/40">09:14</span>
+              </div>
+            </div>
+            <div className="fl-s2 border-b border-black/10 px-2 py-1.5 text-black/70">
+              <p className="font-semibold text-black">Frage zur Franchise</p>
+              <p className="mt-0.5">Hallo, lohnt sich für mich eine höhere Franchise? Ich war dieses Jahr kaum beim Arzt. Gruss Marco</p>
+            </div>
+            <div className="fl-s6 px-2 py-1.5">
+              <p className="flex items-center justify-between text-black/45">
+                <span>Antwort an Marco Brunner</span>
+                <span className="rounded bg-[#e7e7ea] px-1 text-[8px] font-semibold uppercase">Entwurf</span>
+              </p>
+              <p className="mt-0.5 text-black/75">
+                Hallo Marco, ich habe deine Franchise verglichen: Mit CHF 2&apos;500 statt CHF 300 sparst du bei deiner Kasse rund CHF 50 pro Monat. Bei deinem Budget passt das. Wollen wir es am Donnerstag kurz besprechen?
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="fl-s3 mt-2 rounded-lg bg-[#f4f5fb] p-2.5 text-[10px]">
-          <p className="flex items-center gap-1.5 font-semibold">
-            <Mail className="h-3.5 w-3.5 text-finly-navy" /> Eingang: Frage zur Franchise <Channel kind="mail" className="ml-auto" />
-          </p>
-          <p className="mt-1 text-black/55">«Lohnt sich eine höhere Franchise für mich?»</p>
-        </div>
-        <div className="mt-2 rounded-lg border border-black/10 p-2.5 text-[10px] leading-relaxed">
-          <p className="fl-s4 font-semibold">Antwortentwurf</p>
-          <p className="fl-s4 mt-1 text-black/70">Hallo Marco, mit deinem Budget aus der Analyse lohnt sich …</p>
-          <p className="fl-s5 text-black/70">Ich schlage dir zwei Varianten vor und rufe dich am Donnerstag an.</p>
-        </div>
-        <TaskCard title="Rückruf Marco Brunner · Do 10:00" note="Von Claude vorgeschlagen" />
+        <MousePointer2 className="fl-click absolute top-24 left-1/2 h-5 w-5 fill-white text-black" />
+        <TaskCard title="Notiz: Franchise-Vergleich Priminfo" note="Von Claude abgelegt · Marco Brunner" />
         <Approve label="Prüfen und senden" done="Gesendet" />
+        <div className="fl-peek absolute inset-3 z-10 overflow-hidden rounded-xl bg-white text-[9.5px] shadow-[0_10px_40px_rgba(11,20,101,0.25)] ring-1 ring-black/10">
+          <div className="flex items-center gap-2 bg-[#f1f1f4] px-3 py-1.5 text-black/50">
+            <span className="h-2 w-2 rounded-full bg-[#f0868b]" />
+            <span className="h-2 w-2 rounded-full bg-brand-gold" />
+            <span className="rounded bg-white px-2 py-0.5">priminfo.admin.ch</span>
+          </div>
+          <div className="p-3">
+            <p className="text-[11px] font-semibold">Prämienvergleich Grundversicherung</p>
+            <p className="mt-0.5 text-black/50">Erwachsene ab 26 · Hausarztmodell · mit Unfall: nein · Beispielwerte</p>
+            <table className="mt-2 w-full text-left">
+              <thead className="text-black/45">
+                <tr>
+                  <th className="py-1 font-medium">Franchise</th>
+                  <th className="py-1 font-medium">Prämie / Monat</th>
+                  <th className="py-1 font-medium">Max. Kosten / Jahr</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-black/10">
+                  <td className="py-1">CHF 300</td>
+                  <td className="py-1">CHF 392</td>
+                  <td className="py-1">CHF 5&apos;704</td>
+                </tr>
+                <tr className="border-t border-black/10 bg-finly-gold/20 font-semibold">
+                  <td className="py-1">CHF 2&apos;500</td>
+                  <td className="py-1">CHF 341</td>
+                  <td className="py-1">CHF 7&apos;292</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="mt-2 flex items-center gap-1.5 text-finly-navy">
+              <Sparkles className="h-3 w-3 text-finly-gold" /> Claude: Bei wenig Arztbesuchen ist die höhere Franchise günstiger.
+            </p>
+          </div>
+        </div>
       </>
     ),
   },
   sprache: {
-    nav: "beratungen",
-    path: "app.finpath.ch/kunden/sandra-frei",
+    nav: "kunden",
+    path: "WhatsApp Business · Chats",
     claude: {
       attachment: "WhatsApp · Sprachnachricht 1:42",
       request: "Neue Sprachnachricht von Sandra Frei. Bitte ablegen und Antwort vorbereiten.",
-      answer: "Transkript ist lokal erstellt. Ich lege die Notiz an, erstelle die Aufgabe und schreibe die Antwort.",
-      done: "Antwort als WhatsApp-Entwurf bereit. Gesendet wird erst nach deiner Freigabe.",
+      answer: "Transkript ist lokal erstellt. Ich lege die Notiz in Finly an, erstelle die Aufgabe und schreibe die Antwort.",
+      done: "Antwort steht im Chat als Entwurf. Gesendet wird erst nach deiner Freigabe.",
     },
     main: (
       <>
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-[13px] font-semibold">Sandra Frei · Nachrichten</p>
-          <span className="flex gap-1">
-            <Channel kind="whatsapp" />
-            <Channel kind="mail" />
-          </span>
-        </div>
-        <div className="mt-2 rounded-lg bg-[#efeae2] p-2 text-[10px]">
-          <div className="fl-s1 flex max-w-[85%] items-center gap-2 rounded-lg rounded-tl-none bg-white px-2 py-1.5 shadow-sm">
-            <AudioLines className="h-4 w-4 shrink-0 text-[#128c4a]" />
-            <span className="flex h-3 flex-1 items-end gap-0.5">
-              {[40, 70, 30, 90, 55, 80, 35, 65, 45, 85, 50, 30, 75, 60].map((h, i) => (
-                <span key={i} className="flex-1 rounded-sm bg-[#128c4a]/60" style={{ height: `${h}%` }} />
-              ))}
+        <div className="overflow-hidden rounded-lg border border-black/10 text-[10px]">
+          <div className="flex items-center gap-2 bg-[#008069] px-2.5 py-1.5 text-white">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25 text-[9px] font-semibold">SF</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">Sandra Frei</span>
+              <span className="relative block h-3 text-[8.5px] text-white/75">
+                <span className="fl-h2 absolute inset-0">nimmt auf …</span>
+                <span className="fl-s2 absolute inset-0">online</span>
+              </span>
             </span>
-            <span className="text-black/45">1:42</span>
+            <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[8px]">mit Finly verbunden</span>
           </div>
-          <p className="fl-s2 mt-1.5 flex max-w-[85%] items-center gap-1.5 rounded-lg rounded-tl-none bg-white px-2 py-1.5 shadow-sm">
-            <Mail className="h-3 w-3 text-finly-navy" /> Per Mail: PK-Ausweis.pdf
-          </p>
-          <p className="fl-s6 mt-1.5 ml-auto max-w-[85%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-2 py-1.5 shadow-sm">
-            Hallo Sandra, danke für deine Nachricht und den Ausweis. Ich schicke dir die Offerte für die Säule 3a bis Freitag. <span className="text-black/40">Entwurf</span>
-          </p>
+          <div className="space-y-1.5 bg-[#efeae2] p-2">
+            <p className="mx-auto w-fit rounded bg-white/80 px-2 py-0.5 text-[8.5px] text-black/50">HEUTE</p>
+            <p className="max-w-[80%] rounded-lg rounded-tl-none bg-white px-2 py-1 shadow-sm">
+              Hallo Sandra, gerne. Schick mir einfach deinen PK-Ausweis. <span className="text-[8px] text-black/40">Mo 16:02</span>
+            </p>
+            <div className="fl-s1 flex max-w-[80%] items-center gap-2 rounded-lg rounded-tl-none bg-white px-2 py-1.5 shadow-sm">
+              <AudioLines className="h-4 w-4 shrink-0 text-[#128c4a]" />
+              <span className="flex h-3 flex-1 items-end gap-0.5">
+                {[40, 70, 30, 90, 55, 80, 35, 65, 45, 85, 50, 30, 75, 60].map((h, i) => (
+                  <span key={i} className="flex-1 rounded-sm bg-[#128c4a]/60" style={{ height: `${h}%` }} />
+                ))}
+              </span>
+              <span className="text-[8px] text-black/40">1:42 · 09:41</span>
+            </div>
+            <p className="fl-s3 mx-auto w-fit rounded bg-[#fff5c4] px-2 py-0.5 text-[8.5px] text-black/60">
+              Lokal transkribiert · Notiz in Finly abgelegt
+            </p>
+            <p className="fl-s9 ml-auto max-w-[80%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-2 py-1 shadow-sm">
+              Hallo Sandra, danke für deine Nachricht. Die Offerte für die Säule 3a schicke ich dir bis Freitag.{" "}
+              <span className="text-[8px] text-[#53bdeb]">09:46 ✓✓</span>
+            </p>
+          </div>
+          <div className="relative flex h-8 items-center gap-2 bg-[#f0f2f5] px-2">
+            <span className="relative h-6 flex-1 rounded-full bg-white">
+              <span className="fl-h6 absolute inset-0 flex items-center px-2.5 text-black/35">Nachricht</span>
+              <span className="fl-s6 fl-h9 absolute inset-0 flex items-center truncate px-2.5 text-black/80">
+                Hallo Sandra, danke für deine Nachricht. Die Offerte …
+              </span>
+            </span>
+          </div>
         </div>
-        <div className="mt-2 rounded-lg border border-black/10 p-2.5 text-[10px] leading-relaxed">
-          <p className="fl-s3 font-semibold">Notiz aus der Sprachnachricht · lokal transkribiert</p>
-          <p className="fl-s4 mt-1 text-black/70">• Wünscht Offerte für Säule 3a</p>
-          <p className="fl-s4 text-black/70">• PK-Ausweis per Mail erhalten, im Dossier abgelegt</p>
+        <div className="fl-s4 mt-2 rounded-lg border border-black/10 p-2 text-[9.5px]">
+          <p className="font-semibold">Finly · Notiz Sandra Frei</p>
+          <p className="text-black/65">Wünscht Offerte Säule 3a · PK-Ausweis kam per Mail und liegt im Dossier</p>
         </div>
-        <TaskCard title="Offerte Säule 3a · Sandra Frei" note="Von Claude erstellt · Berater" />
         <Approve label="Per WhatsApp senden" done="Gesendet" />
-      </>
-    ),
-  },
-  unterlagen: {
-    nav: "pages",
-    path: "app.finpath.ch/pages/factsheets",
-    claude: {
-      request: "Mach ein Factsheet zur Säule 3a für Kundinnen und Kunden.",
-      answer: "Ich schreibe einen Entwurf nach unserer Vorlage und lege ihn in den Pages ab.",
-      done: "Der Entwurf ist bereit. Freigegeben wird von dir.",
-    },
-    main: (
-      <>
-        <div className="flex items-center justify-between">
-          <p className="flex items-center gap-1.5 text-[13px] font-semibold">
-            <SquarePen className="h-4 w-4 text-finly-navy" /> Factsheet Säule 3a
-          </p>
-          <Status from="Leer" to="Entwurf" />
-        </div>
-        <div className="mt-2 space-y-1.5 rounded-lg border border-black/10 p-2.5 text-[10px]">
-          <p className="fl-s3 text-[12px] font-bold text-finly-navy">Säule 3a kurz erklärt</p>
-          <p className="fl-s3 text-black/70">Steuern sparen und fürs Alter vorsorgen.</p>
-          <div className="fl-s4 grid grid-cols-2 gap-1.5">
-            <span className="rounded bg-finly-lilac/50 px-2 py-1.5 font-medium text-finly-navy">Für wen?</span>
-            <span className="rounded bg-finly-lilac/50 px-2 py-1.5 font-medium text-finly-navy">Wie viel?</span>
-            <span className="rounded bg-finly-lilac/50 px-2 py-1.5 font-medium text-finly-navy">Bank oder Versicherung?</span>
-            <span className="rounded bg-finly-lilac/50 px-2 py-1.5 font-medium text-finly-navy">Bezug</span>
-          </div>
-          <p className="fl-s5 text-black/55">Quelle und Stand werden automatisch ergänzt.</p>
-        </div>
-        <TaskCard title="Review Factsheet Säule 3a" note="Von Claude erstellt · Marketing" />
-        <Approve />
       </>
     ),
   },

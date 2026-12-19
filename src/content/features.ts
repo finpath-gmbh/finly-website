@@ -1,3 +1,4 @@
+import type { FlowKey } from "@/components/mockups/FeatureFlow";
 import type { ViewName } from "@/components/mockups/FinlyUI";
 
 /**
@@ -15,6 +16,8 @@ export interface Feature {
   view: ViewName;
   /** Show the clickable analysis preview instead of a single view. */
   explorer?: boolean;
+  /** Show a looping walkthrough (FeatureFlow) in the hero instead of the still view. */
+  flow?: FlowKey;
   /** Show the animated AI demo (Claude records an application). */
   demo?: boolean;
   /** Visible label for parts that are not available yet, e.g. "In Entwicklung". */
@@ -157,6 +160,7 @@ export const features: Feature[] = [
     intro:
       "Zufriedene Kunden empfehlen gern weiter, wenn es einfach ist. Mit Peerly bekommt jede Kundin ihren persönlichen Link. Wer ihn öffnet, sieht kurze Erklärvideos zu deiner Beratung. Finpath nutzt Peerly selbst.",
     view: "peerly",
+    flow: "peerly",
     points: [
       { title: "Persönlicher Link", text: "Jede Kundin hat ihren eigenen Empfehlungslink." },
       { title: "Kurze Erklärvideos", text: "Wer den Link öffnet, versteht in wenigen Minuten, wie du berätst." },
@@ -181,6 +185,7 @@ export const features: Feature[] = [
     intro:
       "Das Maklermandat ist Teil der Analyse. Die Kundin unterschreibt digital auf dem Tablet oder Handy, das signierte Dokument liegt sofort im Dossier. Pro Versicherer hältst du fest, wofür die Einwilligung gilt.",
     view: "mandate",
+    flow: "mandate",
     points: [
       { title: "Digital unterschreiben", text: "Ohne Ausdruck, Scan und Nachfassen." },
       { title: "Mandatsprivilegien", text: "Einwilligungen pro Versicherer strukturiert und nachvollziehbar." },

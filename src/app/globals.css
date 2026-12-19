@@ -307,16 +307,14 @@ body {
 .fl-ai:has([data-scene="antrag"]:checked) [data-scene-panel="antrag"],
 .fl-ai:has([data-scene="abo"]:checked) [data-scene-panel="abo"],
 .fl-ai:has([data-scene="mail"]:checked) [data-scene-panel="mail"],
-.fl-ai:has([data-scene="sprache"]:checked) [data-scene-panel="sprache"],
-.fl-ai:has([data-scene="unterlagen"]:checked) [data-scene-panel="unterlagen"] {
+.fl-ai:has([data-scene="sprache"]:checked) [data-scene-panel="sprache"] {
   display: block;
 }
 .fl-ai:has([data-scene="aufgabe"]:checked) [data-scene-chip="aufgabe"],
 .fl-ai:has([data-scene="antrag"]:checked) [data-scene-chip="antrag"],
 .fl-ai:has([data-scene="abo"]:checked) [data-scene-chip="abo"],
 .fl-ai:has([data-scene="mail"]:checked) [data-scene-chip="mail"],
-.fl-ai:has([data-scene="sprache"]:checked) [data-scene-chip="sprache"],
-.fl-ai:has([data-scene="unterlagen"]:checked) [data-scene-chip="unterlagen"] {
+.fl-ai:has([data-scene="sprache"]:checked) [data-scene-chip="sprache"] {
   background: var(--color-brand-gold);
   color: var(--color-brand-ink);
 }
@@ -324,16 +322,14 @@ body {
 .fl-ai:has([data-scene="antrag"]:checked) [data-scene-chip="antrag"] :is(p, [data-hint]),
 .fl-ai:has([data-scene="abo"]:checked) [data-scene-chip="abo"] :is(p, [data-hint]),
 .fl-ai:has([data-scene="mail"]:checked) [data-scene-chip="mail"] :is(p, [data-hint]),
-.fl-ai:has([data-scene="sprache"]:checked) [data-scene-chip="sprache"] :is(p, [data-hint]),
-.fl-ai:has([data-scene="unterlagen"]:checked) [data-scene-chip="unterlagen"] :is(p, [data-hint]) {
+.fl-ai:has([data-scene="sprache"]:checked) [data-scene-chip="sprache"] :is(p, [data-hint]) {
   color: color-mix(in srgb, var(--color-brand-ink) 75%, transparent);
 }
 .fl-ai:has([data-scene="aufgabe"]:focus-visible) [data-scene-chip="aufgabe"],
 .fl-ai:has([data-scene="antrag"]:focus-visible) [data-scene-chip="antrag"],
 .fl-ai:has([data-scene="abo"]:focus-visible) [data-scene-chip="abo"],
 .fl-ai:has([data-scene="mail"]:focus-visible) [data-scene-chip="mail"],
-.fl-ai:has([data-scene="sprache"]:focus-visible) [data-scene-chip="sprache"],
-.fl-ai:has([data-scene="unterlagen"]:focus-visible) [data-scene-chip="unterlagen"] {
+.fl-ai:has([data-scene="sprache"]:focus-visible) [data-scene-chip="sprache"] {
   outline: 2px solid var(--color-brand-gold);
   outline-offset: 2px;
 }

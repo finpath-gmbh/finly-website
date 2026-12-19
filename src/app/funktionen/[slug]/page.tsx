@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { AiDemo } from "@/components/mockups/AiDemo";
+import { FeatureFlow } from "@/components/mockups/FeatureFlow";
 import { AnalysisExplorer } from "@/components/mockups/AnalysisExplorer";
 import { View } from "@/components/mockups/FinlyUI";
 import { Icon } from "@/components/ui/Icon";
@@ -62,7 +63,13 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
               </div>
             </div>
             <div className="fp-enter fp-delay-1">
-              {feature.explorer ? <AnalysisExplorer start="budget" id="feature" /> : <View name={feature.view} />}
+              {feature.explorer ? (
+                <AnalysisExplorer start="budget" id="feature" />
+              ) : feature.flow ? (
+                <FeatureFlow flow={feature.flow} />
+              ) : (
+                <View name={feature.view} />
+              )}
               <p className="mt-3 text-center text-xs text-brand-ink/45">Beispieldaten, keine echten Kunden.</p>
             </div>
           </div>
