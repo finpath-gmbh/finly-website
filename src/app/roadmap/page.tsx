@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, Hammer } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, FlaskConical, Hammer } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/ui/SectionHead";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -39,6 +39,22 @@ export default function RoadmapPage() {
           </div>
 
           <div className="space-y-6">
+            <Reveal>
+              <div className="rounded-[2rem] bg-linear-to-br from-brand-gold-soft to-white p-8 ring-1 ring-brand-gold/40">
+                <h2 className="flex items-center gap-3 text-2xl font-bold">
+                  <FlaskConical className="h-6 w-6 text-brand-purple" aria-hidden="true" /> Beta
+                </h2>
+                <p className="mt-2 text-sm text-brand-ink/65">Im Test bei Finpath. Für Interessenten auf Anfrage.</p>
+                <ul className="mt-6 space-y-3">
+                  {r.beta.map((item) => (
+                    <li key={item} className="flex gap-3 rounded-2xl bg-white p-4 text-sm font-medium ring-1 ring-brand-gold/30">
+                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-gold" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
             <Reveal>
               <div className="fp-lines-dark rounded-[2rem] bg-brand-purple p-8 text-white">
                 <h2 className="flex items-center gap-3 text-2xl font-bold">

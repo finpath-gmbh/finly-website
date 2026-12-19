@@ -13,24 +13,28 @@ export const roadmapMeta = {
 export const roadmap = {
   eyebrow: "Roadmap",
   title: "Wo wir stehen und was kommt",
-  text: "Finly wird von der Finpath GmbH laufend weiterentwickelt. Hier siehst du, was heute verfügbar ist, woran wir arbeiten und was geplant ist.",
+  text: "Finly wird von der Finpath GmbH laufend weiterentwickelt. Hier siehst du, was heute verfügbar ist, was in der Beta läuft, woran wir arbeiten und was geplant ist.",
   /** Available today in the Finpath instance. No dates on purpose. */
   done: [
     { title: "Bedarfsanalyse und Kundendossier", text: "Geführte Analyse mit Grafiken, Kunden, Familien und Firmen an einem Ort." },
     { title: "Mandate digital unterschreiben", text: "Maklermandat und Mandatsprivilegien pro Versicherer, digital signiert." },
-    { title: "Policen, Anträge und Ausschreibungen", text: "Policen mit Fristen, Antragsmanagement mit KI-Unterstützung, Ausschreibungen aus der Analyse." },
+    { title: "Policen, Anträge und Ausschreibungen", text: "Policen mit Fristen, Antragsmanagement, Ausschreibungen aus der Analyse." },
     { title: "Courtagenmanagement", text: "Courtagen pro Police und pro Berater aufgeteilt, mit allen Beteiligten." },
     { title: "Aufgaben, Kanban und Vorlagen", text: "Fristen werden zu Aufgaben, Boards für Teams, eigene PDF-Vorlagen." },
     { title: "Honorare per QR-Rechnung", text: "Beratungshonorare direkt aus Finly abrechnen." },
   ],
+  /** In testing with Finpath, shown as «Beta» (decision Fynn 19.12.2026). */
+  beta: [
+    "Advisely: interaktive Beratung statt PDF-Bericht",
+    "KI im Antragsmanagement: Police und Antrag aus Dokumenten erfassen, auch für ganze Familien",
+    "KI-Berichte: Vergleiche und Berichtsentwürfe aus den Kundendaten in Finly",
+  ],
   now: [
+    "Signaturen aus Finly für weitere Dokumente wie Beratungsprotokolle und Kündigungen",
     "FINMA-Reporting: Zahlen für die jährliche Meldung direkt aus Finly",
-    "KI im Antragsmanagement: Police und Antrag in einem Schritt, auch für ganze Familien",
-    "Vollständigere KI-Auswertung von Antrags- und Policendokumenten",
-    "Beratungsprotokolle und Kündigungen direkt aus Finly signieren lassen",
-    "Neues Beratungstool mit KI",
   ],
   later: [
+    "Neues Beratungstool mit KI",
     "Kontaktbuch",
     "Kundenübergreifende Potenziale, Policen und Dokumente",
     "Familienverknüpfungen mit Verlauf",
@@ -90,11 +94,11 @@ export const ai = {
   text: "Bei Finpath erledigt der KI-Assistent Claude einen grossen Teil der Routinearbeit rund um Finly. Der Mensch entscheidet, Claude bereitet vor.",
   flow: ["Auftrag", "Claude bereitet vor", "Du prüfst und gibst frei", "Abgelegt in Finly"],
   examples: [
-    { icon: "FileSignature", title: "Anträge erfassen", text: "Unterschriebener Antrag rein, Claude legt ihn in Finly ab, ergänzt die Daten und erstellt die Aufgabe für den Innendienst." },
-    { icon: "Receipt", title: "Abos und Rechnungen", text: "Neue Kundenabos werden angelegt und in der Finly-Aufgabe protokolliert." },
-    { icon: "Mail", title: "Mails und Nachrichten", text: "Antworten werden als Entwurf vorbereitet. Gesendet wird nur vom Menschen." },
-    { icon: "Mic", title: "Sprachnachrichten", text: "Werden lokal auf dem eigenen Computer in Text umgewandelt, ohne Cloud." },
-    { icon: "FileText", title: "Unterlagen und Website", text: "Factsheets, Präsentationen und Änderungen an der Website entstehen im Gespräch mit Claude." },
+    { icon: "FileSignature", key: "antrag", title: "Anträge erfassen", text: "Unterschriebener Antrag rein, Claude legt ihn in Finly ab, ergänzt die Daten und erstellt die Aufgabe für den Innendienst." },
+    { icon: "Receipt", key: "abo", title: "Abos und Rechnungen", text: "Neue Kundenabos werden angelegt und in der Finly-Aufgabe protokolliert." },
+    { icon: "Mail", key: "mail", title: "Mails und Nachrichten", text: "Antworten werden als Entwurf vorbereitet. Gesendet wird nur vom Menschen." },
+    { icon: "Mic", key: "sprache", title: "Sprachnachrichten", text: "Werden lokal auf dem eigenen Computer in Text umgewandelt, ohne Cloud." },
+    { icon: "FileText", key: "unterlagen", title: "Unterlagen und Website", text: "Factsheets, Präsentationen und Änderungen an der Website entstehen im Gespräch mit Claude." },
   ],
   privacy: {
     title: "Mit Blick auf den Datenschutz eingerichtet",

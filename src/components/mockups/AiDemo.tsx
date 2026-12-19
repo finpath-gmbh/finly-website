@@ -1,110 +1,321 @@
-import { Bot, Check, FileText, MousePointer2, Paperclip, Sparkles } from "lucide-react";
+import type { ReactNode } from "react";
+import {
+  AudioLines, Bot, Check, FileText, Mail, MousePointer2, Paperclip, Receipt, SquarePen, Sparkles,
+} from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
+import { ai } from "@/content/pages";
+import { FinlySideNav } from "./FinlyUI";
 
 /*
- * Looping "screen recording": Claude records a signed application in Finly, step by step.
- * Pure CSS animation (classes fl-s1 … fl-s9 and fl-h* in globals.css). Sample data only.
- * With reduced motion the final state is shown without animation.
+ * Looping "screen recordings" inside Finly: Claude works in a side panel, Finly fills up next to it.
+ * One scene per AI example (ai.examples). Scenes switch with radio inputs and :has (globals.css),
+ * so it works without JavaScript. Timing classes fl-s1 … fl-s9 / fl-h* restart when a scene is shown.
+ * Sample data only. With reduced motion the final state is shown without animation.
  */
+
+export type SceneKey = "antrag" | "abo" | "mail" | "sprache" | "unterlagen";
 
 function Row({ label, value, step }: { label: string; value: string; step: number }) {
   return (
-    <div className="grid grid-cols-[92px_1fr] items-center gap-2 border-b border-black/5 py-1.5 text-[10.5px]">
+    <div className="grid grid-cols-[88px_1fr] items-center gap-2 border-b border-black/5 py-1.5 text-[10.5px]">
       <span className="text-black/50">{label}</span>
       <span className="relative h-5 rounded bg-[#f4f5fb]">
-        <span className={cn("absolute inset-0 flex items-center px-2 font-medium text-black", `fl-s${step}`)}>{value}</span>
+        <span className={cn("absolute inset-0 flex items-center truncate px-2 font-medium text-black", `fl-s${step}`)}>{value}</span>
       </span>
     </div>
   );
 }
 
-export function AiDemo({ className }: { className?: string }) {
+function Status({ from, to }: { from: string; to: string }) {
   return (
-    <div className={cn("fl-demo font-sans", className)} aria-hidden="true">
-      <div className="fl-window">
-        <div className="flex items-center gap-2 border-b border-finly-navy/10 bg-[#f4f5fb] px-4 py-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#f0868b]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-brand-gold" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#8fd19e]" />
-          <span className="ml-3 rounded-md bg-white px-3 py-0.5 text-[11px] text-finly-navy/50">app.finpath.ch</span>
-          <span className="ml-auto flex items-center gap-1.5 text-[10px] font-semibold text-[#c2424a]">
-            <span className="fl-pulse h-2 w-2 rounded-full bg-[#e5484d]" /> Aufnahme
-          </span>
-        </div>
-        <div className="h-0.5 bg-finly-lilac/60">
-          <span className="fl-loopbar block h-full bg-finly-gold" />
-        </div>
-        <div className="grid sm:grid-cols-[0.9fr_1.1fr]">
-          {/* Chat with Claude */}
-          <div className="space-y-2.5 bg-brand-ink p-4 text-[10.5px] text-white">
-            <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wide text-white/50 uppercase">
-              <Bot className="h-3.5 w-3.5" /> Claude
-            </p>
-            <div className="fl-s1 ml-6 rounded-xl rounded-tr-sm bg-white/12 p-2.5">
-              <p className="flex items-center gap-1.5 font-medium">
-                <Paperclip className="h-3.5 w-3.5 text-brand-gold" /> Antrag_Hausrat.pdf
-              </p>
-              <p className="mt-1 text-white/75">Bitte bei Lea Baumann erfassen.</p>
-            </div>
-            <div className="relative mr-6">
-              <div className="fl-h2 absolute flex gap-1 rounded-xl bg-brand-purple px-3 py-2.5">
-                <span className="fl-pulse h-1.5 w-1.5 rounded-full bg-white" />
-                <span className="fl-pulse h-1.5 w-1.5 rounded-full bg-white [animation-delay:0.2s]" />
-                <span className="fl-pulse h-1.5 w-1.5 rounded-full bg-white [animation-delay:0.4s]" />
-              </div>
-              <div className="fl-s2 rounded-xl rounded-tl-sm bg-brand-purple p-2.5">
-                Ich lese den Antrag, lege ihn im Dossier ab und fülle die Angaben aus.
-              </div>
-            </div>
-            <div className="fl-s8 mr-6 rounded-xl rounded-tl-sm bg-brand-purple p-2.5">
-              Fertig. Die Aufgabe für den Innendienst ist erstellt. Bitte prüfen und freigeben.
-            </div>
-          </div>
+    <span className="relative inline-block h-4 w-24">
+      <span className="fl-h6 absolute inset-0 flex items-center justify-end">
+        <span className="rounded bg-[#e7e7ea] px-1.5 py-0.5 text-[9px] font-semibold text-[#55566a] uppercase">{from}</span>
+      </span>
+      <span className="fl-s6 absolute inset-0 flex items-center justify-end">
+        <span className="rounded bg-[#fdeccb] px-1.5 py-0.5 text-[9px] font-semibold text-[#9a6a07] uppercase">{to}</span>
+      </span>
+    </span>
+  );
+}
 
-          {/* Finly application form */}
-          <div className="bg-white p-4 text-black">
-            <div className="flex items-center justify-between">
-              <p className="text-[13px] font-semibold text-black">Antrag · Lea Baumann</p>
-              <span className="relative inline-block h-4 w-20">
-                <span className="fl-h6 absolute inset-0 flex items-center justify-end">
-                  <span className="rounded bg-[#e7e7ea] px-1.5 py-0.5 text-[9px] font-semibold text-[#55566a] uppercase">Entwurf</span>
-                </span>
-                <span className="fl-s6 absolute inset-0 flex items-center justify-end">
-                  <span className="rounded bg-[#fdeccb] px-1.5 py-0.5 text-[9px] font-semibold text-[#9a6a07] uppercase">Eingereicht</span>
-                </span>
-              </span>
-            </div>
-            <div className="mt-2">
-              <Row label="Versicherer" value="Versicherer B" step={3} />
-              <Row label="Sparte" value="Hausrat & Haftpflicht" step={4} />
-              <Row label="Beginn" value="01.01.2027" step={4} />
-              <Row label="Prämie / Jahr" value="CHF 386" step={5} />
-              <Row label="Berater" value="Lena Meier" step={5} />
-            </div>
-            <p className="fl-s5 mt-2 flex items-center gap-1.5 text-[10px] font-medium text-finly-navy">
-              <FileText className="h-3.5 w-3.5" /> Antrag_Hausrat.pdf im Dossier abgelegt
-            </p>
-            <div className="fl-s7 mt-2.5 rounded-lg border border-finly-navy/15 bg-[#f4f5fb] p-2">
-              <p className="text-[10.5px] font-semibold">AM: Hausrat / Versicherer B</p>
-              <p className="mt-0.5 flex items-center gap-1.5 text-[9.5px] text-black/55">
-                <Sparkles className="h-3 w-3 text-finly-gold" /> Von Claude erstellt · Innendienst
-              </p>
-            </div>
-            <div className="relative mt-3 flex justify-end">
-              <span className="fl-h9 rounded-full bg-finly-navy px-4 py-1.5 text-[11px] font-semibold text-white">Freigeben</span>
-              <span className="fl-s9 absolute right-0 flex items-center gap-1 rounded-full bg-emerald-600 px-4 py-1.5 text-[11px] font-semibold text-white">
-                <Check className="h-3.5 w-3.5" /> Freigegeben
-              </span>
-              <MousePointer2 className="fl-cursor absolute top-3 right-8 h-5 w-5 fill-white text-black" />
-            </div>
-          </div>
-        </div>
+function TaskCard({ title, note }: { title: string; note: string }) {
+  return (
+    <div className="fl-s7 mt-2.5 rounded-lg border border-finly-navy/15 bg-[#f4f5fb] p-2">
+      <p className="text-[10.5px] font-semibold">{title}</p>
+      <p className="mt-0.5 flex items-center gap-1.5 text-[9.5px] text-black/55">
+        <Sparkles className="h-3 w-3 text-finly-gold" /> {note}
+      </p>
+    </div>
+  );
+}
+
+function Approve({ label = "Freigeben", done = "Freigegeben" }: { label?: string; done?: string }) {
+  return (
+    <div className="relative mt-3 flex justify-end">
+      <span className="fl-h9 rounded-full bg-finly-navy px-4 py-1.5 text-[11px] font-semibold text-white">{label}</span>
+      <span className="fl-s9 absolute right-0 flex items-center gap-1 rounded-full bg-emerald-600 px-4 py-1.5 text-[11px] font-semibold text-white">
+        <Check className="h-3.5 w-3.5" /> {done}
+      </span>
+      <MousePointer2 className="fl-cursor absolute top-3 right-8 h-5 w-5 fill-white text-black" />
+    </div>
+  );
+}
+
+/** Claude docked as a side panel inside Finly: request, typing, answer, final note. */
+function ClaudePanel({ request, attachment, answer, done }: { request: string; attachment?: string; answer: string; done: string }) {
+  return (
+    <div className="space-y-2.5 border-l border-finly-navy/10 bg-[#faf9fd] p-3 text-[10.5px] text-black sm:w-[42%] sm:shrink-0">
+      <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wide text-brand-purple uppercase">
+        <Bot className="h-3.5 w-3.5" /> Claude
+      </p>
+      <div className="fl-s1 ml-5 rounded-xl rounded-tr-sm bg-finly-lilac/70 p-2.5 text-finly-navy">
+        {attachment && (
+          <p className="flex items-center gap-1.5 font-medium">
+            <Paperclip className="h-3.5 w-3.5" /> {attachment}
+          </p>
+        )}
+        <p className={attachment ? "mt-1" : undefined}>{request}</p>
       </div>
-      <ol className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px] font-medium text-brand-ink/60">
-        <li className="rounded-full bg-white px-2 py-1.5 ring-1 ring-brand-purple/10">1. Antrag rein</li>
-        <li className="rounded-full bg-white px-2 py-1.5 ring-1 ring-brand-purple/10">2. Claude erfasst</li>
-        <li className="rounded-full bg-brand-gold px-2 py-1.5 text-brand-ink">3. Du gibst frei</li>
-      </ol>
+      <div className="relative mr-5">
+        <div className="fl-h2 absolute flex gap-1 rounded-xl bg-brand-purple px-3 py-2.5">
+          <span className="fl-pulse h-1.5 w-1.5 rounded-full bg-white" />
+          <span className="fl-pulse h-1.5 w-1.5 rounded-full bg-white [animation-delay:0.2s]" />
+          <span className="fl-pulse h-1.5 w-1.5 rounded-full bg-white [animation-delay:0.4s]" />
+        </div>
+        <div className="fl-s2 rounded-xl rounded-tl-sm bg-brand-purple p-2.5 text-white">{answer}</div>
+      </div>
+      <div className="fl-s8 mr-5 rounded-xl rounded-tl-sm bg-brand-purple p-2.5 text-white">{done}</div>
+    </div>
+  );
+}
+
+const scenes: Record<SceneKey, { nav: string; path: string; claude: Parameters<typeof ClaudePanel>[0]; main: ReactNode }> = {
+  antrag: {
+    nav: "verwaltung",
+    path: "app.finpath.ch/verwaltung/antraege",
+    claude: {
+      attachment: "Antrag_Hausrat.pdf",
+      request: "Bitte bei Lea Baumann erfassen.",
+      answer: "Ich lese den Antrag, lege ihn im Dossier ab und fülle die Angaben aus.",
+      done: "Fertig. Die Aufgabe für den Innendienst ist erstellt. Bitte prüfen und freigeben.",
+    },
+    main: (
+      <>
+        <div className="flex items-center justify-between">
+          <p className="text-[13px] font-semibold">Antrag · Lea Baumann</p>
+          <Status from="Entwurf" to="Eingereicht" />
+        </div>
+        <div className="mt-2">
+          <Row label="Versicherer" value="Versicherer B" step={3} />
+          <Row label="Sparte" value="Hausrat & Haftpflicht" step={4} />
+          <Row label="Beginn" value="01.01.2027" step={4} />
+          <Row label="Prämie / Jahr" value="CHF 386" step={5} />
+          <Row label="Berater" value="Lena Meier" step={5} />
+        </div>
+        <p className="fl-s5 mt-2 flex items-center gap-1.5 text-[10px] font-medium text-finly-navy">
+          <FileText className="h-3.5 w-3.5" /> Antrag_Hausrat.pdf im Dossier abgelegt
+        </p>
+        <TaskCard title="AM: Hausrat / Versicherer B" note="Von Claude erstellt · Innendienst" />
+        <Approve />
+      </>
+    ),
+  },
+  abo: {
+    nav: "einnahmen",
+    path: "app.finpath.ch/einnahmen/abos",
+    claude: {
+      request: "Familie Keller hat das Beratungsabo abgeschlossen. Bitte anlegen.",
+      answer: "Ich lege das Abo an, erstelle die erste Rechnung und protokolliere es in der Aufgabe.",
+      done: "Erledigt. Rechnung als Entwurf bereit, Protokoll in der Aufgabe. Bitte prüfen.",
+    },
+    main: (
+      <>
+        <div className="flex items-center justify-between">
+          <p className="text-[13px] font-semibold">Abo · Familie Keller</p>
+          <Status from="Neu" to="Aktiv" />
+        </div>
+        <div className="mt-2">
+          <Row label="Paket" value="Beratungsabo Familie" step={3} />
+          <Row label="Start" value="01.01.2027" step={3} />
+          <Row label="Zahlung" value="Monatlich" step={4} />
+          <Row label="Betrag" value="laut Preisliste" step={4} />
+        </div>
+        <div className="fl-s5 mt-2 flex items-center justify-between rounded-lg border border-black/10 px-2.5 py-1.5 text-[10px]">
+          <span className="flex items-center gap-1.5 font-medium">
+            <Receipt className="h-3.5 w-3.5 text-finly-navy" /> QR-Rechnung Januar
+          </span>
+          <span className="rounded bg-[#e7e7ea] px-1.5 py-0.5 text-[9px] font-semibold text-[#55566a] uppercase">Entwurf</span>
+        </div>
+        <TaskCard title="AM: Abo / Finpath" note="Protokoll von Claude · Abo angelegt" />
+        <Approve label="Rechnung freigeben" />
+      </>
+    ),
+  },
+  mail: {
+    nav: "kunden",
+    path: "app.finpath.ch/kunden/marco-brunner",
+    claude: {
+      attachment: "Mail von Marco Brunner",
+      request: "Er fragt, ob er die Franchise erhöhen soll. Antwort vorbereiten.",
+      answer: "Ich prüfe seine Police und das Budget aus der Analyse und schreibe einen Entwurf.",
+      done: "Entwurf liegt im Dossier. Gesendet wird erst, wenn du freigibst.",
+    },
+    main: (
+      <>
+        <div className="flex items-center justify-between">
+          <p className="text-[13px] font-semibold">Marco Brunner · Notizen</p>
+          <Status from="Offen" to="Entwurf" />
+        </div>
+        <div className="fl-s3 mt-2 rounded-lg bg-[#f4f5fb] p-2.5 text-[10px]">
+          <p className="flex items-center gap-1.5 font-semibold">
+            <Mail className="h-3.5 w-3.5 text-finly-navy" /> Eingang: Frage zur Franchise
+          </p>
+          <p className="mt-1 text-black/55">«Lohnt sich eine höhere Franchise für mich?»</p>
+        </div>
+        <div className="mt-2 rounded-lg border border-black/10 p-2.5 text-[10px] leading-relaxed">
+          <p className="fl-s4 font-semibold">Antwortentwurf</p>
+          <p className="fl-s4 mt-1 text-black/70">Hallo Marco, mit deinem Budget aus der Analyse lohnt sich …</p>
+          <p className="fl-s5 text-black/70">Ich schlage dir zwei Varianten vor und rufe dich am Donnerstag an.</p>
+        </div>
+        <TaskCard title="Rückruf Marco Brunner · Do 10:00" note="Von Claude vorgeschlagen" />
+        <Approve label="Prüfen und senden" done="Gesendet" />
+      </>
+    ),
+  },
+  sprache: {
+    nav: "beratungen",
+    path: "app.finpath.ch/beratungen",
+    claude: {
+      attachment: "Sprachnachricht · 1:42",
+      request: "Transkript liegt lokal vor. Bitte als Gesprächsnotiz ablegen.",
+      answer: "Ich fasse das Gespräch zusammen und lege die nächsten Schritte als Aufgaben an.",
+      done: "Notiz und zwei Aufgaben sind erstellt. Bitte kurz prüfen.",
+    },
+    main: (
+      <>
+        <div className="flex items-center justify-between">
+          <p className="text-[13px] font-semibold">Beratung · Sandra Frei</p>
+          <Status from="Geplant" to="Protokolliert" />
+        </div>
+        <div className="mt-2 flex items-center gap-2 rounded-lg bg-[#f4f5fb] px-2.5 py-2 text-[10px]">
+          <AudioLines className="h-4 w-4 text-finly-navy" />
+          <span className="flex h-3 flex-1 items-end gap-0.5">
+            {[40, 70, 30, 90, 55, 80, 35, 65, 45, 85, 50, 30, 75, 60, 40, 90, 55, 35].map((h, i) => (
+              <span key={i} className="flex-1 rounded-sm bg-finly-navy/60" style={{ height: `${h}%` }} />
+            ))}
+          </span>
+          <span className="text-black/50">lokal transkribiert</span>
+        </div>
+        <div className="mt-2 rounded-lg border border-black/10 p-2.5 text-[10px] leading-relaxed">
+          <p className="fl-s3 font-semibold">Gesprächsnotiz</p>
+          <p className="fl-s4 mt-1 text-black/70">• Wünscht Offerte für Säule 3a</p>
+          <p className="fl-s4 text-black/70">• Pensionskassenausweis folgt per Mail</p>
+          <p className="fl-s5 text-black/70">• Nächster Termin im Februar</p>
+        </div>
+        <TaskCard title="Offerte Säule 3a · Sandra Frei" note="Von Claude erstellt · Berater" />
+        <Approve />
+      </>
+    ),
+  },
+  unterlagen: {
+    nav: "pages",
+    path: "app.finpath.ch/pages/factsheets",
+    claude: {
+      request: "Mach ein Factsheet zur Säule 3a für Kundinnen und Kunden.",
+      answer: "Ich schreibe einen Entwurf nach unserer Vorlage und lege ihn in den Pages ab.",
+      done: "Der Entwurf ist bereit. Freigegeben wird von dir.",
+    },
+    main: (
+      <>
+        <div className="flex items-center justify-between">
+          <p className="flex items-center gap-1.5 text-[13px] font-semibold">
+            <SquarePen className="h-4 w-4 text-finly-navy" /> Factsheet Säule 3a
+          </p>
+          <Status from="Leer" to="Entwurf" />
+        </div>
+        <div className="mt-2 space-y-1.5 rounded-lg border border-black/10 p-2.5 text-[10px]">
+          <p className="fl-s3 text-[12px] font-bold text-finly-navy">Säule 3a kurz erklärt</p>
+          <p className="fl-s3 text-black/70">Steuern sparen und fürs Alter vorsorgen.</p>
+          <div className="fl-s4 grid grid-cols-2 gap-1.5">
+            <span className="rounded bg-finly-lilac/50 px-2 py-1.5 font-medium text-finly-navy">Für wen?</span>
+            <span className="rounded bg-finly-lilac/50 px-2 py-1.5 font-medium text-finly-navy">Wie viel?</span>
+            <span className="rounded bg-finly-lilac/50 px-2 py-1.5 font-medium text-finly-navy">Bank oder Versicherung?</span>
+            <span className="rounded bg-finly-lilac/50 px-2 py-1.5 font-medium text-finly-navy">Bezug</span>
+          </div>
+          <p className="fl-s5 text-black/55">Quelle und Stand werden automatisch ergänzt.</p>
+        </div>
+        <TaskCard title="Review Factsheet Säule 3a" note="Von Claude erstellt · Marketing" />
+        <Approve />
+      </>
+    ),
+  },
+};
+
+const sceneKeys = Object.keys(scenes) as SceneKey[];
+
+/**
+ * The recording window. With `only`, a single scene is shown (no tabs).
+ * `id` keeps several demos on one page apart; labels elsewhere can target `${id}-${key}`.
+ */
+export function AiDemo({ id = "ai", only, className }: { id?: string; only?: SceneKey; className?: string }) {
+  const keys = only ? [only] : sceneKeys;
+  return (
+    <div className={cn("fl-demo fl-ai font-sans", className)}>
+      {keys.map((k, i) => (
+        <input
+          key={k}
+          type="radio"
+          name={`${id}-scene`}
+          id={`${id}-${k}`}
+          defaultChecked={i === 0}
+          className="sr-only"
+          data-scene={k}
+          aria-label={`Aufnahme zeigen: ${ai.examples.find((e) => e.key === k)?.title}`}
+        />
+      ))}
+      <div aria-hidden="true">
+        {keys.map((k) => {
+          const scene = scenes[k];
+          return (
+            <div key={k} data-scene-panel={k} className="fl-window">
+              <div className="flex items-center gap-2 border-b border-finly-navy/10 bg-[#f4f5fb] px-4 py-2.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#f0868b]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-gold" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#8fd19e]" />
+                <span className="ml-3 truncate rounded-md bg-white px-3 py-0.5 text-[11px] text-finly-navy/50">{scene.path}</span>
+                <span className="ml-auto flex shrink-0 items-center gap-1.5 text-[10px] font-semibold text-[#c2424a]">
+                  <span className="fl-pulse h-2 w-2 rounded-full bg-[#e5484d]" /> Aufnahme
+                </span>
+              </div>
+              <div className="h-0.5 bg-finly-lilac/60">
+                <span className="fl-loopbar block h-full bg-finly-gold" />
+              </div>
+              <div className="flex flex-col sm:flex-row">
+                <FinlySideNav active={scene.nav} compact />
+                <div className="min-w-0 flex-1 bg-white p-4 text-black">{scene.main}</div>
+                <ClaudePanel {...scene.claude} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {!only && (
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {ai.examples.map((ex) => (
+            <li key={ex.key}>
+              <label
+                htmlFor={`${id}-${ex.key}`}
+                data-scene-chip={ex.key}
+                className="flex cursor-pointer items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white ring-1 ring-white/20 transition hover:bg-white/20"
+              >
+                <Icon name={ex.icon} className="h-3.5 w-3.5" /> {ex.title}
+              </label>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

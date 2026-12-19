@@ -39,7 +39,7 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
           <Link href="/funktionen" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-brand-ink/60 hover:text-brand-purple">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Alle Funktionen
           </Link>
-          <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="grid items-center gap-12 [&>*]:min-w-0 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="fp-enter">
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-purple text-white">
                 <Icon name={feature.icon} className="h-6 w-6" />
@@ -107,7 +107,7 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
         </Reveal>
 
         {feature.demo && (
-          <div className="mt-16 grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="mt-16 grid items-center gap-10 [&>*]:min-w-0 xl:grid-cols-[0.7fr_1.3fr]">
             <div>
               <p className="eyebrow">KI im Alltag</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight">So erfasst Claude einen Antrag</h2>
@@ -116,7 +116,7 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
                 Innendienst. Du prüfst und gibst frei.
               </p>
             </div>
-            <AiDemo />
+            <AiDemo id="feature-ai" only="antrag" />
           </div>
         )}
 

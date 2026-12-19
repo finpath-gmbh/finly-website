@@ -26,6 +26,26 @@ const appNav = [
   { icon: UsersRound, label: "Teams", key: "teams" },
 ];
 
+/** The Finly side navigation on its own, e.g. for the AI demo. */
+export function FinlySideNav({ active, compact = false }: { active: string; compact?: boolean }) {
+  return (
+    <ul className={cn("shrink-0 space-y-0.5 border-r border-finly-navy/10 bg-white py-3 max-sm:hidden", compact ? "w-11" : "w-36")}>
+      {appNav.map(({ icon: IconC, label, key }) => (
+        <li
+          key={key}
+          className={cn(
+            "flex items-center gap-2.5 border-l-[3px] py-1.5 pl-3 text-[11px] font-medium",
+            key === active ? "border-finly-navy bg-finly-lilac/70 text-finly-navy" : "border-transparent text-finly-navy/70",
+          )}
+        >
+          <IconC className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+          {!compact && label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Browser-like frame with the Finly side navigation. */
 export function FinlyApp({
   active,
@@ -712,6 +732,61 @@ export function ReportingView() {
   );
 }
 
+/** Advisely: interactive consultation instead of a PDF report. Sample data, own layout. */
+export function AdviselyView() {
+  const bars = [
+    ["Heute", 62, 38],
+    ["Variante A", 78, 22],
+    ["Variante B", 91, 9],
+  ] as const;
+  return (
+    <div className="fl-window font-sans" aria-hidden="true">
+      <div className="flex items-center gap-2 border-b border-finly-navy/10 bg-[#f4f5fb] px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#f0868b]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-brand-gold" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#8fd19e]" />
+        <span className="ml-3 rounded-md bg-white px-3 py-0.5 text-[11px] text-finly-navy/50">Advisely · Beratung Familie Steiner</span>
+      </div>
+      <div className="grid gap-3 bg-white p-4 sm:grid-cols-[0.9fr_1.1fr] sm:p-5">
+        <div className="space-y-2">
+          {["Vorsorge", "Steuern", "Versicherungen", "Vergleich", "Empfehlung"].map((t, i) => (
+            <p
+              key={t}
+              className={cn(
+                "rounded-lg px-3 py-2 text-[11px] font-semibold",
+                i === 3 ? "bg-finly-navy text-white" : "bg-finly-lilac/50 text-finly-navy/80",
+              )}
+            >
+              {i + 1}. {t}
+            </p>
+          ))}
+          <p className="pt-1 text-[9px] text-black/40">Beispieldaten</p>
+        </div>
+        <Card title="Vergleich: Deckung im Erwerbsausfall">
+          <ul className="space-y-2.5">
+            {bars.map(([label, covered, gap]) => (
+              <li key={label} className="text-[10.5px]">
+                <div className="mb-1 flex justify-between">
+                  <span className="font-medium text-black/70">{label}</span>
+                  <span className="font-semibold text-finly-navy">{covered} %</span>
+                </div>
+                <span className="flex h-3 overflow-hidden rounded-full">
+                  <span className="fl-fill block h-full bg-finly-navy" style={{ width: `${covered}%` }} />
+                  <span className="block h-full bg-[repeating-linear-gradient(135deg,#f0868b_0_4px,#f8c9cb_4px_8px)]" style={{ width: `${gap}%` }} />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 flex items-center justify-between rounded-lg bg-finly-gold/15 px-3 py-2 text-[10.5px]">
+            <span className="font-semibold text-black">Empfehlung: Variante B</span>
+            <Tag tone="erledigt">Live im Gespräch</Tag>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
 export const views = {
   dashboard: DashboardView,
   expectations: ExpectationsView,
@@ -729,6 +804,7 @@ export const views = {
   mandate: MandateView,
   commission: CommissionView,
   reporting: ReportingView,
+  advisely: AdviselyView,
 };
 
 export type ViewName = keyof typeof views;

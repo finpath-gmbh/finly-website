@@ -8,7 +8,7 @@ import { ai } from "@/content/pages";
 /** How Finpath works with Claude: flow, examples and privacy rules. Used on the home and partner pages. */
 export function AiSection({ ctaHref, id }: { ctaHref: string; id?: string }) {
   return (
-    <section id={id} className="fp-slant fp-lines-dark scroll-mt-16 bg-brand-ink text-white">
+    <section id={id} className="fl-ai fp-slant fp-lines-dark scroll-mt-16 bg-brand-ink text-white">
       <div className="container-fp">
         <Reveal>
           <div className="max-w-2xl">
@@ -33,10 +33,13 @@ export function AiSection({ ctaHref, id }: { ctaHref: string; id?: string }) {
           ))}
         </ol>
 
-        <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal>
-            <AiDemo />
-          </Reveal>
+        <Reveal>
+          <div className="mt-12">
+            <AiDemo id={`${id ?? "ai"}-demo`} />
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_1.6fr]">
           <Reveal delay={0.1}>
             <div className="h-full rounded-[2rem] bg-white p-7 text-brand-ink">
               <ShieldCheck className="h-8 w-8 text-brand-purple" aria-hidden="true" />
@@ -54,23 +57,28 @@ export function AiSection({ ctaHref, id }: { ctaHref: string; id?: string }) {
               </SmartLink>
             </div>
           </Reveal>
-        </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid gap-4 sm:grid-cols-2">
           {ai.examples.map((ex, i) => (
-            <li key={ex.title}>
+            <li key={ex.title} className={i === ai.examples.length - 1 ? "sm:col-span-2" : undefined}>
               <Reveal delay={i * 0.05} className="h-full">
-                <div className="h-full rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+                <label
+                  htmlFor={`${id ?? "ai"}-demo-${ex.key}`}
+                  data-scene-chip={ex.key}
+                  className="block h-full cursor-pointer rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 transition hover:bg-white/10"
+                >
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-purple text-brand-gold">
                     <Icon name={ex.icon} />
                   </span>
                   <h3 className="mt-3 font-semibold">{ex.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-white/70">{ex.text}</p>
-                </div>
+                  <span data-hint className="mt-2 inline-block text-xs font-semibold text-brand-gold">Aufnahme ansehen ↑</span>
+                </label>
               </Reveal>
             </li>
           ))}
         </ul>
+        </div>
       </div>
     </section>
   );

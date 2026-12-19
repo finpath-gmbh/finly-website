@@ -261,35 +261,88 @@ body {
   display: none;
 }
 .fl-explorer:has([data-step="erwartungen"]:checked) [data-panel="erwartungen"],
+.fl-explorer:has([data-step="personalien"]:checked) [data-panel="personalien"],
+.fl-explorer:has([data-step="ziele"]:checked) [data-panel="ziele"],
 .fl-explorer:has([data-step="budget"]:checked) [data-panel="budget"],
 .fl-explorer:has([data-step="vermoegen"]:checked) [data-panel="vermoegen"],
 .fl-explorer:has([data-step="versicherungen"]:checked) [data-panel="versicherungen"],
+.fl-explorer:has([data-step="gesundheit"]:checked) [data-panel="gesundheit"],
 .fl-explorer:has([data-step="erwerbsausfall"]:checked) [data-panel="erwerbsausfall"],
+.fl-explorer:has([data-step="kinder"]:checked) [data-panel="kinder"],
 .fl-explorer:has([data-step="anlagen"]:checked) [data-panel="anlagen"],
 .fl-explorer:has([data-step="mandat"]:checked) [data-panel="mandat"],
-.fl-explorer:has([data-step="empfehlungen"]:checked) [data-panel="empfehlungen"] {
+.fl-explorer:has([data-step="checkliste"]:checked) [data-panel="checkliste"],
+.fl-explorer:has([data-step="empfehlungen"]:checked) [data-panel="empfehlungen"],
+.fl-explorer:has([data-step="abschluss"]:checked) [data-panel="abschluss"] {
   display: block;
 }
 .fl-explorer:has([data-step="erwartungen"]:checked) [data-chip="erwartungen"],
+.fl-explorer:has([data-step="personalien"]:checked) [data-chip="personalien"],
+.fl-explorer:has([data-step="ziele"]:checked) [data-chip="ziele"],
 .fl-explorer:has([data-step="budget"]:checked) [data-chip="budget"],
 .fl-explorer:has([data-step="vermoegen"]:checked) [data-chip="vermoegen"],
 .fl-explorer:has([data-step="versicherungen"]:checked) [data-chip="versicherungen"],
+.fl-explorer:has([data-step="gesundheit"]:checked) [data-chip="gesundheit"],
 .fl-explorer:has([data-step="erwerbsausfall"]:checked) [data-chip="erwerbsausfall"],
+.fl-explorer:has([data-step="kinder"]:checked) [data-chip="kinder"],
 .fl-explorer:has([data-step="anlagen"]:checked) [data-chip="anlagen"],
 .fl-explorer:has([data-step="mandat"]:checked) [data-chip="mandat"],
-.fl-explorer:has([data-step="empfehlungen"]:checked) [data-chip="empfehlungen"] {
+.fl-explorer:has([data-step="checkliste"]:checked) [data-chip="checkliste"],
+.fl-explorer:has([data-step="empfehlungen"]:checked) [data-chip="empfehlungen"],
+.fl-explorer:has([data-step="abschluss"]:checked) [data-chip="abschluss"] {
   background: var(--color-finly-gold);
   color: #000;
 }
 .fl-explorer:has([data-step="erwartungen"]:focus-visible) [data-chip="erwartungen"],
+.fl-explorer:has([data-step="personalien"]:focus-visible) [data-chip="personalien"],
+.fl-explorer:has([data-step="ziele"]:focus-visible) [data-chip="ziele"],
 .fl-explorer:has([data-step="budget"]:focus-visible) [data-chip="budget"],
 .fl-explorer:has([data-step="vermoegen"]:focus-visible) [data-chip="vermoegen"],
 .fl-explorer:has([data-step="versicherungen"]:focus-visible) [data-chip="versicherungen"],
+.fl-explorer:has([data-step="gesundheit"]:focus-visible) [data-chip="gesundheit"],
 .fl-explorer:has([data-step="erwerbsausfall"]:focus-visible) [data-chip="erwerbsausfall"],
+.fl-explorer:has([data-step="kinder"]:focus-visible) [data-chip="kinder"],
 .fl-explorer:has([data-step="anlagen"]:focus-visible) [data-chip="anlagen"],
 .fl-explorer:has([data-step="mandat"]:focus-visible) [data-chip="mandat"],
-.fl-explorer:has([data-step="empfehlungen"]:focus-visible) [data-chip="empfehlungen"] {
+.fl-explorer:has([data-step="checkliste"]:focus-visible) [data-chip="checkliste"],
+.fl-explorer:has([data-step="empfehlungen"]:focus-visible) [data-chip="empfehlungen"],
+.fl-explorer:has([data-step="abschluss"]:focus-visible) [data-chip="abschluss"] {
   outline: 2px solid var(--color-brand-purple);
+  outline-offset: 2px;
+}
+
+/* AI demo scenes: one recording per example, switched by radio inputs (AiDemo). */
+.fl-ai [data-scene-panel] {
+  display: none;
+}
+.fl-ai:has([data-scene="antrag"]:checked) [data-scene-panel="antrag"],
+.fl-ai:has([data-scene="abo"]:checked) [data-scene-panel="abo"],
+.fl-ai:has([data-scene="mail"]:checked) [data-scene-panel="mail"],
+.fl-ai:has([data-scene="sprache"]:checked) [data-scene-panel="sprache"],
+.fl-ai:has([data-scene="unterlagen"]:checked) [data-scene-panel="unterlagen"] {
+  display: block;
+}
+.fl-ai:has([data-scene="antrag"]:checked) [data-scene-chip="antrag"],
+.fl-ai:has([data-scene="abo"]:checked) [data-scene-chip="abo"],
+.fl-ai:has([data-scene="mail"]:checked) [data-scene-chip="mail"],
+.fl-ai:has([data-scene="sprache"]:checked) [data-scene-chip="sprache"],
+.fl-ai:has([data-scene="unterlagen"]:checked) [data-scene-chip="unterlagen"] {
+  background: var(--color-brand-gold);
+  color: var(--color-brand-ink);
+}
+.fl-ai:has([data-scene="antrag"]:checked) [data-scene-chip="antrag"] :is(p, [data-hint]),
+.fl-ai:has([data-scene="abo"]:checked) [data-scene-chip="abo"] :is(p, [data-hint]),
+.fl-ai:has([data-scene="mail"]:checked) [data-scene-chip="mail"] :is(p, [data-hint]),
+.fl-ai:has([data-scene="sprache"]:checked) [data-scene-chip="sprache"] :is(p, [data-hint]),
+.fl-ai:has([data-scene="unterlagen"]:checked) [data-scene-chip="unterlagen"] :is(p, [data-hint]) {
+  color: color-mix(in srgb, var(--color-brand-ink) 75%, transparent);
+}
+.fl-ai:has([data-scene="antrag"]:focus-visible) [data-scene-chip="antrag"],
+.fl-ai:has([data-scene="abo"]:focus-visible) [data-scene-chip="abo"],
+.fl-ai:has([data-scene="mail"]:focus-visible) [data-scene-chip="mail"],
+.fl-ai:has([data-scene="sprache"]:focus-visible) [data-scene-chip="sprache"],
+.fl-ai:has([data-scene="unterlagen"]:focus-visible) [data-scene-chip="unterlagen"] {
+  outline: 2px solid var(--color-brand-gold);
   outline-offset: 2px;
 }
 

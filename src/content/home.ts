@@ -79,7 +79,7 @@ export const journey = {
     { icon: "UserPlus", title: "Lead", text: "Kontakte mit Quelle erfassen, zuweisen und nachfassen, auf dem Handy mit Anruf per Klick." },
     { icon: "ClipboardList", title: "Analyse", text: "Bedarf im Gespräch erfassen und Lücken sichtbar machen." },
     { icon: "Send", title: "Ausschreibung", text: "Aus den Analysedaten eine Ausschreibung erstellen, zum Beispiel für die Motorfahrzeugversicherung." },
-    { icon: "FileSignature", title: "Antrag", text: "Offerten, Anträge und Policen verknüpft, mit KI-Unterstützung im Antragsmanagement." },
+    { icon: "FileSignature", title: "Antrag", text: "Offerten, Anträge und Policen verknüpft. KI-Unterstützung im Antragsmanagement in Beta." },
     { icon: "ShieldCheck", title: "Police", text: "Policen mit Versicherer, Prämie und Dokumenten direkt beim Kunden." },
     { icon: "Receipt", title: "Abrechnung", text: "Courtagen pro Berater aufteilen, Honorare per QR-Rechnung abrechnen. FINMA-Reporting in Entwicklung." },
   ],
@@ -160,8 +160,8 @@ export const security = {
     {
       icon: "Server",
       title: "Datenstandort",
-      // TODO(Fynn): Serverstandort, Verschlüsselung und Sicherung von Afraz bestätigen lassen (mit Beleg). Keine absoluten Aussagen.
-      text: "Finly läuft auf Servern in der EU. Details zu Bearbeitungsorten findest du in der Datenschutzerklärung der Finpath GmbH. TODO: Serverstandort bestätigen.",
+      // Fynn 19.12.2026: Server nur in der Schweiz und der EU. Keine weiteren Aussagen ohne Beleg.
+      text: "Die Server von Finly stehen in der Schweiz und in der EU. Details zu den Bearbeitungsorten findest du in der Datenschutzerklärung der Finpath GmbH.",
     },
     {
       icon: "BadgeCheck",
@@ -174,37 +174,50 @@ export const security = {
 export const pricing = {
   eyebrow: "Preise",
   title: "Faire Lizenzen. Hilfe, wenn du sie willst.",
-  text: "Die Software kostet wenig. Wo du mehr Unterstützung möchtest, buchst du sie dazu.",
-  // TODO(Fynn): Preisvorschlag vom 19.12.2026, noch nicht freigegeben.
-  todo: "Preisvorschlag vom 19.12.2026, noch nicht freigegeben.",
+  text: "Drei Lizenzen, je nachdem, wie viel Unterstützung du willst. Dazu Zusatzlizenzen und Dienste nach Bedarf.",
+  // Lizenzmodell Fynn 19.12.2026 (13:59). Offen: pro Berater oder pro Büro?
+  todo: "Lizenzmodell vom 19.12.2026. Noch offen: Gilt der Preis pro Berater oder pro Büro?",
   note: "Alle Preise in CHF pro Monat, exkl. MWST. Monatlich kündbar.",
   plans: [
     {
-      name: "Solo",
-      for: "Für Einzelberater",
+      name: "Self-Service",
+      for: "Für alle, die selbst starten",
       price: "39",
       unit: "/ Monat",
-      features: ["1 Berater", "Alle Funktionen inklusive", "Bedarfsanalyse, CRM, Mandate und Policen", "Support per WhatsApp und Mail"],
+      features: ["Alle Funktionen von Finly", "Bedarfsanalyse, CRM, Mandate und Policen", "Anleitungen und Vorlagen", "Ohne persönlichen Support"],
       highlight: false,
     },
     {
-      name: "Büro",
-      for: "Für Teams",
-      price: "89",
+      name: "Support",
+      for: "Mit persönlicher Hilfe",
+      price: "79",
       unit: "/ Monat",
-      sub: "inkl. 3 Berater, jeder weitere CHF 25",
-      features: ["Alles aus Solo", "Teams, Rollen und Berechtigungen", "Gemeinsame Vorlagen und Pages", "Einnahmen, Aufteilung und Reporting"],
+      features: ["Alles aus Self-Service", "Support per Mail und WhatsApp", "Hilfe bei Einrichtung und Fragen"],
       highlight: true,
     },
     {
-      name: "Innendienst",
-      for: "Zusatz zu Solo oder Büro",
-      price: "19",
-      unit: "/ Person / Monat",
-      features: ["Zugriff auf Kunden, Leads und Aufgaben", "Anträge und Policen bearbeiten", "Ohne eigene Kundenerfassung"],
+      name: "Support Plus",
+      for: "Mit First-Level-Support und KI",
+      price: "129",
+      unit: "/ Monat",
+      features: [
+        "Alles aus Support",
+        "First-Level-Support für dein ganzes Team",
+        "Zugriff auf alle Claude-Lernpakete, z. B. Beratungsbericht und Vergleiche",
+        "Neue Lernpakete laufend dazu",
+      ],
       highlight: false,
     },
   ],
+  addons: {
+    title: "Zusatzlizenzen",
+    items: [
+      // TODO(Fynn): Preis für die Advisely-Lizenz festlegen.
+      { name: "Advisely", badge: "Beta", price: "TODO", unit: "/ Monat", text: "Interaktive Beratung statt PDF: Vorsorge, Steuern und Vergleiche live im Gespräch." },
+      // TODO(Fynn): Innendienst-Lizenz noch gewünscht? Preis aus dem Vorschlag vom 19.12.
+      { name: "Innendienst", badge: "", price: "19", unit: "/ Person / Monat", text: "Zugriff auf Kunden, Leads und Aufgaben, ohne eigene Kundenerfassung." },
+    ],
+  },
   services: {
     title: "Zusatzdienste",
     text: "Hier unterstützen wir dich mit dem, was bei Finpath selbst täglich läuft. Preis auf Anfrage.",
@@ -213,6 +226,11 @@ export const pricing = {
       { icon: "Sparkles", title: "KI-Einrichtung", text: "Claude für dein Büro eingerichtet, mit Datenschutz-Weisung und allen Anweisungen als Lernpaket." },
       { icon: "Megaphone", title: "Marketing as a Service", text: "Website, Inhalte und Kampagnen für dein Büro." },
       { icon: "Headset", title: "Innendienst auf Abruf", text: "Unterstützung bei Anträgen und Administration." },
+      {
+        icon: "FileText",
+        title: "KI-Berichtspaket (Beta)",
+        text: "Wir richten deine KI mit deinen bisherigen Beratungsberichten ein. Danach erstellt sie Vergleiche und Berichtsentwürfe automatisch aus den Kundendaten in Finly. Du prüfst und gibst frei.",
+      },
     ],
   },
 };
@@ -254,7 +272,7 @@ export const faq = {
     },
     {
       q: "Setzt Finly künstliche Intelligenz ein?",
-      a: "Ja, dort wo sie Arbeit abnimmt, zum Beispiel im Antragsmanagement. Auf Wunsch richten wir dir zusätzlich den KI-Assistenten Claude mit Datenschutz-Weisung ein, so wie wir ihn bei Finpath im Alltag nutzen. Entschieden und gesendet wird immer von einem Menschen.",
+      a: "Ja, dort wo sie Arbeit abnimmt, zum Beispiel im Antragsmanagement (in Beta). Auf Wunsch richten wir dir zusätzlich den KI-Assistenten Claude mit Datenschutz-Weisung ein, so wie wir ihn bei Finpath im Alltag nutzen. Entschieden und gesendet wird immer von einem Menschen.",
     },
     {
       q: "Wer steht hinter Finly?",

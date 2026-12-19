@@ -122,6 +122,32 @@ export const features: Feature[] = [
     },
   },
   {
+    slug: "advisely",
+    icon: "Presentation",
+    group: "Beraten",
+    title: "Advisely",
+    status: "Beta · Zusatzlizenz",
+    short: "Interaktive Beratung statt langer PDF-Berichte: Vorsorge, Steuern und Vergleiche live im Gespräch.",
+    intro:
+      "Advisely ist das Beratungstool, mit dem Finpath selbst berät. Statt eines langen PDF-Berichts zeigst du deiner Kundin Vorsorge, Steuern und Vergleiche interaktiv. Advisely ist in der Beta-Phase und kommt als Zusatzlizenz zu Finly.",
+    view: "advisely",
+    points: [
+      { title: "Interaktiv statt PDF", text: "Die Kundin sieht live, was jede Entscheidung bewirkt." },
+      { title: "Vergleiche im Gespräch", text: "Varianten nebeneinander, verständlich als Grafik statt als Tabelle." },
+      { title: "Klare Empfehlung", text: "Am Ende steht eine Empfehlung, die die Kundin nachvollziehen kann." },
+      { title: "Mit Finly verbunden", text: "Die Daten aus der Bedarfsanalyse bilden die Grundlage für die Beratung." },
+    ],
+    example: {
+      title: "Beispiel: Vorsorgeberatung",
+      steps: [
+        "Die Bedarfsanalyse in Finly ist abgeschlossen.",
+        "Im Beratungsgespräch öffnest du Advisely und zeigst die Lücke im Erwerbsausfall.",
+        "Ihr vergleicht zwei Varianten direkt am Bildschirm.",
+        "Die Kundin entscheidet, du hältst die Empfehlung fest.",
+      ],
+    },
+  },
+  {
     slug: "mandate",
     icon: "FileSignature",
     group: "Verwalten",
@@ -172,13 +198,14 @@ export const features: Feature[] = [
     icon: "ShieldCheck",
     group: "Verwalten",
     title: "Anträge und Policen",
-    short: "Anträge und Policen mit Ablauf, Kündigungsrecht und Prämie, mit KI-Unterstützung und automatischen Aufgaben.",
+    status: "KI-Unterstützung in Beta",
+    short: "Anträge und Policen mit Ablauf, Kündigungsrecht und Prämie, mit automatischen Aufgaben. KI-Unterstützung in Beta.",
     intro:
       "Unter «Verwaltung» findest du alle Anträge und Policen deines Büros: Sparte, Anbieter, Beginn, Ablauf, Kündigungsrecht und Jahresprämie. Fristen werden zu Aufgaben, bevor sie ablaufen.",
     view: "policies",
     demo: true,
     points: [
-      { title: "Antragsmanagement mit KI", text: "Die KI hilft beim Erfassen von Anträgen, du prüfst und gibst frei." },
+      { title: "Antragsmanagement mit KI (Beta)", text: "Die KI hilft beim Erfassen von Anträgen, du prüfst und gibst frei." },
       { title: "Fristen im Griff", text: "Ablauf und jährliches Kündigungsrecht erzeugen rechtzeitig eine Aufgabe." },
       { title: "Offerte, Antrag, Police", text: "Alles ist miteinander und mit dem Kunden verknüpft." },
       { title: "Policenvorschläge", text: "Finly schlägt passende Policen vor und hilft, Lücken früh zu sehen." },
@@ -381,7 +408,7 @@ export function relatedFeatures(feature: Feature) {
 export const featuresMeta = {
   title: "Funktionen",
   description:
-    "Alle Funktionen von Finly im Überblick: Bedarfsanalyse, Kundendossier, Leads, Mandate, Ausschreibungen, Policen, Courtagen, Reporting, Aufgaben, Dokumente und Teams.",
+    "Alle Funktionen von Finly im Überblick: Bedarfsanalyse, Advisely, Kundendossier, Leads, Mandate, Ausschreibungen, Policen, Courtagen, Reporting, Aufgaben, Dokumente und Teams.",
 };
 
 export const featuresHero = {

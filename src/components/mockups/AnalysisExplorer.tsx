@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
-  Armchair, Check, Globe, House, Leaf, Mountain, PiggyBank, Plane, ShieldCheck, TrendingUp,
+  Armchair, Baby, Check, FileText, Globe, GraduationCap, HeartPulse, House, Leaf, Mail, Mountain, PiggyBank, Plane,
+  ShieldCheck, TrendingUp, UserRound,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { analysisSteps } from "./FinlyUI";
@@ -11,18 +12,26 @@ import { analysisSteps } from "./FinlyUI";
  * All numbers and names are made-up sample data.
  */
 
-type StepKey = "erwartungen" | "budget" | "vermoegen" | "versicherungen" | "erwerbsausfall" | "anlagen" | "mandat" | "empfehlungen";
+type StepKey =
+  | "erwartungen" | "personalien" | "ziele" | "budget" | "vermoegen" | "versicherungen" | "gesundheit"
+  | "erwerbsausfall" | "kinder" | "anlagen" | "mandat" | "checkliste" | "empfehlungen" | "abschluss";
 
 /** Index in analysisSteps for each step that has its own screen. */
 const screens: { key: StepKey; index: number }[] = [
   { key: "erwartungen", index: 0 },
+  { key: "personalien", index: 1 },
+  { key: "ziele", index: 2 },
   { key: "budget", index: 3 },
   { key: "vermoegen", index: 4 },
   { key: "versicherungen", index: 5 },
+  { key: "gesundheit", index: 6 },
   { key: "erwerbsausfall", index: 7 },
+  { key: "kinder", index: 8 },
   { key: "anlagen", index: 9 },
   { key: "mandat", index: 10 },
+  { key: "checkliste", index: 11 },
   { key: "empfehlungen", index: 12 },
+  { key: "abschluss", index: 13 },
 ];
 
 const keyForIndex = new Map(screens.map((s) => [s.index, s.key]));
@@ -125,6 +134,161 @@ const panels: Record<StepKey, { title: string; body: ReactNode }> = {
           );
         })}
       </div>
+    ),
+  },
+  personalien: {
+    title: "Personalien",
+    body: (
+      <div className="grid gap-3 sm:grid-cols-2">
+        {[
+          ["Lea Baumann", "Kundin", "34 Jahre · verheiratet", "Angestellt · 100 %"],
+          ["Marco Baumann", "Partner", "36 Jahre · verheiratet", "Selbständig · 80 %"],
+        ].map(([name, role, age, job]) => (
+          <Box key={name}>
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-finly-lilac text-finly-navy">
+                <UserRound className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-[12px] font-semibold">{name}</span>
+                <span className="block text-[10px] text-black/50">{role}</span>
+              </span>
+            </div>
+            <dl className="mt-3 space-y-1.5 text-[10.5px]">
+              <div className="flex justify-between"><dt className="text-black/55">Alter</dt><dd className="font-medium">{age}</dd></div>
+              <div className="flex justify-between"><dt className="text-black/55">Erwerb</dt><dd className="font-medium">{job}</dd></div>
+              <div className="flex justify-between"><dt className="text-black/55">Wohnort</dt><dd className="font-medium">8000 Musterstadt</dd></div>
+            </dl>
+          </Box>
+        ))}
+        <p className="text-[10px] text-finly-navy sm:col-span-2">Haushalt mit 1 Kind · Daten landen direkt im Kundendossier</p>
+      </div>
+    ),
+  },
+  ziele: {
+    title: "Ziele & Wünsche",
+    body: (
+      <ul className="space-y-2">
+        {[
+          ["Eigenheim kaufen", "in 5 Jahren", "CHF 120’000 Eigenkapital", 35],
+          ["Frühpensionierung", "mit 62", "Lücke prüfen", 20],
+          ["Ausbildung Kind", "in 16 Jahren", "CHF 40’000", 10],
+          ["Weltreise", "in 3 Jahren", "CHF 15’000", 60],
+        ].map(([goal, when, amount, progress]) => (
+          <li key={goal as string} className="rounded-lg border border-black/10 px-3 py-2">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="font-semibold">{goal}</span>
+              <span className="text-black/50">{when}</span>
+            </div>
+            <div className="mt-1.5 grid grid-cols-[1fr_auto] items-center gap-2 text-[10px]">
+              <span className="h-2 overflow-hidden rounded-full bg-finly-lilac/50">
+                <span className="fl-fill block h-full rounded-full bg-finly-gold" style={{ width: `${progress}%` }} />
+              </span>
+              <span className="text-black/60">{amount}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  gesundheit: {
+    title: "Gesundheitsvorsorge",
+    body: (
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Box title="Grundversicherung">
+          <dl className="space-y-1.5 text-[10.5px]">
+            <div className="flex justify-between"><dt className="text-black/55">Modell</dt><dd className="font-medium">Hausarzt</dd></div>
+            <div className="flex justify-between"><dt className="text-black/55">Franchise</dt><dd className="font-medium">CHF 2’500</dd></div>
+            <div className="flex justify-between"><dt className="text-black/55">Unfall</dt><dd className="font-medium">über Arbeitgeber</dd></div>
+          </dl>
+          <p className="mt-3 flex items-center gap-1.5 rounded-md bg-finly-lilac/50 p-2 text-[10px] text-finly-navy">
+            <HeartPulse className="h-3.5 w-3.5" /> Franchise passt zum Budget
+          </p>
+        </Box>
+        <Box title="Zusatzversicherungen">
+          <ul className="space-y-1.5 text-[10.5px]">
+            {[
+              ["Spital halbprivat", "ok", "Vorhanden"],
+              ["Zahnversicherung", "gap", "Fehlt"],
+              ["Alternativmedizin", "ok", "Vorhanden"],
+              ["Reiseversicherung", "check", "Prüfen"],
+            ].map(([t, tone, label]) => (
+              <li key={t} className="flex items-center justify-between rounded-md bg-[#f4f5fb] px-2 py-1.5">
+                {t}
+                <Pill tone={tone as "ok"}>{label}</Pill>
+              </li>
+            ))}
+          </ul>
+        </Box>
+      </div>
+    ),
+  },
+  kinder: {
+    title: "Kindervorsorge",
+    body: (
+      <div className="grid gap-3 sm:grid-cols-[0.8fr_1.2fr]">
+        <Box>
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-finly-gold/30 text-finly-navy">
+              <Baby className="h-4 w-4" />
+            </span>
+            <span>
+              <span className="block text-[12px] font-semibold">Mia</span>
+              <span className="block text-[10px] text-black/50">2 Jahre</span>
+            </span>
+          </div>
+          <p className="mt-3 text-[10px] text-black/55">Kinderzulage</p>
+          <p className="text-lg font-bold">CHF 215 / Mt.</p>
+        </Box>
+        <Box title="Vorsorge für Mia">
+          <ul className="space-y-1.5 text-[10.5px]">
+            {[
+              [GraduationCap, "Sparplan Ausbildung", "check", "Offen"],
+              [ShieldCheck, "Invalidität und Tod", "gap", "Lücke"],
+              [HeartPulse, "Zusatz Spital", "ok", "Vorhanden"],
+            ].map(([IconC, t, tone, label]) => {
+              const I = IconC as typeof Baby;
+              return (
+                <li key={t as string} className="flex items-center gap-2 rounded-md bg-[#f4f5fb] px-2 py-1.5">
+                  <I className="h-3.5 w-3.5 text-finly-navy" />
+                  <span className="flex-1">{t as string}</span>
+                  <Pill tone={tone as "ok"}>{label as string}</Pill>
+                </li>
+              );
+            })}
+          </ul>
+        </Box>
+      </div>
+    ),
+  },
+  checkliste: {
+    title: "Checkliste",
+    body: (
+      <Box title="Unterlagen und Punkte vor der Empfehlung">
+        <ul className="grid gap-1.5 text-[10.5px] sm:grid-cols-2">
+          {[
+            ["Ausweis erfasst", true],
+            ["Vorsorgeausweis Pensionskasse", true],
+            ["Policen Hausrat und Auto", true],
+            ["Steuererklärung Vorjahr", false],
+            ["Lohnausweis", true],
+            ["Mandat unterschrieben", true],
+          ].map(([t, done]) => (
+            <li key={t as string} className="flex items-center gap-2 rounded-md bg-[#f4f5fb] px-2 py-1.5">
+              <span
+                className={cn(
+                  "flex h-4 w-4 items-center justify-center rounded border",
+                  done ? "border-emerald-600 bg-emerald-600 text-white" : "border-black/30 bg-white",
+                )}
+              >
+                {done && <Check className="h-3 w-3" />}
+              </span>
+              {t as string}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-[10px] text-finly-navy">5 von 6 erledigt · Offenes wird als Aufgabe angelegt</p>
+      </Box>
     ),
   },
   budget: {
@@ -335,6 +499,33 @@ const panels: Record<StepKey, { title: string; body: ReactNode }> = {
         ))}
         <li className="pt-1 text-[10px] font-medium text-finly-navy">→ Aufgaben werden automatisch erstellt</li>
       </ul>
+    ),
+  },
+  abschluss: {
+    title: "Abschluss",
+    body: (
+      <div className="grid gap-3 sm:grid-cols-[1.1fr_0.9fr]">
+        <Box title="Zusammenfassung">
+          <ul className="space-y-1.5 text-[10.5px]">
+            {["14 Schritte erfasst", "4 Empfehlungen", "Mandat signiert", "3 Aufgaben erstellt"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Check className="h-3.5 w-3.5 text-emerald-600" /> {t}
+              </li>
+            ))}
+          </ul>
+        </Box>
+        <Box title="Nächste Schritte">
+          <ul className="space-y-1.5 text-[10.5px]">
+            <li className="flex items-center gap-2 rounded-md bg-[#f4f5fb] px-2 py-1.5">
+              <FileText className="h-3.5 w-3.5 text-finly-navy" /> Bericht als PDF ablegen
+            </li>
+            <li className="flex items-center gap-2 rounded-md bg-[#f4f5fb] px-2 py-1.5">
+              <Mail className="h-3.5 w-3.5 text-finly-navy" /> Zusammenfassung an Kundin
+            </li>
+          </ul>
+          <p className="mt-3 rounded-md bg-finly-gold/20 p-2 text-center text-[11px] font-semibold text-black">Analyse abgeschlossen</p>
+        </Box>
+      </div>
     ),
   },
 };

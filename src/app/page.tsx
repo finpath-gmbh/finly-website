@@ -250,17 +250,21 @@ export default function HomePage() {
                   }
                 >
                   {plan.highlight && (
-                    <span className="fl-chip absolute -top-3 left-7 bg-brand-gold text-brand-ink">Für Teams</span>
+                    <span className="fl-chip absolute -top-3 left-7 bg-brand-gold text-brand-ink">Empfohlen</span>
                   )}
                   <p className={plan.highlight ? "text-sm text-white/70" : "text-sm text-brand-ink/55"}>{plan.for}</p>
                   <h3 className="mt-1 text-xl font-bold">{plan.name}</h3>
-                  <p className="mt-5 flex flex-wrap items-baseline gap-1">
-                    <span className="text-sm font-semibold">CHF</span>
-                    <span className="text-4xl font-bold tracking-tight">{plan.price}</span>
-                    <span className={plan.highlight ? "text-sm text-white/70" : "text-sm text-brand-ink/55"}>{plan.unit}</span>
-                  </p>
-                  {"sub" in plan && (
-                    <p className={plan.highlight ? "mt-1 text-xs text-white/70" : "mt-1 text-xs text-brand-ink/55"}>{plan.sub}</p>
+                  {plan.price === "TODO" ? (
+                    <p className="mt-5">
+                      <span className="text-2xl font-bold tracking-tight">Preis folgt</span>
+                      <span className="mt-1 block text-xs font-semibold text-red-700">TODO: Preis festlegen</span>
+                    </p>
+                  ) : (
+                    <p className="mt-5 flex flex-wrap items-baseline gap-1">
+                      <span className="text-sm font-semibold">CHF</span>
+                      <span className="text-4xl font-bold tracking-tight">{plan.price}</span>
+                      <span className={plan.highlight ? "text-sm text-white/70" : "text-sm text-brand-ink/55"}>{plan.unit}</span>
+                    </p>
                   )}
                   <ul className="mt-6 space-y-2.5 text-sm">
                     {plan.features.map((f) => (
@@ -278,6 +282,35 @@ export default function HomePage() {
           </div>
           <p className="mt-6 text-center text-sm text-brand-ink/55">{pricing.note}</p>
 
+          <div className="mx-auto mt-10 max-w-5xl">
+            <h3 className="text-center text-xl font-bold">{pricing.addons.title}</h3>
+            <ul className="mt-5 grid gap-4 md:grid-cols-2">
+              {pricing.addons.items.map((a) => (
+                <li key={a.name} className="card-s flex flex-wrap items-center justify-between gap-4 p-6">
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-2 font-semibold">
+                      {a.name}
+                      {a.badge && <span className="fl-chip bg-brand-gold-soft text-brand-ink">{a.badge}</span>}
+                    </p>
+                    <p className="mt-1 text-sm text-brand-ink/65">{a.text}</p>
+                  </div>
+                  {a.price === "TODO" ? (
+                    <p className="text-right">
+                      <span className="block font-bold">Preis folgt</span>
+                      <span className="block text-xs font-semibold text-red-700">TODO: Preis festlegen</span>
+                    </p>
+                  ) : (
+                    <p className="text-right whitespace-nowrap">
+                      <span className="text-sm font-semibold">CHF </span>
+                      <span className="text-2xl font-bold">{a.price}</span>
+                      <span className="block text-xs text-brand-ink/55">{a.unit}</span>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <Reveal>
             <div className="mx-auto mt-14 max-w-5xl rounded-[2rem] border-2 border-dashed border-brand-purple/20 bg-white p-7 sm:p-9">
               <div className="flex flex-wrap items-end justify-between gap-4">
@@ -289,7 +322,7 @@ export default function HomePage() {
                   Anfragen
                 </SmartLink>
               </div>
-              <ul className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {pricing.services.items.map((item) => (
                   <li key={item.title}>
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold-soft text-brand-purple">
