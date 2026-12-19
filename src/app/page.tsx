@@ -25,13 +25,17 @@ import {
   values,
 } from "@/content/home";
 import { links } from "@/content/site";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
+import { softwareGraph } from "@/lib/structuredData";
 
 export const metadata = pageMetadata(homeMeta, "/", { absoluteTitle: true });
 
 export default function HomePage() {
   return (
     <>
+      {/* Finly as a product with its licences (structured data for search engines). */}
+      <JsonLd data={softwareGraph()} />
       {/* Hero */}
       <section className="relative overflow-hidden pt-32 pb-28 sm:pt-40">
         <div className="fp-hero-band fp-mesh top-[-140px]! h-[520px]! sm:h-[560px]! lg:h-[640px]!" />
