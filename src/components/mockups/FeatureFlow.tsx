@@ -1,66 +1,22 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
-  Armchair, Check, Copy, FileText, HeartPulse, House, Link2, Mail, MessageCircle, MousePointer2, PenLine, PiggyBank, Plane,
-  Play, Share2, ShieldAlert, Smartphone, Sparkles, Star, Target, TrendingUp,
+  Armchair, Check, Copy, FileText, HeartPulse, House, Link2, Mail, MessageCircle, PiggyBank, Plane,
+  Play, Share2, ShieldAlert, Sparkles, Star, Target, TrendingUp,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { FinlySideNav } from "./FinlyUI";
+import { appFlows, type AppFlowKey } from "./AppFlows";
+import { Button, Input, Scene, T, v } from "./flowParts";
 
 /*
  * Short looping walkthroughs for feature pages ("Leitvideo"), built from HTML and CSS only.
  * - Advisely and Peerly play as a sequence of screens (fl-play + fl-nN in globals.css):
  *   each screen [data-at] has --i, typed-in parts [data-fill] have --f, [data-next] is the click.
- * - The mandate flow uses the single-screen timing classes of the AI demo (fl-s1 … fl-s9).
+ * - The Finly modules (AppFlows.tsx) play five screens each (fl-n5).
  * Sample data only. With reduced motion the first screen is shown.
  */
 
-export type FlowKey = "advisely" | "peerly" | "mandate";
-
-const v = (vars: Record<string, number | string>) => vars as CSSProperties;
-
-/** One screen of a sequence. */
-function Scene({ i, children, className }: { i: number; children: ReactNode; className?: string }) {
-  return (
-    <div data-at="" style={v({ "--i": i })} className={cn("[grid-area:1/1]", className)}>
-      {children}
-    </div>
-  );
-}
-
-/** A part that appears ("is typed in") during the screen; f is its order. */
-function T({ f, children, className, block }: { f: number; children?: ReactNode; className?: string; block?: boolean }) {
-  const Tag = block ? "div" : "span";
-  return (
-    <Tag data-fill="" style={v({ "--f": f })} className={className}>
-      {children}
-    </Tag>
-  );
-}
-
-/** The cursor that clicks a button at the end of a screen. */
-function NextClick() {
-  return <MousePointer2 data-next="" className="absolute top-3 left-1/2 h-5 w-5 fill-white text-black opacity-0" />;
-}
-
-function Button({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span className={cn("relative inline-flex items-center justify-center gap-1 rounded-full px-3 py-1.5 font-semibold", className)}>
-      {children}
-      <NextClick />
-    </span>
-  );
-}
-
-function Input({ label, value, f, className }: { label: string; value: string; f: number; className?: string }) {
-  return (
-    <span className={cn("relative block rounded-md border border-black/15 px-2 pt-2.5 pb-1", className)}>
-      <span className="absolute -top-1.5 left-1.5 bg-white px-0.5 text-[8.5px] text-black/45">{label}</span>
-      <T f={f} className="block truncate">
-        {value}
-      </T>
-    </span>
-  );
-}
+export type FlowKey = "advisely" | "peerly" | AppFlowKey;
 
 /* ------------------------------------------------------------------ */
 /* Advisely: the report as the customer sees it                        */
@@ -582,56 +538,6 @@ function PeerlyFlow() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Mandate (single-screen timing)                                      */
-/* ------------------------------------------------------------------ */
-
-function MandateFlow() {
-  return (
-    <>
-      <div className="flex items-center justify-between">
-        <p className="text-[13px] font-semibold">Maklermandat · Lea Baumann</p>
-        <span className="relative inline-block h-4 w-28">
-          <span className="fl-h9 absolute inset-0 flex justify-end">
-            <span className="rounded bg-[#fdeccb] px-1.5 py-0.5 text-[9px] font-semibold text-[#9a6a07] uppercase">Zur Unterschrift</span>
-          </span>
-          <span className="fl-s9 absolute inset-0 flex justify-end">
-            <span className="rounded bg-[#d5f3e3] px-1.5 py-0.5 text-[9px] font-semibold text-[#1f7a4c] uppercase">Unterschrieben</span>
-          </span>
-        </span>
-      </div>
-      <div className="mt-2 grid gap-3 text-[10px] sm:grid-cols-[1fr_120px]">
-        <div className="space-y-1.5">
-          <p className="fl-s1 rounded-lg bg-[#f4f5fb] px-2 py-1.5">Versicherer ausgewählt: 4</p>
-          <p className="fl-s2 flex items-center gap-1.5 rounded-lg bg-[#f4f5fb] px-2 py-1.5">
-            <Smartphone className="h-3.5 w-3.5 text-finly-navy" /> Link per SMS gesendet
-          </p>
-          <p className="fl-s3 flex items-center gap-1.5 rounded-lg bg-[#f4f5fb] px-2 py-1.5">
-            <Mail className="h-3.5 w-3.5 text-finly-navy" /> Zusätzlich per Mail gesendet
-          </p>
-          <p className="fl-s9 rounded-lg bg-[#e8f7ec] px-2 py-1.5 font-semibold text-[#1f7a4c]">Signiertes PDF liegt im Dossier</p>
-        </div>
-        <div className="fl-s4 mx-auto w-[120px] rounded-[18px] border-4 border-black bg-white p-1.5 shadow-lg">
-          <p className="text-center text-[8px] font-semibold">Maklermandat</p>
-          <div className="mt-1 space-y-0.5">
-            {[90, 80, 95, 70, 85, 60].map((w, i) => (
-              <span key={i} className="block h-1 rounded bg-black/15" style={{ width: `${w}%` }} />
-            ))}
-          </div>
-          <div className="mt-1.5 h-10 rounded border border-dashed border-finly-navy/40 p-1">
-            <svg viewBox="0 0 100 30" className="fl-s6 h-full w-full" aria-hidden="true">
-              <path d="M4 22 C 14 4, 22 4, 20 20 S 36 28, 44 12 S 60 4, 62 18 S 80 26, 96 8" fill="none" stroke="#0b1465" strokeWidth="2" />
-            </svg>
-          </div>
-          <p className="mt-1 flex items-center justify-center gap-1 rounded-full bg-finly-navy py-1 text-[8px] font-semibold text-white">
-            <PenLine className="h-2.5 w-2.5" /> Unterschreiben
-          </p>
-        </div>
-      </div>
-    </>
-  );
-}
-
 function WindowBar({ path, label }: { path: string; label: string }) {
   return (
     <div className="flex items-center gap-2 border-b border-finly-navy/10 bg-[#f4f5fb] px-4 py-2.5">
@@ -646,15 +552,15 @@ function WindowBar({ path, label }: { path: string; label: string }) {
   );
 }
 
-const sequences: Partial<Record<FlowKey, { n: 6 | 9; path: string; label: string; body: ReactNode }>> = {
+const sequences: Record<"advisely" | "peerly", { n: 6 | 9; path: string; label: string; body: ReactNode }> = {
   advisely: { n: 9, path: "Advisely · Beratungsbericht für Lea Baumann", label: "Kundenansicht", body: <AdviselyFlow /> },
   peerly: { n: 6, path: "Advisely · Empfehlen mit Peerly", label: "Kundenansicht", body: <PeerlyFlow /> },
 };
 
 /** One looping walkthrough in a window. */
 export function FeatureFlow({ flow }: { flow: FlowKey }) {
-  const seq = sequences[flow];
-  if (seq) {
+  if (flow === "advisely" || flow === "peerly") {
+    const seq = sequences[flow];
     return (
       <div className={cn("fl-play font-sans", `fl-n${seq.n}`)} aria-hidden="true">
         <div className="fl-window">
@@ -667,18 +573,17 @@ export function FeatureFlow({ flow }: { flow: FlowKey }) {
       </div>
     );
   }
+  const app = appFlows[flow];
   return (
-    <div className="fl-demo font-sans" aria-hidden="true">
+    <div className="fl-play fl-n5 font-sans" aria-hidden="true">
       <div className="fl-window">
-        <WindowBar path="app.finpath.ch/analysen · Mandat" label="Ablauf" />
+        <WindowBar path={app.path} label="Ablauf" />
         <div className="h-0.5 bg-finly-lilac/60">
-          <span className="fl-loopbar block h-full bg-finly-gold" />
+          <span data-loop="" className="block h-full origin-left bg-finly-gold" />
         </div>
-        <div className="flex">
-          <FinlySideNav active="analysen" compact />
-          <div className="relative min-h-[260px] min-w-0 flex-1 bg-white p-4 text-black">
-            <MandateFlow />
-          </div>
+        <div className="flex bg-white">
+          <FinlySideNav active={app.nav} compact />
+          <div className="grid min-h-[280px] min-w-0 flex-1 grid-cols-[minmax(0,1fr)] bg-[#fbfbfd] text-black">{app.body}</div>
         </div>
       </div>
     </div>

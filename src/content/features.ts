@@ -62,6 +62,7 @@ export const features: Feature[] = [
     intro:
       "Das Kundendossier bündelt, was du über eine Kundin oder einen Haushalt weisst. Von KVG und VVG über Wohnsitz und Fahrzeuge bis zur Kindervorsorge und zu den Mandaten.",
     view: "dossier",
+    flow: "dossier",
     points: [
       { title: "Übersicht auf einen Blick", text: "Profil, geplante Interaktionen, Potenzial und Notizen auf der ersten Seite." },
       { title: "Alle Lebensbereiche", text: "KVG & VVG, Wohnsitz, Fahrzeuge, Investieren, Kindervorsorge, Ausbildung & Arbeit und Mandatsprivilegien." },
@@ -86,6 +87,7 @@ export const features: Feature[] = [
     intro:
       "Jeder Kontakt wird zum Lead mit Quelle, Status und zuständigem Berater. Auf dem Handy rufst du direkt aus Finly an. Wird ein Lead zum Kunden, wandern alle Angaben mit.",
     view: "leads",
+    flow: "leads",
     points: [
       { title: "Quelle und Status", text: "Empfehlung, Website, Event: du siehst, woher deine Kunden kommen." },
       { title: "Absagegründe festhalten", text: "Wer nicht will, bekommt einen Grund. So lernst du aus jedem Gespräch." },
@@ -110,6 +112,7 @@ export const features: Feature[] = [
     intro:
       "Unter «Beratungen» siehst du alle geplanten Termine mit dem Stand der Analyse. Die Kundin wird vorher automatisch erinnert, auf dem Kanal, den du festlegst.",
     view: "consultations",
+    flow: "beratungen",
     points: [
       { title: "Analysestatus pro Termin", text: "Du weisst vor jedem Termin, was schon erfasst ist." },
       { title: "Erinnerungen", text: "Kunden werden vor dem Termin erinnert. Weniger verpasste Gespräche." },
@@ -212,6 +215,7 @@ export const features: Feature[] = [
     intro:
       "Was in der Analyse steht, musst du nicht noch einmal abtippen. Finly erstellt daraus die Ausschreibung, zum Beispiel für die Motorfahrzeugversicherung, und stellt die Offerten nebeneinander.",
     view: "tender",
+    flow: "ausschreibung",
     points: [
       { title: "Daten aus der Analyse", text: "Fahrzeug, Lenker und Deckungswunsch sind schon erfasst." },
       { title: "Offerten vergleichen", text: "Prämie und Selbstbehalt nebeneinander, die günstigste Offerte markiert." },
@@ -236,6 +240,7 @@ export const features: Feature[] = [
     intro:
       "Unter «Verwaltung» findest du alle Anträge und Policen deines Büros: Sparte, Anbieter, Beginn, Ablauf, Kündigungsrecht und Jahresprämie. Fristen werden zu Aufgaben, bevor sie ablaufen.",
     view: "policies",
+    flow: "policen",
     demo: true,
     points: [
       { title: "Antragsmanagement mit KI (Beta)", text: "Die KI hilft beim Erfassen von Anträgen, du prüfst und gibst frei." },
@@ -261,6 +266,7 @@ export const features: Feature[] = [
     intro:
       "Offerten, Unterlagen, Rückrufe: alles wird zur Aufgabe, verknüpft mit Kunde und Berater. Arbeite in der Tabelle oder auf dem Kanban-Board, gruppiere nach Fälligkeit oder Priorität und speichere deine Ansicht.",
     view: "kanban",
+    flow: "aufgaben",
     points: [
       { title: "Tabelle oder Kanban", text: "Wechsle mit einem Klick zwischen Liste und Board." },
       { title: "Persönlich und Team", text: "Eigene Aufgaben, Team-Aufgaben und Kundenaufgaben getrennt oder zusammen." },
@@ -284,6 +290,7 @@ export const features: Feature[] = [
     intro:
       "Jeder Kunde hat seine Ablage, so einfach wie ein Cloud-Laufwerk, aber direkt im CRM. Mit eigenen Vorlagen erstellst du Mandate, Protokolle oder Briefe, bereits ausgefüllt.",
     view: "documents",
+    flow: "dokumente",
     points: [
       { title: "Ordner pro Kunde", text: "Policen, Anträge, Steuern und Ausweise sauber abgelegt." },
       { title: "Eigene PDF-Vorlagen", text: "Vorlagen gestalten und mit Kundendaten füllen lassen." },
@@ -307,6 +314,7 @@ export const features: Feature[] = [
     intro:
       "Für jede Police und jeden Antrag hältst du fest, welche Vergütung erwartet wird, in welchem Rhythmus sie kommt und wer daran beteiligt ist. So weiss jeder Berater, was ihm zusteht, und das Büro sieht, was noch offen ist.",
     view: "commission",
+    flow: "courtagen",
     points: [
       { title: "Beteiligte pro Police", text: "Berater, Teamleiter, Begleiter, Experte, Tippgeber oder Telefonist: jede Rolle mit ihrem Anteil." },
       { title: "Erwartet und erhalten", text: "Art und Rhythmus der Vergütung pro Produkt. Finly zeigt, welche Courtage als Nächstes fällig ist." },
@@ -333,6 +341,7 @@ export const features: Feature[] = [
     intro:
       "Finly wertet aus, was ohnehin im System steht: Kunden, Mandate, Policen nach Sparte und Courtagen. Das FINMA-Reporting, also die Zahlen für die jährliche Meldung, ist in Entwicklung.",
     view: "reporting",
+    flow: "reporting",
     points: [
       { title: "FINMA-Reporting (in Entwicklung)", text: "Geplant: die Zahlen für die jährliche Meldung als Versicherungsvermittler aus deinen Daten in Finly." },
       { title: "Nach Sparte und Versicherer", text: "Policen und Volumen nach Sparte und Anbieter ausgewertet." },
@@ -356,6 +365,7 @@ export const features: Feature[] = [
     intro:
       "Finly zeigt dir, welche Einnahmen geflossen sind, welche erwartet werden und welchem Kunden oder welcher Police sie gehören. Honorare stellst du direkt als QR-Rechnung.",
     view: "revenue",
+    flow: "einnahmen",
     points: [
       { title: "QR-Rechnungen", text: "Honorare direkt aus Finly in Rechnung stellen." },
       { title: "Erwartete Abrechnungen", text: "Pro Police siehst du die letzte und die nächste erwartete Abrechnung." },
@@ -382,6 +392,7 @@ export const features: Feature[] = [
     intro:
       "Bilde dein Büro in Finly ab: Teams, Unterteams und Rollen. Jede Person sieht, was sie für ihre Arbeit braucht. Der Innendienst arbeitet mit, ohne alles ändern zu können.",
     view: "teams",
+    flow: "teams",
     points: [
       { title: "Teams und Unterteams", text: "Privatkunden, KMU, Innendienst: so, wie dein Büro arbeitet." },
       { title: "Rollen", text: "Inhaber, Administratoren, Berater und Backoffice mit passenden Rechten." },
@@ -405,6 +416,7 @@ export const features: Feature[] = [
     intro:
       "Mit Pages schreibt ihr eure Abläufe und Regeln dort auf, wo ihr arbeitet. Neue Mitarbeitende finden alles an einem Ort.",
     view: "pages",
+    flow: "pages",
     points: [
       { title: "Schnell geschrieben", text: "Seiten mit Überschriften, Listen und Links." },
       { title: "Geordnet", text: "Seiten in der Seitenleiste per Drag & Drop sortieren." },
