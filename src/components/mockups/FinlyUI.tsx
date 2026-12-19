@@ -629,6 +629,89 @@ export function StepsStrip() {
   );
 }
 
+/** Commission and courtage per policy, split per adviser and role. */
+export function CommissionView() {
+  const shares = [
+    ["Berater", "Lena Meier", 45, "540"],
+    ["Teamleiter", "Marco Keller", 10, "120"],
+    ["Tippgeber", "Sara Imhof", 5, "60"],
+    ["Büro", "Pool", 40, "480"],
+  ] as const;
+  return (
+    <FinlyApp active="einnahmen" title="Courtage · Police Hausrat" compactNav>
+      <div className="grid gap-3 sm:grid-cols-[0.8fr_1.2fr]">
+        <Card title="Vergütung">
+          <dl className="space-y-1.5 text-[10.5px]">
+            <div className="flex justify-between"><dt className="text-black/55">Art</dt><dd className="font-semibold">Abschluss + Bestand</dd></div>
+            <div className="flex justify-between"><dt className="text-black/55">Rhythmus</dt><dd className="font-semibold">jährlich</dd></div>
+            <div className="flex justify-between"><dt className="text-black/55">Erwartet</dt><dd className="font-semibold">CHF 1’200</dd></div>
+            <div className="flex justify-between"><dt className="text-black/55">Nächste Abrechnung</dt><dd className="font-semibold">31.03.2027</dd></div>
+          </dl>
+          <p className="mt-2.5 flex items-center gap-1.5 text-[10px] font-semibold text-emerald-700">
+            <CheckCircle2 className="h-3.5 w-3.5" /> Courtage 2026 erhalten
+          </p>
+        </Card>
+        <Card title="Aufteilung (Beispiel)">
+          <ul className="space-y-2">
+            {shares.map(([role, name, pct, chf]) => (
+              <li key={role} className="grid grid-cols-[1fr_70px_44px] items-center gap-2 text-[10.5px]">
+                <span>
+                  <span className="font-semibold">{role}</span> <span className="text-black/50">· {name}</span>
+                </span>
+                <span className="h-2 overflow-hidden rounded-full bg-finly-lilac/50">
+                  <span className="fl-fill block h-full rounded-full bg-finly-navy" style={{ width: `${pct * 2}%` }} />
+                </span>
+                <span className="text-right font-semibold">{chf}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+    </FinlyApp>
+  );
+}
+
+/** Reporting with figures by line of business, e.g. for the yearly FINMA report. */
+export function ReportingView() {
+  const rows = [
+    ["Krankenversicherung", 46, "128"],
+    ["Sach & Haftpflicht", 30, "84"],
+    ["Leben & Vorsorge", 18, "51"],
+    ["Motorfahrzeug", 12, "33"],
+  ] as const;
+  return (
+    <FinlyApp active="reporting" title="Reporting 2026" compactNav>
+      <div className="mb-3 flex flex-wrap gap-2 text-[10px]">
+        <Tag tone="navy">FINMA-Reporting</Tag>
+        <Tag tone="backlog">Courtagen</Tag>
+        <Tag tone="backlog">Berater</Tag>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-[1.3fr_0.7fr]">
+        <Card title="Policen nach Sparte">
+          <ul className="space-y-2">
+            {rows.map(([label, value, n]) => (
+              <li key={label} className="grid grid-cols-[110px_1fr_30px] items-center gap-2 text-[10.5px]">
+                <span className="text-black/60">{label}</span>
+                <span className="h-2.5 overflow-hidden rounded-full bg-finly-lilac/50">
+                  <span className="fl-fill block h-full rounded-full bg-finly-navy" style={{ width: `${value * 2}%` }} />
+                </span>
+                <span className="text-right font-semibold">{n}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+        <Card title="Kennzahlen">
+          <p className="text-[10px] text-black/55">Kunden mit Mandat</p>
+          <p className="text-lg font-bold">212</p>
+          <p className="mt-1 text-[10px] text-black/55">Policen total</p>
+          <p className="text-lg font-bold">296</p>
+          <p className="mt-2 text-[9px] text-black/40">Beispieldaten</p>
+        </Card>
+      </div>
+    </FinlyApp>
+  );
+}
+
 export const views = {
   dashboard: DashboardView,
   expectations: ExpectationsView,
@@ -644,6 +727,8 @@ export const views = {
   teams: TeamsView,
   pages: PagesView,
   mandate: MandateView,
+  commission: CommissionView,
+  reporting: ReportingView,
 };
 
 export type ViewName = keyof typeof views;

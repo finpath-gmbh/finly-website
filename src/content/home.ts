@@ -81,7 +81,7 @@ export const journey = {
     { icon: "Send", title: "Ausschreibung", text: "Aus den Analysedaten eine Ausschreibung erstellen, zum Beispiel für die Motorfahrzeugversicherung." },
     { icon: "FileSignature", title: "Antrag", text: "Offerten, Anträge und Policen verknüpft, mit KI-Unterstützung im Antragsmanagement." },
     { icon: "ShieldCheck", title: "Police", text: "Policen mit Versicherer, Prämie und Dokumenten direkt beim Kunden." },
-    { icon: "Receipt", title: "Abrechnung", text: "Honorare per QR-Rechnung abrechnen und Einnahmen im Blick behalten." },
+    { icon: "Receipt", title: "Abrechnung", text: "Courtagen pro Berater aufteilen, Honorare per QR-Rechnung abrechnen, alles fürs FINMA-Reporting bereit." },
   ],
 };
 
@@ -107,9 +107,9 @@ export const features = {
       text: "So einfach wie ein Cloud-Laufwerk, aber direkt im CRM. Dazu eigene PDF-Vorlagen, vorausgefüllt mit Kundendaten.",
     },
     {
-      icon: "TrendingUp",
-      title: "Umsätze und Potenziale",
-      text: "Welche Einnahmen geflossen sind, wie sie aufgeteilt werden und wo die nächsten Chancen liegen.",
+      icon: "Coins",
+      title: "Provisionen und Courtagen",
+      text: "Pro Police erwartet und erhalten, sauber aufgeteilt auf jeden Berater, Teamleiter und Tippgeber.",
     },
     {
       icon: "Lightbulb",
@@ -117,9 +117,9 @@ export const features = {
       text: "Finly schlägt passende Policen vor und hilft dir, Lücken beim Kunden früh zu erkennen.",
     },
     {
-      icon: "Building2",
-      title: "Versicherer-Verzeichnis",
-      text: "Deine Produktanbieter mit Kontakten an einem Ort, verknüpft mit Policen und Mandaten.",
+      icon: "BarChart3",
+      title: "Reporting und FINMA",
+      text: "Auswertungen nach Sparte, Versicherer und Berater, mit den Zahlen für das FINMA-Reporting.",
     },
   ],
 };
@@ -137,7 +137,7 @@ export const practice = {
     href: "/partner",
     badge: "In Vorbereitung",
     title: "Mehr als eine Software",
-    text: "Finpath bietet Beratungsbüros bald ein Partnerprogramm an: System, Marketing und KI-Automatisierung inklusive Datenschutz-Know-how, später auch Brokerpooling.",
+    text: "Finpath bietet Beratungsbüros bald ein Partnerprogramm an: System, Marketing, KI-Automatisierung inklusive Datenschutz-Know-how und Unterstützung im Innendienst.",
     cta: "Interesse anmelden",
   },
 };

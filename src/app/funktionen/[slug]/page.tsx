@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { AiDemo } from "@/components/mockups/AiDemo";
+import { AnalysisExplorer } from "@/components/mockups/AnalysisExplorer";
 import { View } from "@/components/mockups/FinlyUI";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
@@ -55,7 +57,7 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
               </div>
             </div>
             <div className="fp-enter fp-delay-1">
-              <View name={feature.view} />
+              {feature.explorer ? <AnalysisExplorer start="budget" id="feature" /> : <View name={feature.view} />}
               <p className="mt-3 text-center text-xs text-brand-ink/45">Beispieldaten, keine echten Kunden.</p>
             </div>
           </div>
@@ -98,6 +100,20 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
             </ol>
           </div>
         </Reveal>
+
+        {feature.demo && (
+          <div className="mt-16 grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="eyebrow">KI im Alltag</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight">So erfasst Claude einen Antrag</h2>
+              <p className="lead mt-4">
+                Der unterschriebene Antrag kommt rein, Claude füllt die Angaben in Finly aus und erstellt die Aufgabe für den
+                Innendienst. Du prüfst und gibst frei.
+              </p>
+            </div>
+            <AiDemo />
+          </div>
+        )}
 
         <h2 className="mt-16 text-2xl font-bold">Passt gut dazu</h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">

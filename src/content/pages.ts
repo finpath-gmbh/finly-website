@@ -25,6 +25,8 @@ export const comparison = {
     { label: "Maklermandat digital unterschreiben", values: [["yes"], ["partial", "Zusatztool"], ["no"]] },
     { label: "Ausschreibungen und Offertvergleich", values: [["yes"], ["no"], ["partial", "manuell"]] },
     { label: "Fristen werden automatisch zu Aufgaben", values: [["yes"], ["partial", "eigene Automationen"], ["no"]] },
+    { label: "Courtagen pro Berater und Rolle aufgeteilt", values: [["yes"], ["no", "selbst bauen"], ["partial", "manuell"]] },
+    { label: "Zahlen für das FINMA-Reporting", values: [["yes"], ["no"], ["partial", "manuell"]] },
     { label: "Honorare per QR-Rechnung", values: [["yes"], ["partial", "Zusatztool"], ["partial", "separat"]] },
     { label: "Startklar ohne Einrichtungsprojekt", values: [["yes"], ["no", "aufwendig"], ["yes"]] },
     { label: "Support aus der Schweiz, von Beratern", values: [["yes"], ["no", "global"], ["no"]] },
@@ -53,8 +55,6 @@ export const roadmap = {
   eyebrow: "Roadmap",
   title: "Wo wir stehen und was kommt",
   text: "Finly wächst mit den Beratern, die es täglich nutzen. Hier siehst du, was seit dem Start dazugekommen ist und woran wir arbeiten.",
-  // TODO(Fynn): Reihenfolge und Zeitpunkte der geplanten Punkte mit Afraz bestätigen.
-  todo: "Die Punkte unter «In Arbeit» und «Geplant» sind ein Entwurf aus den Kundenwünschen. Reihenfolge und Zeitpunkte bitte bestätigen.",
   done: [
     { date: "Juni 2025", title: "Finly ist öffentlich verfügbar", text: "Eigene Analyse-Präsentationen, Notizvorlagen und ein Onboarding mit Beispielvorlagen." },
     { date: "Juli 2025", title: "Potenziale und Mandatsprivilegien", text: "Umsatzchancen pro Kunde und Einwilligungen pro Versicherer strukturiert erfasst." },
@@ -63,17 +63,37 @@ export const roadmap = {
     { date: "Oktober 2025", title: "Digitales Mandat und Ausschreibungen", text: "Maklermandat digital unterschreiben und Motorfahrzeug-Ausschreibungen direkt aus der Analyse." },
     { date: "Januar 2026", title: "Reporting, Kanban und Anbieter", text: "Analyse-Badges für Datenqualität, Kanban-Boards, Reports und erweiterte Verwaltung der Versicherer-Kontakte." },
     { date: "Mai 2026", title: "Anträge, Vorlagen und QR-Rechnungen", text: "Antragsmanagement mit KI-Unterstützung, eigene PDF-Vorlagen und Honorarabrechnung per QR-Rechnung." },
+    { date: "Heute verfügbar", title: "Courtagenmanagement und FINMA-Reporting", text: "Courtagen pro Police und Berater aufgeteilt, Zahlen für das FINMA-Reporting direkt aus Finly." },
   ],
   now: [
-    { title: "KI-Assistent im Alltag", text: "Claude erledigt Routinearbeit in Finly: Anträge erfassen, Aufgaben anlegen, Notizen schreiben. Du gibst jede Änderung frei." },
-    { title: "Courtagen im Blick", text: "Erwartete und erhaltene Courtagen pro Police abgleichen." },
-    { title: "Kalender-Anbindung", text: "Beratungen und Termine mit deinem Kalender synchronisieren." },
+    "KI im Antragsmanagement: Police und Antrag in einem Schritt, auch für ganze Familien",
+    "Vollständigere KI-Auswertung von Antrags- und Policendokumenten",
+    "Beratungsprotokolle und Kündigungen direkt aus Finly signieren lassen",
+    "Neues Beratungstool mit KI",
   ],
   later: [
-    { title: "FINMA-Reporting", text: "Die Zahlen für das jährliche Reporting auf Knopfdruck." },
-    { title: "Schnittstellen", text: "Anbindung an Broker-Pools und Versicherer für weniger Abtippen." },
-    { title: "Kundenportal", text: "Deine Kunden sehen ihre Policen und Dokumente selbst." },
-    { title: "Weitere Ausschreibungen", text: "Ausschreibungen für weitere Sparten, nicht nur Motorfahrzeug." },
+    "Kontaktbuch",
+    "Kundenübergreifende Potenziale, Policen und Dokumente",
+    "Familienverknüpfungen mit Verlauf",
+    "Kommentare mit Absender (Gesellschaft oder Kunde)",
+    "Ersatzprodukte schliessen Ablaufaufgaben automatisch",
+    "Aufgabenvorlagen und automatische Titel bei Anträgen",
+    "Mehrere Potenziale pro Aufgabe",
+    "Aufgaben miteinander verknüpfen",
+    "Ablaufende Policen direkt an den zuständigen Berater",
+    "Ordnerstruktur mit Unterordnern und Tabellenansicht",
+    "Bessere Dokumentenvorschau",
+    "Abos im Kundenprofil und Rechnungen daraus",
+    "Anpassbare Honorarrechnungen",
+    "Bankangaben im Kundenprofil",
+    "Monatliche Prämie bei Anträgen",
+    "Kündigungsvorlagen mit Versichereradresse",
+    "Netto-Rente in der Vorsorgeprojektion",
+    "Kombiprodukte und Leistungsübersichten mit KI-Fragen zu den AVB",
+    "KI-Dokumente wie Kündigungen und Beratungsschreiben",
+    "Verbesserte Ausschreibungen",
+    "Tabellen einfacher anpassen",
+    "App mit Finly-Anbindung für mehr Automatisierung",
   ],
 };
 
@@ -82,7 +102,7 @@ export const roadmap = {
 export const partnerMeta = {
   title: "Partnerprogramm",
   description:
-    "Das Finpath-Partnerprogramm für unabhängige Broker: System, Marketing, KI-Einrichtung inklusive Datenschutz und später Brokerpooling. In Vorbereitung.",
+    "Das Finpath-Partnerprogramm für unabhängige Broker: System, Marketing, KI-Einrichtung inklusive Datenschutz und Innendienst. In Vorbereitung.",
 };
 
 export const partner = {
@@ -97,8 +117,8 @@ export const partner = {
     { icon: "Headset", title: "Innendienst", text: "Unterstützung bei Anträgen, Policen und Administration, wenn es eng wird." },
     { icon: "Lock", title: "Datenschutz-Know-how", text: "Vorlagen und Erfahrung für DSG, Mandate und den sauberen Einsatz von KI." },
   ],
-  later: { icon: "Network", title: "Brokerpooling", text: "Später: gemeinsam stärker gegenüber Versicherern." },
   more: "Mehr folgt",
+  moreText: "Weitere Bausteine sind in Vorbereitung. Wir informieren dich, sobald sie bereit sind.",
   cta: "Interesse anmelden",
   ctaNote: "Wir melden uns, sobald das Programm startet. Unverbindlich.",
 };

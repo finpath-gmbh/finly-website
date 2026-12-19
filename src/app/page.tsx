@@ -1,6 +1,7 @@
 import { ArrowRight, Check, ChevronDown, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { DashboardView, ExpectationsView, KanbanView, MandateView, StepsStrip } from "@/components/mockups/FinlyUI";
+import { AnalysisExplorer } from "@/components/mockups/AnalysisExplorer";
+import { DashboardView, KanbanView, MandateView } from "@/components/mockups/FinlyUI";
 import { ProgressCard, SignedCard } from "@/components/mockups/Mockups";
 import { AiSection } from "@/components/sections/AiSection";
 import { Todo } from "@/components/ui/LegalPage";
@@ -94,10 +95,7 @@ export default function HomePage() {
             </ul>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="space-y-4">
-              <ExpectationsView />
-              <StepsStrip />
-            </div>
+            <AnalysisExplorer start="versicherungen" id="home" />
           </Reveal>
         </div>
       </section>

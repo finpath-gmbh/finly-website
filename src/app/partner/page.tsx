@@ -30,16 +30,11 @@ function BlocksGraphic() {
   return (
     <div className="relative mx-auto max-w-3xl" aria-hidden="true">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-6 sm:gap-4">
-        <div className={`${brick} border-2 border-dashed border-brand-purple/25 text-brand-ink/60 sm:col-span-2 sm:col-start-2`}>
-          <Icon name={p.later.icon} className="h-6 w-6" />
-          {p.later.title}
-          <span className="text-xs font-medium text-brand-ink/45">später</span>
-        </div>
-        <div className={`${brick} border-2 border-dashed border-brand-gold bg-brand-gold-soft/70 text-brand-ink sm:col-span-2`}>
+        <div className={`${brick} col-span-2 border-2 border-dashed border-brand-gold bg-brand-gold-soft/70 text-brand-ink sm:col-span-2 sm:col-start-3`}>
           <Plus className="fl-pulse h-6 w-6 text-brand-purple" />
           {p.more}
         </div>
-        {solid(marketing, false, "sm:col-span-2")}
+        {solid(marketing, false, "sm:col-span-2 sm:col-start-1")}
         {solid(ki, true, "sm:col-span-2")}
         {solid(innendienst, false, "sm:col-span-2")}
         {solid(system, true, "col-span-2 max-sm:order-last sm:col-span-4")}
@@ -88,11 +83,10 @@ export default function PartnerPage() {
               <Reveal delay={0.12} className="h-full">
                 <div className="h-full rounded-[1.75rem] border-2 border-dashed border-brand-purple/25 p-7">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gold-soft text-brand-purple">
-                    <Icon name={p.later.icon} />
+                    <Plus className="fl-pulse h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 text-lg font-semibold">{p.later.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-brand-ink/65">{p.later.text}</p>
-                  <p className="mt-4 text-sm font-semibold text-brand-purple">{p.more} …</p>
+                  <h3 className="mt-5 text-lg font-semibold">{p.more}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-ink/65">{p.moreText}</p>
                 </div>
               </Reveal>
             </li>

@@ -13,6 +13,10 @@ export interface Feature {
   short: string;
   intro: string;
   view: ViewName;
+  /** Show the clickable analysis preview instead of a single view. */
+  explorer?: boolean;
+  /** Show the animated AI demo (Claude records an application). */
+  demo?: boolean;
   points: { title: string; text: string }[];
   example: { title: string; steps: string[] };
 }
@@ -27,6 +31,7 @@ export const features: Feature[] = [
     intro:
       "Die Bedarfsanalyse führt dich und deine Kundin durch das ganze Gespräch: von den Erwartungen über Budget, Vorsorge und Versicherungen bis zum Mandat und zur Empfehlung. Über 100 Datenpunkte, ohne Papier und ohne doppelte Eingabe.",
     view: "expectations",
+    explorer: true,
     points: [
       { title: "14 klare Schritte", text: "Erwartungen, Personalien, Ziele, Budget, Vermögen, Versicherungen, Gesundheit, Erwerbsausfall, Kindervorsorge, Anlagen, Mandat, Checkliste, Empfehlungen und Abschluss." },
       { title: "Bilder statt Fachsprache", text: "Die Kundin wählt ihre Erwartungen auf Karten aus. Das öffnet das Gespräch und zeigt sofort, worum es ihr geht." },
@@ -169,6 +174,7 @@ export const features: Feature[] = [
     intro:
       "Unter «Verwaltung» findest du alle Anträge und Policen deines Büros: Sparte, Anbieter, Beginn, Ablauf, Kündigungsrecht und Jahresprämie. Fristen werden zu Aufgaben, bevor sie ablaufen.",
     view: "policies",
+    demo: true,
     points: [
       { title: "Antragsmanagement mit KI", text: "Die KI hilft beim Erfassen von Anträgen, du prüfst und gibst frei." },
       { title: "Fristen im Griff", text: "Ablauf und jährliches Kündigungsrecht erzeugen rechtzeitig eine Aufgabe." },
@@ -231,6 +237,54 @@ export const features: Feature[] = [
     },
   },
   {
+    slug: "provisionen-courtagen",
+    icon: "Coins",
+    group: "Verwalten",
+    title: "Provisionen und Courtagen",
+    short: "Courtagen pro Police erwartet und erhalten, sauber aufgeteilt auf jeden Berater und jede Rolle.",
+    intro:
+      "Für jede Police und jeden Antrag hältst du fest, welche Vergütung erwartet wird, in welchem Rhythmus sie kommt und wer daran beteiligt ist. So weiss jeder Berater, was ihm zusteht, und das Büro sieht, was noch offen ist.",
+    view: "commission",
+    points: [
+      { title: "Beteiligte pro Police", text: "Berater, Teamleiter, Begleiter, Experte, Tippgeber oder Telefonist: jede Rolle mit ihrem Anteil." },
+      { title: "Erwartet und erhalten", text: "Art und Rhythmus der Vergütung pro Produkt. Finly zeigt, welche Courtage als Nächstes fällig ist." },
+      { title: "Pro Berater sauber geführt", text: "Jeder sieht seine eigenen Anteile, das Büro die Gesamtsicht mit Pool und Rückstellungen." },
+      { title: "Direkt aus dem Antrag", text: "Die Aufteilung wird schon beim Antrag erfasst und geht mit der Police mit." },
+    ],
+    example: {
+      title: "Beispiel: Neuer Hausratvertrag",
+      steps: [
+        "Beim Antrag erfasst der Berater sich, seinen Teamleiter und die Tippgeberin als Beteiligte.",
+        "Nach der Policierung erscheint die erwartete Courtage mit Datum.",
+        "Trifft die Abrechnung ein, wird sie als erhalten markiert.",
+        "Jeder Beteiligte sieht seinen Anteil, ohne Excel-Liste.",
+      ],
+    },
+  },
+  {
+    slug: "reporting-finma",
+    icon: "BarChart3",
+    group: "Verwalten",
+    title: "Reporting und FINMA",
+    short: "Auswertungen zu Kunden, Policen und Courtagen, auch für das jährliche FINMA-Reporting.",
+    intro:
+      "Finly wertet aus, was ohnehin im System steht: Kunden, Mandate, Policen nach Sparte und Courtagen. So hast du die Zahlen für das FINMA-Reporting bereit, statt sie jedes Jahr zusammenzusuchen.",
+    view: "reporting",
+    points: [
+      { title: "FINMA-Reporting", text: "Die Zahlen für die jährliche Meldung als Versicherungsvermittler aus deinen Daten in Finly." },
+      { title: "Nach Sparte und Versicherer", text: "Policen und Volumen nach Sparte und Anbieter ausgewertet." },
+      { title: "Pro Berater und Team", text: "Wie entwickeln sich Abschlüsse und Courtagen im Team?" },
+    ],
+    example: {
+      title: "Beispiel: Jahresabschluss",
+      steps: [
+        "Im Januar öffnest du das Reporting für das Vorjahr.",
+        "Policen, Mandate und Courtagen sind nach Sparte gruppiert.",
+        "Die Zahlen übernimmst du für das FINMA-Reporting.",
+      ],
+    },
+  },
+  {
     slug: "einnahmen-abrechnung",
     icon: "Receipt",
     group: "Organisieren",
@@ -242,6 +296,7 @@ export const features: Feature[] = [
     points: [
       { title: "QR-Rechnungen", text: "Honorare direkt aus Finly in Rechnung stellen." },
       { title: "Erwartete Abrechnungen", text: "Pro Police siehst du die letzte und die nächste erwartete Abrechnung." },
+      { title: "Pool und Beteiligungen", text: "Rechnungen mit Aufteilung auf Beteiligte, Pool und Rückstellungen." },
       { title: "Einnahmen pro Monat", text: "Wie sich dein Geschäft entwickelt, auf einen Blick." },
     ],
     example: {
@@ -323,7 +378,7 @@ export function relatedFeatures(feature: Feature) {
 export const featuresMeta = {
   title: "Funktionen",
   description:
-    "Alle Funktionen von Finly im Überblick: Bedarfsanalyse, Kundendossier, Leads, Mandate, Ausschreibungen, Policen, Aufgaben, Dokumente, Einnahmen und Teams.",
+    "Alle Funktionen von Finly im Überblick: Bedarfsanalyse, Kundendossier, Leads, Mandate, Ausschreibungen, Policen, Courtagen, FINMA-Reporting, Aufgaben, Dokumente und Teams.",
 };
 
 export const featuresHero = {

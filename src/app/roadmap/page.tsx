@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, Hammer } from "lucide-react";
-import { Todo } from "@/components/ui/LegalPage";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/ui/SectionHead";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -46,11 +45,11 @@ export default function RoadmapPage() {
                 <h2 className="flex items-center gap-3 text-2xl font-bold">
                   <Hammer className="h-6 w-6 text-brand-gold" aria-hidden="true" /> In Arbeit
                 </h2>
-                <ul className="mt-6 space-y-4">
+                <ul className="mt-6 space-y-3">
                   {r.now.map((item) => (
-                    <li key={item.title} className="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15">
-                      <h3 className="font-semibold">{item.title}</h3>
-                      <p className="mt-1 text-sm text-white/75">{item.text}</p>
+                    <li key={item} className="flex gap-3 rounded-2xl bg-white/10 p-4 text-sm font-medium ring-1 ring-white/15">
+                      <span className="fl-pulse mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-gold" />
+                      {item}
                     </li>
                   ))}
                 </ul>
@@ -61,17 +60,15 @@ export default function RoadmapPage() {
                 <h2 className="flex items-center gap-3 text-2xl font-bold">
                   <Clock className="h-6 w-6 text-brand-purple" aria-hidden="true" /> Geplant
                 </h2>
-                <ul className="mt-6 space-y-4">
+                <ul className="mt-6 flex flex-wrap gap-2">
                   {r.later.map((item) => (
-                    <li key={item.title} className="rounded-2xl bg-brand-mist p-5">
-                      <h3 className="font-semibold">{item.title}</h3>
-                      <p className="mt-1 text-sm text-brand-ink/65">{item.text}</p>
+                    <li key={item} className="rounded-full bg-brand-mist px-3.5 py-2 text-sm text-brand-ink/80">
+                      {item}
                     </li>
                   ))}
                 </ul>
               </div>
             </Reveal>
-            <Todo>{r.todo}</Todo>
           </div>
         </div>
       </section>
