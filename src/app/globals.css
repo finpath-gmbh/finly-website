@@ -260,41 +260,45 @@ body {
 .fl-explorer [data-panel] {
   display: none;
 }
-.fl-explorer:has([data-step="erwartungen"]:checked) [data-panel="erwartungen"],
-.fl-explorer:has([data-step="personalien"]:checked) [data-panel="personalien"],
-.fl-explorer:has([data-step="ziele"]:checked) [data-panel="ziele"],
-.fl-explorer:has([data-step="budget"]:checked) [data-panel="budget"],
-.fl-explorer:has([data-step="vermoegen"]:checked) [data-panel="vermoegen"],
-.fl-explorer:has([data-step="versicherungen"]:checked) [data-panel="versicherungen"],
-.fl-explorer:has([data-step="gesundheit"]:checked) [data-panel="gesundheit"],
-.fl-explorer:has([data-step="erwerbsausfall"]:checked) [data-panel="erwerbsausfall"],
-.fl-explorer:has([data-step="kinder"]:checked) [data-panel="kinder"],
-.fl-explorer:has([data-step="checkliste"]:checked) [data-panel="checkliste"] {
+.fl-explorer:has([data-page="erwartungen"]:checked) [data-panel="erwartungen"],
+.fl-explorer:has([data-page="personalien"]:checked) [data-panel="personalien"],
+.fl-explorer:has([data-page="personalien-stammdaten"]:checked) [data-panel="personalien-stammdaten"],
+.fl-explorer:has([data-page="personalien-erwerb"]:checked) [data-panel="personalien-erwerb"],
+.fl-explorer:has([data-page="ziele"]:checked) [data-panel="ziele"],
+.fl-explorer:has([data-page="ziele-erfassen"]:checked) [data-panel="ziele-erfassen"],
+.fl-explorer:has([data-page="budget"]:checked) [data-panel="budget"],
+.fl-explorer:has([data-page="vermoegen"]:checked) [data-panel="vermoegen"],
+.fl-explorer:has([data-page="versicherungen"]:checked) [data-panel="versicherungen"],
+.fl-explorer:has([data-page="gesundheit"]:checked) [data-panel="gesundheit"],
+.fl-explorer:has([data-page="gesundheit-personalisierung"]:checked) [data-panel="gesundheit-personalisierung"],
+.fl-explorer:has([data-page="erwerbsausfall"]:checked) [data-panel="erwerbsausfall"],
+.fl-explorer:has([data-page="kinder"]:checked) [data-panel="kinder"],
+.fl-explorer:has([data-page="checkliste"]:checked) [data-panel="checkliste"] {
   display: block;
 }
-.fl-explorer:has([data-step="erwartungen"]:checked) [data-chip="erwartungen"],
-.fl-explorer:has([data-step="personalien"]:checked) [data-chip="personalien"],
-.fl-explorer:has([data-step="ziele"]:checked) [data-chip="ziele"],
-.fl-explorer:has([data-step="budget"]:checked) [data-chip="budget"],
-.fl-explorer:has([data-step="vermoegen"]:checked) [data-chip="vermoegen"],
-.fl-explorer:has([data-step="versicherungen"]:checked) [data-chip="versicherungen"],
-.fl-explorer:has([data-step="gesundheit"]:checked) [data-chip="gesundheit"],
-.fl-explorer:has([data-step="erwerbsausfall"]:checked) [data-chip="erwerbsausfall"],
-.fl-explorer:has([data-step="kinder"]:checked) [data-chip="kinder"],
-.fl-explorer:has([data-step="checkliste"]:checked) [data-chip="checkliste"] {
-  background: var(--color-finly-gold);
-  color: #000;
+.fl-explorer:has([data-group="erwartungen"]:checked) [data-chip="erwartungen"],
+.fl-explorer:has([data-group="personalien"]:checked) [data-chip="personalien"],
+.fl-explorer:has([data-group="ziele"]:checked) [data-chip="ziele"],
+.fl-explorer:has([data-group="budget"]:checked) [data-chip="budget"],
+.fl-explorer:has([data-group="vermoegen"]:checked) [data-chip="vermoegen"],
+.fl-explorer:has([data-group="versicherungen"]:checked) [data-chip="versicherungen"],
+.fl-explorer:has([data-group="gesundheit"]:checked) [data-chip="gesundheit"],
+.fl-explorer:has([data-group="erwerbsausfall"]:checked) [data-chip="erwerbsausfall"],
+.fl-explorer:has([data-group="kinder"]:checked) [data-chip="kinder"],
+.fl-explorer:has([data-group="checkliste"]:checked) [data-chip="checkliste"] {
+  background: var(--color-brand-gold);
+  color: var(--color-brand-ink);
 }
-.fl-explorer:has([data-step="erwartungen"]:focus-visible) [data-chip="erwartungen"],
-.fl-explorer:has([data-step="personalien"]:focus-visible) [data-chip="personalien"],
-.fl-explorer:has([data-step="ziele"]:focus-visible) [data-chip="ziele"],
-.fl-explorer:has([data-step="budget"]:focus-visible) [data-chip="budget"],
-.fl-explorer:has([data-step="vermoegen"]:focus-visible) [data-chip="vermoegen"],
-.fl-explorer:has([data-step="versicherungen"]:focus-visible) [data-chip="versicherungen"],
-.fl-explorer:has([data-step="gesundheit"]:focus-visible) [data-chip="gesundheit"],
-.fl-explorer:has([data-step="erwerbsausfall"]:focus-visible) [data-chip="erwerbsausfall"],
-.fl-explorer:has([data-step="kinder"]:focus-visible) [data-chip="kinder"],
-.fl-explorer:has([data-step="checkliste"]:focus-visible) [data-chip="checkliste"] {
+.fl-explorer:has([data-group="erwartungen"]:focus-visible) [data-chip="erwartungen"],
+.fl-explorer:has([data-group="personalien"]:focus-visible) [data-chip="personalien"],
+.fl-explorer:has([data-group="ziele"]:focus-visible) [data-chip="ziele"],
+.fl-explorer:has([data-group="budget"]:focus-visible) [data-chip="budget"],
+.fl-explorer:has([data-group="vermoegen"]:focus-visible) [data-chip="vermoegen"],
+.fl-explorer:has([data-group="versicherungen"]:focus-visible) [data-chip="versicherungen"],
+.fl-explorer:has([data-group="gesundheit"]:focus-visible) [data-chip="gesundheit"],
+.fl-explorer:has([data-group="erwerbsausfall"]:focus-visible) [data-chip="erwerbsausfall"],
+.fl-explorer:has([data-group="kinder"]:focus-visible) [data-chip="kinder"],
+.fl-explorer:has([data-group="checkliste"]:focus-visible) [data-chip="checkliste"] {
   outline: 2px solid var(--color-brand-purple);
   outline-offset: 2px;
 }
@@ -302,7 +306,7 @@ body {
 /* Scene sequences ("screen recordings" through several screens, e.g. the analysis or Advisely).
    The container sets --n scenes (class fl-nN) of --d seconds; each scene has --i, each typed-in
    element [data-fill] has --f (its order in the scene), [data-next] is the cursor clicking "Weiter". */
-.fl-n10 { --d: 4.5s; }
+.fl-n14 { --d: 4s; }
 .fl-n7 { --d: 6s; }
 .fl-n5 { --d: 4.4s; }
 .fl-explorer:has([data-step="auto"]:checked) [data-panel] {
@@ -315,14 +319,14 @@ body {
   animation: var(--scene) calc(var(--n) * var(--d)) linear calc(var(--i) * var(--d)) infinite both;
 }
 :is(.fl-play, .fl-explorer:has([data-step="auto"]:checked)) [data-fill] {
-  animation: var(--type) calc(var(--n) * var(--d)) ease-out calc(var(--i) * var(--d) + 0.5s + var(--f, 0) * 0.45s) infinite both;
+  animation: var(--type) calc(var(--n) * var(--d)) ease-out calc(var(--i) * var(--d) + 0.4s + var(--f, 0) * 0.38s) infinite both;
 }
 :is(.fl-play, .fl-explorer:has([data-step="auto"]:checked)) [data-next] {
   animation: var(--next) calc(var(--n) * var(--d)) ease-in-out calc(var(--i) * var(--d)) infinite both;
 }
-.fl-explorer:has([data-step="auto"]:checked) [data-chip]:not([data-chip="auto"]) {
-  /* no fill mode: chips keep their normal colour until their step starts */
-  animation: var(--chip) calc(var(--n) * var(--d)) linear calc(var(--i) * var(--d)) infinite;
+.fl-explorer:has([data-step="auto"]:checked) [data-glow] {
+  display: flex;
+  animation: var(--scene) calc(var(--n) * var(--d)) linear calc(var(--i) * var(--d)) infinite both;
 }
 .fl-explorer:has([data-step="auto"]:checked) [data-chip="auto"] {
   background: var(--color-brand-gold);
@@ -332,29 +336,25 @@ body {
   outline: 2px solid var(--color-brand-purple);
   outline-offset: 2px;
 }
-@keyframes fl-scene-10 {
+@keyframes fl-scene-14 {
   0% { opacity: 0; visibility: hidden; }
-  0.3%, 9.7% { opacity: 1; visibility: visible; }
-  10%, 100% { opacity: 0; visibility: hidden; }
+  0.3%, 6.84% { opacity: 1; visibility: visible; }
+  7.14%, 100% { opacity: 0; visibility: hidden; }
 }
-@keyframes fl-type-10 {
+@keyframes fl-type-14 {
   0% { opacity: 0; clip-path: inset(0 100% 0 -2px); }
-  1%, 10% { opacity: 1; clip-path: inset(0 -2px 0 -2px); }
-  10.01%, 100% { opacity: 0; }
+  1%, 7.14% { opacity: 1; clip-path: inset(0 -2px 0 -2px); }
+  7.15%, 100% { opacity: 0; }
 }
-@keyframes fl-next-10 {
-  0%, 7.4% { opacity: 0; transform: translate(-40px, 28px); }
-  7.8% { opacity: 1; transform: translate(-40px, 28px); }
-  8.7% { opacity: 1; transform: none; }
-  9% { opacity: 1; transform: scale(0.8); }
-  9.5% { opacity: 1; transform: none; }
-  10%, 100% { opacity: 0; }
+@keyframes fl-next-14 {
+  0%, 4.94% { opacity: 0; transform: translate(-40px, 28px); }
+  5.34% { opacity: 1; transform: translate(-40px, 28px); }
+  6.14% { opacity: 1; transform: none; }
+  6.39% { opacity: 1; transform: scale(0.8); }
+  6.74% { opacity: 1; transform: none; }
+  7.14%, 100% { opacity: 0; }
 }
-@keyframes fl-chip-10 {
-  0%, 10% { background-color: var(--color-brand-gold); color: var(--color-brand-ink); }
-  10.01%, 100% { background-color: var(--color-finly-navy); color: #fff; }
-}
-.fl-n10 { --n: 10; --scene: fl-scene-10; --type: fl-type-10; --next: fl-next-10; --chip: fl-chip-10; }
+.fl-n14 { --n: 14; --scene: fl-scene-14; --type: fl-type-14; --next: fl-next-14; }
 @keyframes fl-scene-7 {
   0% { opacity: 0; visibility: hidden; }
   0.3%, 13.99% { opacity: 1; visibility: visible; }
@@ -373,11 +373,7 @@ body {
   13.79% { opacity: 1; transform: none; }
   14.29%, 100% { opacity: 0; }
 }
-@keyframes fl-chip-7 {
-  0%, 14.29% { background-color: var(--color-brand-gold); color: var(--color-brand-ink); }
-  14.3%, 100% { background-color: var(--color-finly-navy); color: #fff; }
-}
-.fl-n7 { --n: 7; --scene: fl-scene-7; --type: fl-type-7; --next: fl-next-7; --chip: fl-chip-7; }
+.fl-n7 { --n: 7; --scene: fl-scene-7; --type: fl-type-7; --next: fl-next-7; }
 @keyframes fl-scene-5 {
   0% { opacity: 0; visibility: hidden; }
   0.3%, 19.7% { opacity: 1; visibility: visible; }
@@ -396,20 +392,16 @@ body {
   19.5% { opacity: 1; transform: none; }
   20%, 100% { opacity: 0; }
 }
-@keyframes fl-chip-5 {
-  0%, 20% { background-color: var(--color-brand-gold); color: var(--color-brand-ink); }
-  20.01%, 100% { background-color: var(--color-finly-navy); color: #fff; }
-}
-.fl-n5 { --n: 5; --scene: fl-scene-5; --type: fl-type-5; --next: fl-next-5; --chip: fl-chip-5; }
+.fl-n5 { --n: 5; --scene: fl-scene-5; --type: fl-type-5; --next: fl-next-5; }
 @media (prefers-reduced-motion: reduce) {
   :is(.fl-play [data-at], .fl-explorer:has([data-step="auto"]:checked) [data-panel]),
-  :is(.fl-play, .fl-explorer:has([data-step="auto"]:checked)) :is([data-fill], [data-chip]) {
+  :is(.fl-play, .fl-explorer:has([data-step="auto"]:checked)) :is([data-fill], [data-glow]) {
     animation: none !important;
   }
   :is(.fl-play [data-at], .fl-explorer:has([data-step="auto"]:checked) [data-panel]):not(:first-child) {
     display: none;
   }
-  :is(.fl-play, .fl-explorer) [data-next] { display: none; }
+  :is(.fl-play, .fl-explorer) [data-next], .fl-explorer [data-glow] { display: none !important; }
   .fl-play [data-loop] { animation: none !important; }
 }
 

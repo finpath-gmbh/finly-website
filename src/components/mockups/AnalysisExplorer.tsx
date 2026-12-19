@@ -38,7 +38,9 @@ const screens: { key: StepKey; icon: typeof Cloud }[] = [
   { key: "checkliste", icon: ClipboardList },
 ];
 
-function Window({ index, title, badge, children }: { index: number; title: string; badge?: string; children: ReactNode }) {
+function Window({
+  index, title, badge, children, progress, nextId,
+}: { index: number; title: string; badge?: string; children: ReactNode; progress: number; nextId: string }) {
   return (
     <div className="fl-window font-sans">
       <div className="flex">
@@ -72,14 +74,17 @@ function Window({ index, title, badge, children }: { index: number; title: strin
             </div>
             <div className="mt-3 min-h-[250px]">{children}</div>
             <div className="mt-3 flex justify-end">
-              <span className="relative rounded-full bg-finly-navy px-4 py-1.5 text-[11px] font-semibold text-white">
+              <label
+                htmlFor={nextId}
+                className="relative cursor-pointer rounded-full bg-finly-navy px-4 py-1.5 text-[11px] font-semibold text-white hover:bg-finly-navy/85"
+              >
                 Weiter →
                 <MousePointer2 data-next="" className="absolute top-3 left-1/2 h-5 w-5 fill-white text-black opacity-0" />
-              </span>
+              </label>
             </div>
           </div>
           <span className="block h-1.5 bg-finly-lilac/60">
-            <span className="block h-full bg-finly-navy" style={{ width: `${((index + 1) / screens.length) * 100}%` }} />
+            <span className="block h-full bg-finly-navy" style={{ width: `${progress * 100}%` }} />
           </span>
         </div>
       </div>
@@ -355,7 +360,7 @@ const panels: Record<StepKey, { title: string; badge?: string; body: ReactNode }
           <div>
             <p className="text-[11px] font-semibold">Deckungsdaten</p>
             <div className="mt-2.5 grid grid-cols-2 gap-2">
-              <Field label="Wunschwert" value="CHF 5'800" f={0} />
+              <Field label="Wunschwert" value="CHF 5'200" f={0} />
               <Field label="Wert prozentual" value="80 %" f={1} />
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-3 text-[10.5px] text-black/70">
@@ -430,45 +435,173 @@ const panels: Record<StepKey, { title: string; badge?: string; body: ReactNode }
   },
 };
 
+/** Further pages of a step (the real tool has sub-pages, e.g. Personalien: Persona, Stammdaten, Erwerbstätigkeit). */
+const subPages: Partial<Record<StepKey, { key: string; title: string; body: ReactNode }[]>> = {
+  personalien: [
+    {
+      key: "stammdaten",
+      title: "Personalien",
+      body: (
+        <div>
+          <Stepper items={[[UserRound, "Persona"], [ClipboardList, "Stammdaten"], [Briefcase, "Erwerbstätigkeit"]]} active={1} />
+          <p className="mt-4 text-[11px] font-semibold">Adresse und Kontakt</p>
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <Field label="Strasse und Nr." value="Musterweg 5" f={0} className="col-span-2" />
+            <Field label="PLZ und Ort" value="8000 Zürich" f={1} className="col-span-2 sm:col-span-1" />
+            <Field label="Nationalität" value="Schweiz" f={2} />
+            <Field label="Telefon" value="079 000 00 00" f={3} />
+            <Field label="E-Mail" value="lea@beispiel.ch" f={4} className="col-span-2 sm:col-span-1" />
+          </div>
+          <p className="mt-3 text-[11px] font-semibold">Wohnsituation</p>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <Radio label="Miete" on f={5} />
+            <Radio label="Eigentum" />
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "erwerb",
+      title: "Personalien",
+      body: (
+        <div>
+          <Stepper items={[[UserRound, "Persona"], [ClipboardList, "Stammdaten"], [Briefcase, "Erwerbstätigkeit"]]} active={2} />
+          <p className="mt-4 text-[11px] font-semibold">Erwerbstätigkeit</p>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <Radio label="Angestellt" on f={0} />
+            <Radio label="Selbstständig" />
+            <Radio label="Nicht erwerbstätig" />
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <Field label="Beruf" value="Pflegefachfrau" f={1} />
+            <Field label="Arbeitgeber" value="Spital Beispiel AG" f={2} />
+            <Field label="Pensum" value="80 %" f={3} />
+            <Field label="Bruttolohn pro Jahr" value="CHF 78'000" f={4} />
+          </div>
+          <div className="mt-3">
+            <Check label="Pensionskasse vorhanden" on f={5} />
+          </div>
+        </div>
+      ),
+    },
+  ],
+  ziele: [
+    {
+      key: "erfassen",
+      title: "Finanzielle Ziele, Wünsche und Änderungen",
+      body: (
+        <div>
+          <p className="text-[11px] font-semibold">Deine Ziele</p>
+          <ul className="mt-2 space-y-1.5 text-[10.5px]">
+            {[
+              [House, "Eigenheim", "CHF 120'000", "2032"],
+              [Armchair, "Pension mit 62", "CHF 5'200 / Mt.", "2050"],
+              [Plane, "Weltreise", "CHF 15'000", "2028"],
+            ].map(([I, a, b, c], k) => {
+              const C = I as typeof Cloud;
+              return (
+                <li key={a as string} {...fill(k)} className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-2 rounded-lg bg-[#f4f5fb] px-2 py-1.5">
+                  <C className="h-3.5 w-3.5 text-finly-navy" />
+                  <span className="text-black/70">{a as string}</span>
+                  <span className="font-semibold">{b as string}</span>
+                  <span className="w-9 text-right text-black/50">{c as string}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 rounded-lg border border-finly-gold py-1.5 text-center text-[10.5px]">Ziel hinzufügen</p>
+          <div className="mt-3">
+            <Check label="Änderungen in den nächsten 5 Jahren: Familienzuwachs" on f={3} />
+          </div>
+        </div>
+      ),
+    },
+  ],
+  gesundheit: [
+    {
+      key: "personalisierung",
+      title: "Gesundheitsvorsorge",
+      body: (
+        <div>
+          <Stepper items={[[ClipboardCheck, "Status"], [House, "Personalisierung"]]} active={1} />
+          <p className="mt-4 text-[11px] font-semibold">Deine Wünsche</p>
+          <div className="mt-2 flex flex-wrap items-center gap-3 text-[10.5px] text-black/70">
+            Franchise <Radio label="CHF 300" /> <Radio label="CHF 1'500" /> <Radio label="CHF 2'500" on f={0} />
+          </div>
+          <div className="mt-2.5 flex flex-wrap items-center gap-3 text-[10.5px] text-black/70">
+            Modell <Radio label="Hausarzt" on f={1} /> <Radio label="Telmed" /> <Radio label="Standard" />
+          </div>
+          <p className="mt-3 text-[11px] font-semibold">Zusatzleistungen</p>
+          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <Check label="Zahnbehandlung" on f={2} />
+            <Check label="Brillen und Linsen" on f={3} />
+            <Check label="Spital halbprivat" on f={4} />
+            <Check label="Alternativmedizin" />
+          </div>
+          <div className="mt-3 flex items-center gap-2 text-[10.5px] text-black/70">
+            Deckung
+            <span className="relative h-1 flex-1 rounded-full bg-black/15">
+              <span {...fill(5)} className="absolute top-1/2 left-[55%] h-3 w-3 -translate-y-1/2 rounded-full bg-finly-gold ring-2 ring-white" />
+            </span>
+            Preis
+          </div>
+        </div>
+      ),
+    },
+  ],
+};
+
+/** All pages in the order "Weiter" goes through them. */
+const pages = screens.flatMap((s, step) => [
+  { key: s.key as string, step, group: s.key, title: panels[s.key].title, badge: panels[s.key].badge, body: panels[s.key].body },
+  ...(subPages[s.key] ?? []).map((p) => ({ ...p, key: `${s.key}-${p.key}`, step, group: s.key, badge: undefined as string | undefined })),
+]);
+
 /**
- * The analysis window plus clickable step bubbles. By default ("auto") it plays through all steps;
- * `start` picks a single step instead. `id` keeps several explorers on one page apart.
+ * The analysis window plus clickable step bubbles. By default ("auto") it plays through all pages;
+ * a step bubble or "Weiter" stops the recording and shows one page. `id` keeps several explorers apart.
  */
-export function AnalysisExplorer({ start = "auto", id = "as" }: { start?: StepKey | "auto"; id?: string }) {
+export function AnalysisExplorer({ id = "as" }: { id?: string }) {
   return (
-    <div className="fl-explorer fl-n10">
+    <div className="fl-explorer fl-n14">
       <input
         type="radio"
         name={`${id}-step`}
         id={`${id}-auto`}
-        defaultChecked={start === "auto"}
+        defaultChecked
         className="sr-only"
         data-step="auto"
         aria-label="Vorschau als Ablauf abspielen"
       />
-      {screens.map((s, i) => (
+      {pages.map((p, i) => (
         <input
-          key={s.key}
+          key={p.key}
           type="radio"
           name={`${id}-step`}
-          id={`${id}-${s.key}`}
-          defaultChecked={s.key === start}
+          id={`${id}-${p.key}`}
           className="sr-only"
-          data-step={s.key}
-          aria-label={`Vorschau Schritt ${i + 1}: ${analysisSteps[i]}`}
+          data-page={p.key}
+          data-group={p.group}
+          aria-label={`Vorschau Seite ${i + 1}: ${analysisSteps[p.step]}`}
         />
       ))}
       <div aria-hidden="true" data-panels="" className="grid grid-cols-[minmax(0,1fr)]">
-        {screens.map((s, i) => (
-          <div key={s.key} data-panel={s.key} className="[grid-area:1/1]" style={{ "--i": i } as CSSProperties}>
-            <Window index={i} title={panels[s.key].title} badge={panels[s.key].badge}>
-              {panels[s.key].body}
+        {pages.map((p, i) => (
+          <div key={p.key} data-panel={p.key} className="[grid-area:1/1]" style={{ "--i": i } as CSSProperties}>
+            <Window
+              index={p.step}
+              title={p.title}
+              badge={p.badge}
+              progress={(i + 1) / pages.length}
+              nextId={`${id}-${pages[(i + 1) % pages.length].key}`}
+            >
+              {p.body}
             </Window>
           </div>
         ))}
       </div>
       <p className="mt-4 mb-2 text-xs font-medium text-brand-ink/50">
-        Die Vorschau läuft als Ablauf durch alle Schritte. Klick auf einen Schritt, um ihn anzuhalten:
+        Die Vorschau läuft als Ablauf durch alle Schritte. Klick auf einen Schritt oder auf «Weiter», um selbst zu blättern:
       </p>
       <ol className="flex flex-wrap gap-1.5">
         <li>
@@ -485,10 +618,21 @@ export function AnalysisExplorer({ start = "auto", id = "as" }: { start?: StepKe
             <label
               htmlFor={`${id}-${s.key}`}
               data-chip={s.key}
-              style={{ "--i": i } as CSSProperties}
-              className="block cursor-pointer rounded-full bg-finly-navy px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-finly-navy/80"
+              className="relative block cursor-pointer rounded-full bg-finly-navy px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-finly-navy/80"
             >
               {i + 1}. {analysisSteps[i]}
+              {pages.map((p, k) =>
+                p.group === s.key ? (
+                  <span
+                    key={p.key}
+                    data-glow=""
+                    style={{ "--i": k } as CSSProperties}
+                    className="absolute inset-0 hidden items-center rounded-full bg-brand-gold px-2.5 text-brand-ink"
+                  >
+                    {i + 1}. {analysisSteps[i]}
+                  </span>
+                ) : null,
+              )}
             </label>
           </li>
         ))}
