@@ -1,9 +1,12 @@
 import { ArrowRight, Check, ChevronDown, Sparkles } from "lucide-react";
-import {
-  AnalysisMockup, CustomersMockup, KanbanMockup, ProgressCard, SignatureMockup, SignedCard,
-} from "@/components/mockups/Mockups";
+import Link from "next/link";
+import { DashboardView, ExpectationsView, KanbanView, MandateView, StepsStrip } from "@/components/mockups/FinlyUI";
+import { ProgressCard, SignedCard } from "@/components/mockups/Mockups";
+import { AiSection } from "@/components/sections/AiSection";
+import { Todo } from "@/components/ui/LegalPage";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { SmartLink } from "@/components/ui/SmartLink";
 import {
   analysis, cta, faq, features, hero, homeMeta, journey, onboarding, practice, pricing, security, signature, values,
@@ -12,16 +15,6 @@ import { links } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(homeMeta, "/", { absoluteTitle: true });
-
-function SectionHead({ eyebrow, title, text, center = false }: { eyebrow: string; title: string; text?: string; center?: boolean }) {
-  return (
-    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="h-section mt-4">{title}</h2>
-      {text && <p className="lead mt-5">{text}</p>}
-    </div>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -57,7 +50,7 @@ export default function HomePage() {
             </ul>
           </div>
           <div className="fp-enter fp-delay-1 relative mx-auto w-full max-w-xl lg:max-w-none">
-            <CustomersMockup />
+            <DashboardView />
             <ProgressCard className="absolute -top-10 -right-3 z-10 hidden sm:block lg:-right-8" />
             <SignedCard className="absolute -bottom-12 -left-3 z-10 sm:-left-8" />
           </div>
@@ -101,7 +94,10 @@ export default function HomePage() {
             </ul>
           </Reveal>
           <Reveal delay={0.1}>
-            <AnalysisMockup steps={analysis.steps} />
+            <div className="space-y-4">
+              <ExpectationsView />
+              <StepsStrip />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -110,7 +106,7 @@ export default function HomePage() {
       <section id="unterschrift" className="container-fp scroll-mt-24 py-20">
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <Reveal className="order-2 lg:order-1">
-            <SignatureMockup />
+            <MandateView />
           </Reveal>
           <Reveal className="order-1 lg:order-2">
             <SectionHead eyebrow={signature.eyebrow} title={signature.title} text={signature.text} />
@@ -163,7 +159,10 @@ export default function HomePage() {
         </Reveal>
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <Reveal>
-            <KanbanMockup />
+            <KanbanView />
+            <Link href="/funktionen" className="btn-primary mt-8">
+              {features.more} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </Reveal>
           <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
             {features.items.map((f, i) => (
@@ -203,13 +202,15 @@ export default function HomePage() {
               </span>
               <h3 className="mt-4 text-2xl font-bold">{practice.partner.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-brand-ink/80">{practice.partner.text}</p>
-              <SmartLink href={links.demo} className="btn-primary mt-6">
+              <SmartLink href={practice.partner.href} className="btn-primary mt-6">
                 {practice.partner.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </SmartLink>
             </div>
           </Reveal>
         </div>
       </section>
+
+      <AiSection id="ki" ctaHref="/partner" />
 
       {/* Security */}
       <section id="sicherheit" className="container-fp scroll-mt-24 py-20">
@@ -235,9 +236,12 @@ export default function HomePage() {
       <section id="preise" className="fp-slant scroll-mt-16 bg-brand-mist">
         <div className="container-fp">
           <Reveal>
-            <SectionHead eyebrow={pricing.eyebrow} title={pricing.title} center />
+            <SectionHead eyebrow={pricing.eyebrow} title={pricing.title} text={pricing.text} center />
           </Reveal>
-          <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
+          <div className="mx-auto mt-8 max-w-xl">
+            <Todo>{pricing.todo}</Todo>
+          </div>
+          <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3">
             {pricing.plans.map((plan, i) => (
               <Reveal key={plan.name} delay={i * 0.08}>
                 <div
@@ -252,11 +256,14 @@ export default function HomePage() {
                   )}
                   <p className={plan.highlight ? "text-sm text-white/70" : "text-sm text-brand-ink/55"}>{plan.for}</p>
                   <h3 className="mt-1 text-xl font-bold">{plan.name}</h3>
-                  <p className="mt-5 flex items-baseline gap-1">
+                  <p className="mt-5 flex flex-wrap items-baseline gap-1">
                     <span className="text-sm font-semibold">CHF</span>
                     <span className="text-4xl font-bold tracking-tight">{plan.price}</span>
-                    <span className={plan.highlight ? "text-sm text-white/70" : "text-sm text-brand-ink/55"}>/ Monat</span>
+                    <span className={plan.highlight ? "text-sm text-white/70" : "text-sm text-brand-ink/55"}>{plan.unit}</span>
                   </p>
+                  {"sub" in plan && (
+                    <p className={plan.highlight ? "mt-1 text-xs text-white/70" : "mt-1 text-xs text-brand-ink/55"}>{plan.sub}</p>
+                  )}
                   <ul className="mt-6 space-y-2.5 text-sm">
                     {plan.features.map((f) => (
                       <li key={f} className="flex gap-2">
@@ -271,7 +278,32 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-8 text-center text-sm text-brand-ink/55">{pricing.note}</p>
+          <p className="mt-6 text-center text-sm text-brand-ink/55">{pricing.note}</p>
+
+          <Reveal>
+            <div className="mx-auto mt-14 max-w-5xl rounded-[2rem] border-2 border-dashed border-brand-purple/20 bg-white p-7 sm:p-9">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <h3 className="text-2xl font-bold">{pricing.services.title}</h3>
+                  <p className="mt-2 text-brand-ink/65">{pricing.services.text}</p>
+                </div>
+                <SmartLink href={links.offer} className="btn-secondary">
+                  Anfragen
+                </SmartLink>
+              </div>
+              <ul className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {pricing.services.items.map((item) => (
+                  <li key={item.title}>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold-soft text-brand-purple">
+                      <Icon name={item.icon} />
+                    </span>
+                    <h4 className="mt-3 font-semibold">{item.title}</h4>
+                    <p className="mt-1 text-sm text-brand-ink/65">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
       </section>
 

@@ -1,6 +1,6 @@
-import { LegalPage, Todo } from "@/components/ui/LegalPage";
+import { LegalPage } from "@/components/ui/LegalPage";
 import { SmartLink } from "@/components/ui/SmartLink";
-import { impressumMeta, impressumRows, impressumTodo } from "@/content/legal";
+import { impressumMeta, impressumNote, impressumRows } from "@/content/legal";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(impressumMeta, "/impressum");
@@ -27,9 +27,7 @@ export default function ImpressumPage() {
           );
         })}
       </dl>
-      <div className="mt-10">
-        <Todo>{impressumTodo}</Todo>
-      </div>
+      <p className="mt-10 text-sm text-brand-ink/60">{impressumNote}</p>
     </LegalPage>
   );
 }

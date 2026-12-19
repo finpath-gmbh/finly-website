@@ -5,7 +5,7 @@ export function LegalPage({ eyebrow, title, children }: { eyebrow: string; title
   return (
     <section className="container-fp max-w-3xl pt-36 pb-24">
       <p className="eyebrow">{eyebrow}</p>
-      <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
+      <h1 className="mt-4 text-3xl font-bold tracking-tight [overflow-wrap:anywhere] hyphens-auto sm:text-5xl">{title}</h1>
       <div className="mt-10">{children}</div>
     </section>
   );

@@ -17,7 +17,7 @@ export const hero = {
   text: "Finly begleitet dich durch den ganzen Beratungsprozess: vom ersten Lead über die Bedarfsanalyse und das Mandat bis zur Police und zur Abrechnung. Du erfasst alles einmal, und es steht überall dort, wo du es brauchst.",
   primary: { label: "Demo anfragen" },
   secondary: { label: "Zur App" },
-  badges: ["Entwickelt in der Schweiz", "Täglich im Einsatz bei Finpath", "Persönlicher Support"],
+  badges: ["Anbieter aus der Schweiz", "Täglich im Einsatz bei Finpath", "Persönlicher Support"],
 };
 
 export const values = [
@@ -89,6 +89,7 @@ export const features = {
   eyebrow: "Das ganze CRM",
   title: "Alles über deine Kunden an einem Ort",
   text: "Finly ersetzt Excel-Listen, Ordner auf dem Laufwerk und verstreute Notizen.",
+  more: "Alle Funktionen einzeln erklärt",
   items: [
     {
       icon: "Users",
@@ -133,6 +134,7 @@ export const practice = {
     { title: "Kurzer Draht", text: "Fragen und Wünsche besprichst du direkt mit uns, nicht mit einem Callcenter." },
   ],
   partner: {
+    href: "/partner",
     badge: "In Vorbereitung",
     title: "Mehr als eine Software",
     text: "Finpath bietet Beratungsbüros bald ein Partnerprogramm an: System, Marketing und KI-Automatisierung inklusive Datenschutz-Know-how, später auch Brokerpooling.",
@@ -153,45 +155,61 @@ export const security = {
     {
       icon: "Server",
       title: "Datenstandort",
-      // TODO(Fynn): Serverstandort mit Afraz bestätigen. Nie «Daten bleiben in der Schweiz» schreiben, solange das nicht belegt ist.
-      text: "TODO: Serverstandort von Finly bestätigen (Schweiz / EU), bevor die Seite live geht.",
+      // TODO(Fynn): Serverstandort EU von Afraz bestätigen lassen. Nie «Daten bleiben in der Schweiz» schreiben.
+      text: "Finly läuft auf Servern in der EU, verschlüsselt übertragen und täglich gesichert. TODO: Serverstandort EU und Sicherung bestätigen.",
     },
     {
       icon: "BadgeCheck",
       title: "Schweizer Anbieter",
-      text: "Entwickelt und betreut in der Schweiz, mit Ansprechpartnern, die den Schweizer Beratungsmarkt kennen.",
+      text: "Finly gehört zur Finpath GmbH in Glattbrugg. Support von Leuten, die den Schweizer Beratungsmarkt kennen.",
     },
   ],
 };
 
 export const pricing = {
   eyebrow: "Preise",
-  title: "Investiere in deinen Beratungserfolg",
-  // TODO(Fynn): Preise 2027 bestätigen (inkl./exkl. MWST?). Übernommen von der alten finly.ch.
-  note: "Preise pro Monat. TODO: Preise 2027 und MWST-Hinweis bestätigen.",
+  title: "Faire Lizenzen. Hilfe, wenn du sie willst.",
+  text: "Die Software kostet wenig. Wo du mehr Unterstützung möchtest, buchst du sie dazu.",
+  // TODO(Fynn): Preisvorschlag vom 19.12.2026, noch nicht freigegeben.
+  todo: "Preisvorschlag vom 19.12.2026, noch nicht freigegeben.",
+  note: "Alle Preise in CHF pro Monat, exkl. MWST. Monatlich kündbar.",
   plans: [
     {
-      name: "Starter",
-      for: "Ideal für Einzelunternehmer",
-      price: "69",
-      features: ["1 Workspace-Mitglied", "Bedarfsanalyse", "CRM, Aufgaben und Mandate"],
+      name: "Solo",
+      for: "Für Einzelberater",
+      price: "39",
+      unit: "/ Monat",
+      features: ["1 Berater", "Alle Funktionen inklusive", "Bedarfsanalyse, CRM, Mandate und Policen", "Support per WhatsApp und Mail"],
       highlight: false,
     },
     {
-      name: "Professional",
-      for: "Für wachsende Büros",
-      price: "129",
-      features: ["Unbegrenzte Workspace-Mitglieder", "Bedarfsanalyse", "CRM und Lead-Management", "Vorlagen, Abrechnungen und Teams"],
+      name: "Büro",
+      for: "Für Teams",
+      price: "89",
+      unit: "/ Monat",
+      sub: "inkl. 3 Berater, jeder weitere CHF 25",
+      features: ["Alles aus Solo", "Teams, Rollen und Berechtigungen", "Gemeinsame Vorlagen und Pages", "Einnahmen, Aufteilung und Reporting"],
       highlight: true,
     },
     {
-      name: "Backoffice",
-      for: "Add-on für den Innendienst",
-      price: "59",
-      features: ["Für jedes Team zubuchbar", "Zugriff auf Leads und Kunden", "Ohne Erfassen neuer Leads oder Kunden"],
+      name: "Innendienst",
+      for: "Zusatz zu Solo oder Büro",
+      price: "19",
+      unit: "/ Person / Monat",
+      features: ["Zugriff auf Kunden, Leads und Aufgaben", "Anträge und Policen bearbeiten", "Ohne eigene Kundenerfassung"],
       highlight: false,
     },
   ],
+  services: {
+    title: "Zusatzdienste",
+    text: "Hier unterstützen wir dich mit dem, was bei Finpath selbst täglich läuft. Preis auf Anfrage.",
+    items: [
+      { icon: "Send", title: "Datenübernahme", text: "Über Standard-Exporte inklusive. Manueller Umzug nach Aufwand." },
+      { icon: "Sparkles", title: "KI-Einrichtung", text: "Claude datenschutzkonform eingerichtet, mit allen Anweisungen als Lernpaket." },
+      { icon: "Megaphone", title: "Marketing as a Service", text: "Website, Inhalte und Kampagnen für dein Büro." },
+      { icon: "Headset", title: "Innendienst auf Abruf", text: "Unterstützung bei Anträgen und Administration." },
+    ],
+  },
 };
 
 export const onboarding = {
@@ -201,8 +219,7 @@ export const onboarding = {
     { title: "Kennenlernen", text: "Du erzählst uns, wie du heute arbeitest und was dich bremst." },
     { title: "Demo", text: "Wir zeigen dir Finly an deinen eigenen Abläufen." },
     { title: "Testzugang", text: "Du testest Finly in Ruhe mit deinem Team." },
-    // TODO(Fynn): Übernehmen wir den Datenumzug für Neukunden? Sales-Learnings empfehlen es.
-    { title: "Einrichtung", text: "Wir richten deinen Arbeitsbereich mit dir ein. TODO: Datenübernahme bestätigen." },
+    { title: "Einrichtung", text: "Wir richten deinen Arbeitsbereich ein und übernehmen deine Daten aus Standard-Exporten. Manueller Umzug nach Offerte." },
   ],
 };
 
@@ -224,11 +241,19 @@ export const faq = {
     },
     {
       q: "Kann mein Innendienst mitarbeiten?",
-      a: "Ja. Mit dem Backoffice-Add-on sieht der Innendienst Leads und Kunden und erledigt Aufgaben, ohne selbst neue Leads oder Kunden anzulegen.",
+      a: "Ja. Mit der Innendienst-Lizenz sieht der Innendienst Leads und Kunden und erledigt Aufgaben, ohne selbst neue Leads oder Kunden anzulegen.",
+    },
+    {
+      q: "Übernehmt ihr meine bestehenden Daten?",
+      a: "Ja. Exporte aus gängigen Systemen (z. B. Excel- oder CSV-Listen) übernehmen wir im Rahmen der Einrichtung. Ist ein Umzug mit viel Handarbeit verbunden, erhältst du vorher eine Offerte nach Aufwand.",
+    },
+    {
+      q: "Setzt Finly künstliche Intelligenz ein?",
+      a: "Ja, dort wo sie Arbeit abnimmt, zum Beispiel im Antragsmanagement. Auf Wunsch richten wir dir zusätzlich den KI-Assistenten Claude datenschutzkonform ein, so wie wir ihn bei Finpath im Alltag nutzen. Entschieden und gesendet wird immer von einem Menschen.",
     },
     {
       q: "Wer steht hinter Finly?",
-      a: "Finly wird in der Schweiz entwickelt und ist bei Finpath, einem unabhängigen Finanz- und Versicherungsbroker aus Glattbrugg, täglich im Einsatz.",
+      a: "Finly gehört zur Finpath GmbH, einem unabhängigen Finanz- und Versicherungsbroker aus Glattbrugg. Finpath berät seine eigenen Kunden jeden Tag mit Finly.",
     },
     {
       q: "Wie starte ich?",

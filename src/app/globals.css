@@ -14,6 +14,10 @@
   --color-brand-ink: #1f1a24;
   /* Light alternate section background (finance-paper grey with a hint of violet) */
   --color-brand-mist: #f6f4f9;
+  /* Finly app colours (from app.finly.ch), used in the product mockups */
+  --color-finly-navy: #0b1465;
+  --color-finly-lilac: #d4d6f2;
+  --color-finly-gold: #e5b43f;
 }
 
 /* Poppins is loaded with next/font in the root layout and exposed as --font-poppins. */

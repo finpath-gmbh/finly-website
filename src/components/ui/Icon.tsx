@@ -1,6 +1,7 @@
 import {
   BadgeCheck, Building2, ClipboardList, FileSignature, FolderOpen, LayoutDashboard, Lightbulb, Lock, MapPin, Receipt,
-  Send, Server, ShieldCheck, Sparkles, SquareKanban, TrendingUp, UserPlus, Users,
+  Send, Server, ShieldCheck, Sparkles, SquareKanban, TrendingUp, UserPlus, Users, CalendarCheck, SquarePen, Megaphone,
+  Headset, Network, Mail, Mic, FileText, Car,
 } from "lucide-react";
 
 /**
@@ -9,7 +10,8 @@ import {
  */
 const icons = {
   BadgeCheck, Building2, ClipboardList, FileSignature, FolderOpen, LayoutDashboard, Lightbulb, Lock, MapPin, Receipt,
-  Send, Server, ShieldCheck, Sparkles, SquareKanban, TrendingUp, UserPlus, Users,
+  Send, Server, ShieldCheck, Sparkles, SquareKanban, TrendingUp, UserPlus, Users, CalendarCheck, SquarePen, Megaphone,
+  Headset, Network, Mail, Mic, FileText, Car,
 };
 
 export type IconName = keyof typeof icons;

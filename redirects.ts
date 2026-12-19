@@ -10,13 +10,14 @@ type Redirect = Awaited<ReturnType<NonNullable<NextConfig["redirects"]>>>[number
 export const redirects: Redirect[] = [
   { source: "/privacy-policy", destination: "/datenschutz", permanent: true },
   { source: "/terms-and-conditions", destination: "/agb", permanent: true },
-  // Use cases and comparisons are covered by the feature sections of the home page.
-  { source: "/use-cases", destination: "/#funktionen", permanent: true },
-  { source: "/use-cases/:slug", destination: "/#funktionen", permanent: true },
-  { source: "/alternatives", destination: "/#funktionen", permanent: true },
-  { source: "/comparison/:slug", destination: "/#funktionen", permanent: true },
-  // Changelog and blogs were removed. TODO(Fynn): bring the blog back if it brings visitors.
-  { source: "/changelog", destination: "/#funktionen", permanent: true },
+  // Use cases are covered by the feature pages, comparisons by /vergleich.
+  { source: "/use-cases", destination: "/funktionen", permanent: true },
+  { source: "/use-cases/:slug", destination: "/funktionen", permanent: true },
+  { source: "/alternatives", destination: "/vergleich", permanent: true },
+  { source: "/comparison", destination: "/vergleich", permanent: true },
+  { source: "/comparison/:slug", destination: "/vergleich", permanent: true },
+  // The changelog became the roadmap. Blogs were removed. TODO(Fynn): bring the blog back if it brings visitors.
+  { source: "/changelog", destination: "/roadmap", permanent: true },
   { source: "/blog", destination: "/", permanent: true },
   { source: "/blog/:slug", destination: "/", permanent: true },
   { source: "/engineering-blog", destination: "/", permanent: true },
