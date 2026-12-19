@@ -40,7 +40,7 @@ export const agbSections: { title: string; html: string }[] = [
   },
   {
     title: "2. Vertragsschluss und Testzugang",
-    html: `<p>Der Vertrag kommt mit der Bestätigung von Finpath oder mit der Freischaltung der Lizenzen zustande. Ein Testzugang ist kostenlos und unverbindlich; Finpath kann ihn jederzeit beenden.</p>`,
+    html: `<p>Der Vertrag kommt mit der Bestätigung von Finpath oder mit der Freischaltung der Lizenzen zustande. Ein Testzugang ist kostenlos und unverbindlich; Finpath kann ihn jederzeit beenden. Die Gratis-Lizenz ist kostenlos und gilt im Umfang der auf der Finly-Website genannten Limiten; Finpath kann diese Limiten mit einer Ankündigungsfrist von mindestens zwei Monaten anpassen.</p>`,
   },
   {
     title: "3. Leistungen",

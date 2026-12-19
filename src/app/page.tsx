@@ -240,7 +240,7 @@ export default function HomePage() {
           </Reveal>
           <div className="mx-auto mt-8 max-w-xl">
           </div>
-          <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3">
+          <div className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-2 lg:grid-cols-4">
             {pricing.plans.map((plan, i) => (
               <Reveal key={plan.name} delay={i * 0.08}>
                 <div

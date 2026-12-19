@@ -184,16 +184,25 @@ export const security = {
 export const pricing = {
   eyebrow: "Preise",
   title: "Faire Lizenzen. Hilfe, wenn du sie willst.",
-  text: "Drei Lizenzen pro Berater, je nachdem, wie viel Unterstützung du willst. Advisely ist immer dabei.",
+  text: "Starte gratis und für immer. Wenn dein Büro wächst, wählst du die Lizenz mit der Unterstützung, die du brauchst. Advisely ist immer dabei.",
   // Lizenzmodell Fynn 19.12.2026: pro Berater, 10 % Rabatt bei jährlicher Zahlung, Mengenrabatt für mehrere Lizenzen.
-  note: "Alle Preise in CHF pro Berater und Monat, exkl. MWST. Monatlich kündbar. Bei jährlicher Zahlung 10 % Rabatt. Mengenrabatt für Büros mit mehreren Beratern auf Anfrage.",
+  note: "Alle Preise in CHF pro Berater und Monat, exkl. MWST. Gratis-Lizenz ohne Kosten und ohne Ablaufdatum. Monatlich kündbar. Bei jährlicher Zahlung 10 % Rabatt. Mengenrabatt für Büros mit mehreren Beratern auf Anfrage.",
   plans: [
+    // Gratis-Lizenz Fynn 19.12.2026: für immer gratis wie bei Asana/Anthropic, Limiten pro Monat.
+    {
+      name: "Gratis",
+      for: "Für Einzelunternehmer",
+      price: "0",
+      unit: "für immer",
+      features: ["1 Berater", "Bis 10 neue Kunden pro Monat", "Bis 10 digitale Signaturen pro Monat", "Bedarfsanalyse, CRM, Mandate und Policen", "Advisely (Beta) inklusive", "Ohne Support und ohne Claude-Anbindung"],
+      highlight: false,
+    },
     {
       name: "Self-Service",
       for: "Für alle, die selbst starten",
       price: "39",
       unit: "/ Berater / Monat",
-      features: ["Alle Funktionen von Finly", "Bedarfsanalyse, CRM, Mandate und Policen", "Advisely (Beta) inklusive", "Anleitungen und Vorlagen", "Ohne persönlichen Support"],
+      features: ["Alle Funktionen von Finly", "Ohne Monatslimit für Kunden und Signaturen", "Mehrere Berater und Teams", "Anleitungen und Vorlagen", "Ohne persönlichen Support"],
       highlight: false,
     },
     {
