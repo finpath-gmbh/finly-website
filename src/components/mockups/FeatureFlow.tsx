@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import {
-  Armchair, Check, Copy, HeartPulse, House, Link2, Mail, MessageCircle, MousePointer2, PenLine, PiggyBank, Plane,
+  Armchair, Check, Copy, FileText, HeartPulse, House, Link2, Mail, MessageCircle, MousePointer2, PenLine, PiggyBank, Plane,
   Play, Share2, ShieldAlert, Smartphone, Sparkles, Star, Target, TrendingUp,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -28,7 +28,7 @@ function Scene({ i, children, className }: { i: number; children: ReactNode; cla
 }
 
 /** A part that appears ("is typed in") during the screen; f is its order. */
-function T({ f, children, className, block }: { f: number; children: ReactNode; className?: string; block?: boolean }) {
+function T({ f, children, className, block }: { f: number; children?: ReactNode; className?: string; block?: boolean }) {
   const Tag = block ? "div" : "span";
   return (
     <Tag data-fill="" style={v({ "--f": f })} className={className}>
@@ -73,10 +73,13 @@ const adviselyBlocks: [typeof Target, string][] = [
   [ShieldAlert, "Erwerbsunfähigkeit"],
   [HeartPulse, "Krankenkasse"],
   [PiggyBank, "Säule 3a"],
+  [FileText, "Rapport"],
   [Sparkles, "Dein Mehrwert"],
 ];
 
-function ReportPage({ i, title, kicker, children }: { i: number; title: string; kicker: string; children: ReactNode }) {
+function ReportPage({
+  i, nav, title, kicker, children,
+}: { i: number; nav: number; title: string; kicker: string; children: ReactNode }) {
   return (
     <Scene i={i} className="flex">
       <ol className="hidden w-36 shrink-0 space-y-0.5 border-r border-finly-navy/10 bg-[#f6f6f8] p-2 text-[9.5px] sm:block">
@@ -85,11 +88,11 @@ function ReportPage({ i, title, kicker, children }: { i: number; title: string; 
             key={label}
             className={cn(
               "flex items-center gap-1.5 rounded-md px-1.5 py-1",
-              k === i ? "bg-finly-navy font-semibold text-white" : k < i ? "text-finly-navy" : "text-black/45",
+              k === nav ? "bg-finly-navy font-semibold text-white" : k < nav ? "text-finly-navy" : "text-black/45",
             )}
           >
             <I className="h-3 w-3 shrink-0" /> <span className="truncate">{label}</span>
-            {k < i && <Check className="ml-auto h-3 w-3 shrink-0" />}
+            {k < nav && <Check className="ml-auto h-3 w-3 shrink-0" />}
           </li>
         ))}
       </ol>
@@ -126,11 +129,11 @@ function AdviselyFlow() {
   return (
     <>
       {/* 1. Goals with the advisor's report */}
-      <ReportPage i={0} kicker="Beratungsbericht" title="Deine Ziele">
+      <ReportPage i={0} nav={0} kicker="Beratungsbericht" title="Deine Ziele">
         <div className="grid grid-cols-3 gap-1.5">
           {[
             [House, "Eigenheim 2032", "CHF 120'000 Eigenkapital", "erreichbar", true],
-            [Armchair, "Pension mit 62", "CHF 5'200 pro Monat", "Lücke", false],
+            [Armchair, "Pension mit 65", "CHF 5'200 pro Monat", "Lücke", false],
             [Plane, "Weltreise 2028", "CHF 15'000", "erreichbar", true],
           ].map(([I, t, sub, st, ok], k) => {
             const C = I as typeof Target;
@@ -152,12 +155,12 @@ function AdviselyFlow() {
           })}
         </div>
         <AdviceNote f={4}>
-          Für die Pension mit 62 fehlen rund CHF 350 pro Monat. Wir schliessen die Lücke mit einer höheren Sparrate und der Säule 3a in Wertschriften.
+          Für die Pension mit 65 fehlen rund CHF 350 pro Monat. Wir schliessen die Lücke mit einer höheren Sparrate und der Säule 3a in Wertschriften.
         </AdviceNote>
       </ReportPage>
 
       {/* 2. Financial plan */}
-      <ReportPage i={1} kicker="Finanzplan" title="So entwickelt sich dein Vermögen">
+      <ReportPage i={1} nav={1} kicker="Finanzplan" title="So entwickelt sich dein Vermögen">
         <T block f={0} className="flex items-center gap-1.5 rounded-lg bg-[#e8f7ec] px-2 py-1.5 font-semibold text-[#1f7a4c]">
           <Check className="h-3.5 w-3.5" /> Deine Ziele sind mit dem Plan finanzierbar
         </T>
@@ -180,8 +183,55 @@ function AdviselyFlow() {
         </p>
       </ReportPage>
 
+      {/* 2b. Financial plan: the calculation year by year */}
+      <ReportPage i={2} nav={1} kicker="Finanzplan · Berechnung" title="Dein Vermögen Jahr für Jahr">
+        <div className="flex flex-wrap gap-1 text-[8.5px]">
+          {["Ziele", "Vermögen", "Schätzungen", "Finanzplan", "Pensionsplan"].map((t) => (
+            <span key={t} className={cn("rounded-full px-1.5 py-0.5", t === "Finanzplan" ? "bg-finly-navy text-white" : "bg-[#f1f1f4] text-black/55")}>
+              {t}
+            </span>
+          ))}
+        </div>
+        <table className="mt-2 w-full text-right text-[8.5px] tabular-nums">
+          <thead>
+            <tr className="text-[7.5px] tracking-wide text-black/50 uppercase">
+              <th className="py-1 text-left font-medium">Jahr</th>
+              <th className="py-1 font-medium text-[#5b63b7]">Konto</th>
+              <th className="py-1 font-medium text-[#5b63b7]">Wertschriften</th>
+              <th className="py-1 font-medium text-[#c98a1b]">Säule 3a</th>
+              <th className="py-1 font-medium">Ausgaben</th>
+              <th className="py-1 font-medium">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+          {[
+            ["2027", "23'292", "33'040", "51'445", "–", "107'777"],
+            ["2028", "28'208", "40'362", "60'246", "–", "128'816"],
+            ["2029", "33'150", "47'976", "69'312", "–", "150'438"],
+            ["2030", "38'115", "55'895", "78'649", "–", "172'659"],
+            ["2031", "43'106", "64'131", "88'267", "–", "195'504"],
+            ["2032", "28'121", "2'696", "68'173", "−120'000", "98'990"],
+            ["2033", "33'062", "8'804", "77'476", "–", "119'342"],
+          ].map(([y, a, b, c, out, tot], k) => (
+              <tr key={y} {...{ "data-fill": "", style: v({ "--f": k * 0.45 }) }} className={cn("border-t border-black/5", out !== "–" && "bg-finly-gold/15 font-semibold")}>
+                <td className="py-0.5 text-left">{y}</td>
+                <td className="py-0.5">{a}</td>
+                <td className="py-0.5">{b}</td>
+                <td className="py-0.5">{c}</td>
+                <td className={cn("py-0.5", out !== "–" && "text-[#b42318]")}>{out}</td>
+                <td className="py-0.5 font-semibold">{tot}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <T block f={3.6} className="mt-1.5 rounded-md bg-[#f4f5fb] px-2 py-1 text-[8px] text-black/55">
+          Annahmen: Sparen CHF 400 pro Monat aufs Konto (0,5 %), CHF 500 in Wertschriften (4 %), CHF 7&apos;258 pro Jahr in die
+          Säule 3a (3 %). 2032 Eigenheim mit CHF 120&apos;000 Eigenkapital, davon CHF 30&apos;000 aus der Säule 3a. Beträge in CHF.
+        </T>
+      </ReportPage>
+
       {/* 3. Pension */}
-      <ReportPage i={2} kicker="Pensionsplanung" title="Deine Rente in heutigem Geldwert">
+      <ReportPage i={3} nav={2} kicker="Pensionsplanung" title="Deine Rente in heutigem Geldwert">
         <div className="flex items-end justify-between gap-2">
           <T f={0} className="text-[20px] leading-none font-bold text-finly-navy">
             {"CHF 4'850"}
@@ -198,11 +248,11 @@ function AdviselyFlow() {
           <span className="flex-1 bg-[repeating-linear-gradient(45deg,#fde2e1_0_4px,#fff_4px_8px)]" />
         </div>
         <p className="mt-1 text-[8.5px] text-black/45">Schraffiert: Lücke zum Ziel. Inflation berücksichtigt.</p>
-        <AdviceNote f={4.5}>Mit CHF 300 mehr Sparrate pro Monat und der Säule 3a in Wertschriften schliesst sich die Lücke bis 62.</AdviceNote>
+        <AdviceNote f={4.5}>Mit CHF 300 mehr Sparrate pro Monat und der Säule 3a in Wertschriften schliesst sich die Lücke bis 65.</AdviceNote>
       </ReportPage>
 
       {/* 4. Disability */}
-      <ReportPage i={3} kicker="Erwerbsunfähigkeit" title="Was bleibt bei Unfall oder Krankheit?">
+      <ReportPage i={4} nav={3} kicker="Erwerbsunfähigkeit" title="Was bleibt bei Unfall oder Krankheit?">
         <div className="grid grid-cols-2 gap-2.5">
           {[
             ["Unfall", "Ziel erreicht", true, [[78, "bg-[#5b63b7]"], [80, "bg-[#5b63b7]"]]],
@@ -239,7 +289,7 @@ function AdviselyFlow() {
       </ReportPage>
 
       {/* 5. Health insurance comparison */}
-      <ReportPage i={4} kicker="Vergleich" title="Krankenkasse: heute und Vorschlag">
+      <ReportPage i={5} nav={4} kicker="Vergleich" title="Krankenkasse: heute und Vorschlag">
         <table className="w-full text-left text-[9px]">
           <thead>
             <tr className="text-black/50">
@@ -274,11 +324,11 @@ function AdviselyFlow() {
       </ReportPage>
 
       {/* 6. Pillar 3a comparison */}
-      <ReportPage i={5} kicker="Vergleich" title="Säule 3a: Konto oder Wertschriften?">
+      <ReportPage i={6} nav={5} kicker="Vergleich" title="Säule 3a: Konto oder Wertschriften?">
         <div className="grid grid-cols-2 gap-2">
           {[
-            ["3a-Konto", "1,0 %", "0,0 %", "CHF 186'600", false],
-            ["3a-Wertschriften", "3,5 %", "0,5 %", "CHF 235'500", true],
+            ["3a-Konto", "1,0 %", "0,0 %", "CHF 214'300", false],
+            ["3a-Wertschriften", "3,5 %", "0,5 %", "CHF 279'800", true],
           ].map(([t, r, c, end, pick], k) => (
             <T
               block
@@ -294,17 +344,52 @@ function AdviselyFlow() {
                 Kosten p. a. <span className="text-black">{c as string}</span>
               </p>
               <p className="mt-1 flex justify-between border-t border-black/10 pt-1 font-semibold">
-                Mit 62 <span>{end as string}</span>
+                Mit 65 <span>{end as string}</span>
               </p>
             </T>
           ))}
         </div>
         <p className="mt-1.5 text-[8px] text-black/45">Modellrechnung mit CHF 7&apos;258 pro Jahr. Keine Garantie für künftige Renditen.</p>
-        <AdviceNote f={3}>Wertschriften passen zu deinem Horizont von 23 Jahren und deiner Risikobereitschaft.</AdviceNote>
+        <AdviceNote f={3}>Wertschriften passen zu deinem Horizont von 26 Jahren und deiner Risikobereitschaft.</AdviceNote>
+      </ReportPage>
+
+      {/* 7b. Written report on the goals */}
+      <ReportPage i={7} nav={6} kicker="Rapport" title="Rapport zur Beratung vom 12.01.2027">
+        <div className="space-y-1.5">
+          {[
+            [House, "Eigenheim 2032", "Eigenkapital reicht mit dem Plan. 3a-Bezug von CHF 30'000 vorgesehen.", "umgesetzt"],
+            [Armchair, "Pension mit 65", "Lücke CHF 350 pro Monat. Sparrate erhöht, 3a in Wertschriften.", "umgesetzt"],
+            [ShieldAlert, "Krankheit", "Lücke von CHF 1'100 pro Monat. Offerte Erwerbsausfallrente folgt.", "offen"],
+            [HeartPulse, "Krankenkasse", "Wechsel auf Hausarztmodell und Franchise CHF 2'500 per 01.01.2028.", "umgesetzt"],
+          ].map(([I, t, text, st], k) => {
+            const C = I as typeof Target;
+            return (
+              <T block f={k * 0.8} key={t as string} className="flex items-start gap-2 rounded-lg border border-black/10 px-2 py-1.5">
+                <C className="mt-0.5 h-3.5 w-3.5 shrink-0 text-finly-navy" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{t as string}</span>
+                  <span className="block text-[9px] text-black/60">{text as string}</span>
+                </span>
+                <span
+                  className={cn(
+                    "shrink-0 rounded px-1 py-0.5 text-[7.5px] font-semibold uppercase",
+                    st === "offen" ? "bg-[#fdeccb] text-[#9a6a07]" : "bg-[#d5f3e3] text-[#1f7a4c]",
+                  )}
+                >
+                  {st as string}
+                </span>
+              </T>
+            );
+          })}
+        </div>
+        <T block f={3.6} className="mt-2 flex items-center justify-between text-[9px] text-black/55">
+          <span>Nächster Termin: Jahresgespräch Januar 2028</span>
+          <span className="font-[cursive] text-[12px] text-finly-navy">S. Keller</span>
+        </T>
       </ReportPage>
 
       {/* 7. Added value, feedback and referral */}
-      <ReportPage i={6} kicker="Zusammenfassung" title="Das bringt dir die Beratung">
+      <ReportPage i={8} nav={7} kicker="Zusammenfassung" title="Das bringt dir die Beratung">
         <div className="grid grid-cols-3 gap-1.5 text-center">
           {[
             ["CHF 612", "weniger Prämie pro Jahr"],
@@ -430,33 +515,68 @@ function PeerlyFlow() {
         </DialogStep>
       </Scene>
 
-      <Scene i={4} className="grid gap-2.5 bg-[#f4f5fb] p-3 sm:grid-cols-2">
-        <div className="overflow-hidden rounded-xl text-[10px] shadow-sm ring-1 ring-black/10">
-          <div className="flex items-center gap-2 bg-[#008069] px-2.5 py-1.5 text-white">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25 text-[9px] font-semibold">LK</span>
-            <span className="font-semibold">Lara</span>
-          </div>
-          <div className="min-h-[150px] space-y-1.5 bg-[#efeae2] p-2.5">
-            <T block f={0} className="ml-auto max-w-[85%] overflow-hidden rounded-lg rounded-tr-none bg-[#d9fdd3] shadow-sm">
-              <div className="bg-finly-navy p-2 text-white">
-                <p className="text-[8px] text-white/60">dein-buero.ch</p>
-                <p className="font-semibold">Anna empfiehlt dir ihre Beraterin</p>
-              </div>
-              <p className="px-2 py-1">
-                Hoi Lara, ich bi mega zfriede mit minere Beraterin … <span className="text-[8px] text-[#53bdeb]">✓✓</span>
-              </p>
-            </T>
-          </div>
-        </div>
-        <T block f={1.5} className="rounded-xl bg-white p-3 text-[10px] shadow-sm ring-1 ring-black/10">
-          <p className="text-[9px] text-black/45">Lara öffnet den Link</p>
-          <p className="mt-1 text-[13px] font-semibold">Hallo Lara!</p>
-          <p className="text-black/60">Anna hat dich empfohlen. Hier siehst du in 2 Minuten, wie die Beratung abläuft.</p>
-          <span className="mt-2 flex h-14 items-center justify-center rounded-lg bg-finly-navy/90">
-            <Play className="h-5 w-5 fill-white text-white" />
+      <Scene i={4} className="bg-[#efeae2]">
+        <div className="flex items-center gap-2 bg-[#008069] px-3 py-2 text-[10px] text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/25 text-[9px] font-semibold">L</span>
+          <span>
+            <span className="block font-semibold">Lara</span>
+            <span className="block text-[8.5px] text-white/70">online</span>
           </span>
-          <span className="mt-2 block rounded-full bg-finly-gold py-1.5 text-center font-semibold">Erstgespräch anfragen</span>
-        </T>
+        </div>
+        <div className="space-y-2 p-3 text-[10px]">
+          <T block f={0} className="ml-auto max-w-[80%] overflow-hidden rounded-lg rounded-tr-none bg-[#d9fdd3] shadow-sm">
+            <div className="flex gap-2 bg-white/60 p-1.5">
+              <span className="flex h-12 w-16 shrink-0 items-center justify-center rounded bg-finly-navy">
+                <Play className="h-4 w-4 fill-white text-white" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold">Anna empfiehlt dir ihre Beraterin</span>
+                <span className="block text-[8.5px] text-black/55">Video: So läuft die Beratung ab · 2 Min.</span>
+                <span className="block text-[8px] text-black/40">dein-buero.ch</span>
+              </span>
+            </div>
+            <p className="px-2 py-1.5">
+              Hoi Lara, ich bi mega zfriede mit minere Beraterin. Lueg dir das churz a, s Erstgspröch isch gratis.
+              <span className="ml-1 text-[8px] text-[#53bdeb]">16:21 ✓✓</span>
+            </p>
+          </T>
+          <T block f={3} className="max-w-[70%] rounded-lg rounded-tl-none bg-white px-2 py-1.5 shadow-sm">
+            Danke dir! Schaue ich mir heute Abend an 🙂
+            <span className="ml-1 text-[8px] text-black/40">16:24</span>
+          </T>
+        </div>
+      </Scene>
+
+      <Scene i={5} className="bg-[#f4f5fb] p-3 sm:p-4">
+        <div className="mx-auto max-w-md rounded-xl bg-white p-3 text-[10px] shadow-[0_10px_40px_rgba(11,20,101,0.12)] ring-1 ring-black/5">
+          <p className="text-[8.5px] text-black/45">dein-buero.ch/r/anna-lara</p>
+          <p className="mt-1 text-[14px] font-semibold">Hallo Lara!</p>
+          <p className="text-black/60">Anna hat dich empfohlen. In 2 Minuten siehst du, wie die Beratung abläuft.</p>
+          <div className="relative mt-2 aspect-video overflow-hidden rounded-lg bg-gradient-to-br from-finly-navy to-[#3b2a6b]">
+            <span className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-[60%] items-center justify-center rounded-full bg-white/15 text-[18px] font-semibold text-white">
+              SK
+            </span>
+            <span className="absolute top-2 left-2 rounded bg-black/40 px-1.5 py-0.5 text-[8px] text-white">Sara Keller, Finanzberaterin</span>
+            {[
+              "Hoi Lara, schön, dass du hier bist.",
+              "Im Erstgespräch schauen wir 15 Minuten, was dich beschäftigt.",
+              "Danach bekommst du einen klaren Plan, ohne Verkaufsdruck.",
+            ].map((c, k) => (
+              <T key={c} f={k * 2.2} className="absolute inset-x-3 bottom-5 flex min-h-[2.8em] items-center justify-center rounded bg-[#15121c] px-2 py-1 text-center text-[9px] leading-tight text-white">
+                {c}
+              </T>
+            ))}
+            <span className="absolute inset-x-3 bottom-2 flex h-1 gap-px overflow-hidden rounded-full bg-white/25">
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => (
+                <T key={k} f={k * 0.8} className="h-full flex-1 bg-finly-gold" />
+              ))}
+            </span>
+          </div>
+          <T block f={6.5} className="mt-2">
+            <span className="block rounded-full bg-finly-gold py-1.5 text-center font-semibold">Erstgespräch anfragen</span>
+            <span className="mt-1 block text-center text-[8px] text-black/40">Keine Nachricht mehr erhalten? Hier abmelden.</span>
+          </T>
+        </div>
       </Scene>
     </>
   );
@@ -526,9 +646,9 @@ function WindowBar({ path, label }: { path: string; label: string }) {
   );
 }
 
-const sequences: Partial<Record<FlowKey, { n: 5 | 7; path: string; label: string; body: ReactNode }>> = {
-  advisely: { n: 7, path: "Advisely · Beratungsbericht für Lea Baumann", label: "Kundenansicht", body: <AdviselyFlow /> },
-  peerly: { n: 5, path: "Advisely · Empfehlen mit Peerly", label: "Kundenansicht", body: <PeerlyFlow /> },
+const sequences: Partial<Record<FlowKey, { n: 6 | 9; path: string; label: string; body: ReactNode }>> = {
+  advisely: { n: 9, path: "Advisely · Beratungsbericht für Lea Baumann", label: "Kundenansicht", body: <AdviselyFlow /> },
+  peerly: { n: 6, path: "Advisely · Empfehlen mit Peerly", label: "Kundenansicht", body: <PeerlyFlow /> },
 };
 
 /** One looping walkthrough in a window. */
