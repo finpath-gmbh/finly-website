@@ -11,7 +11,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { features, getFeature, relatedFeatures } from "@/content/features";
 import { links } from "@/content/site";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbGraph } from "@/lib/structuredData";
 
 /** Every feature page is fully prerendered; unknown addresses get the 404 page. */
 export const ensureStatic = "navigation";
@@ -35,6 +37,13 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
 
   return (
     <div className="pb-20">
+      <JsonLd
+        data={breadcrumbGraph([
+          { name: "Startseite", path: "/" },
+          { name: "Funktionen", path: "/funktionen" },
+          { name: feature.title, path: `/funktionen/${feature.slug}` },
+        ])}
+      />
       <section className="relative overflow-hidden pt-32 pb-14 sm:pt-40">
         <div className="pointer-events-none absolute -top-40 -right-40 h-[30rem] w-[30rem] rounded-full bg-brand-gold/20 blur-3xl" />
         <div className="container-fp relative">
