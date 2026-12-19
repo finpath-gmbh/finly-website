@@ -495,7 +495,7 @@ const subPages: Partial<Record<StepKey, { key: string; title: string; body: Reac
           <ul className="mt-2 space-y-1.5 text-[10.5px]">
             {[
               [House, "Eigenheim", "CHF 120'000", "2032"],
-              [Armchair, "Pension mit 62", "CHF 5'200 / Mt.", "2050"],
+              [Armchair, "Pension mit 65", "CHF 5'200 / Mt.", "2053"],
               [Plane, "Weltreise", "CHF 15'000", "2028"],
             ].map(([I, a, b, c], k) => {
               const C = I as typeof Cloud;

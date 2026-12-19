@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { AiDemo } from "@/components/mockups/AiDemo";
 import { FeatureFlow } from "@/components/mockups/FeatureFlow";
+import { AdviceFlowSection } from "@/components/sections/AdviceFlowSection";
 import { AnalysisExplorer } from "@/components/mockups/AnalysisExplorer";
 import { View } from "@/components/mockups/FinlyUI";
 import { Icon } from "@/components/ui/Icon";
@@ -75,6 +76,8 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
           </div>
         </div>
       </section>
+
+      {feature.slug === "advisely" && <AdviceFlowSection id="ablauf" />}
 
       <div className="container-fp">
         <h2 className="text-3xl font-bold tracking-tight">

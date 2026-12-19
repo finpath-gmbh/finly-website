@@ -298,3 +298,27 @@ export const cta = {
   primary: "Demo anfragen",
   secondary: "Zur App",
 };
+
+// Fynn 19.12.2026: mit Finly + KI entsteht der ganze Bericht inkl. Vergleichen und Empfehlungen,
+// der Berater prüft, gibt frei und erklärt. Keine absoluten Aussagen: Beta, Berater prüft immer.
+export const adviceFlow = {
+  eyebrow: "Beratung mit Finly und KI",
+  title: "Der ganze Bericht entsteht aus der Analyse",
+  text: "Mit Finly und KI entsteht der komplette Beratungsbericht von A bis Z: Finanzplan, Vergleiche und Empfehlungen zu jedem Ziel, fachlich fundiert aus den Daten der Analyse.",
+  steps: [
+    { icon: "ClipboardList", who: "Du", title: "Analyse", text: "Du erfasst im Gespräch Ziele, Situation und bestehende Policen in Finly." },
+    { icon: "Sparkles", who: "Finly + KI", title: "Bericht von A bis Z", text: "Finly und KI erstellen den ganzen Bericht in Advisely: Finanzplan, Vergleiche und Empfehlungen." },
+    { icon: "BadgeCheck", who: "Du", title: "Prüfen und freigeben", text: "Du prüfst Zahlen und Empfehlungen, passt an, wo nötig, und gibst frei." },
+    { icon: "Presentation", who: "Du", title: "Beratung", text: "Du erklärst den Bericht persönlich. Dein Kunde entscheidet." },
+    { icon: "FileSignature", who: "Finly + KI", title: "Nach dem Abschluss", text: "Anträge digital unterschreiben, Policen in Finly, Rapport zur Beratung und Weiterempfehlung mit Peerly." },
+  ],
+  role: {
+    title: "Deine Rolle neu",
+    points: [
+      { title: "Prüfen", text: "Du kontrollierst jede Zahl und jede Empfehlung." },
+      { title: "Freigeben", text: "Erst mit deiner Freigabe geht der Bericht an den Kunden." },
+      { title: "Menschlich erklären", text: "Du nimmst dir Zeit für Fragen, Sorgen und Entscheide." },
+    ],
+  },
+  note: "Beta. Die KI lernt aus über 250 anonymisierten Beratungsberichten von dipl. Finanzberatern IAF. Voll nutzbar mit den Claude-Lernpaketen aus Support Plus. Die Verantwortung für die Beratung bleibt bei dir.",
+};

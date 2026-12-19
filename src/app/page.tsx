@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnalysisExplorer } from "@/components/mockups/AnalysisExplorer";
 import { DashboardView, KanbanView, MandateView } from "@/components/mockups/FinlyUI";
 import { ProgressCard, SignedCard } from "@/components/mockups/Mockups";
+import { AdviceFlowSection } from "@/components/sections/AdviceFlowSection";
 import { AiSection } from "@/components/sections/AiSection";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
@@ -100,6 +101,8 @@ export default function HomePage() {
       </section>
 
       {/* Signature */}
+      <AdviceFlowSection id="beratung" />
+
       <section id="unterschrift" className="container-fp scroll-mt-24 py-20">
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <Reveal className="order-2 lg:order-1">
