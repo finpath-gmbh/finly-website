@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import {
-  AudioLines, Bot, Check, FileText, Mail, MousePointer2, Paperclip, Receipt, Scissors, Sparkles,
+  AudioLines, Bot, Check, FileText, MousePointer2, Paperclip, Receipt, Scissors, Sparkles,
 } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
