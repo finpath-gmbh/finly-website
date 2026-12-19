@@ -56,6 +56,12 @@ export const roadmap = {
 
 /* ------------------------------ Partner ------------------------------ */
 
+export const pricingMeta = {
+  title: "Preise",
+  description:
+    "Finly-Lizenzen pro Berater: Gratis, Self-Service, Support und Support Plus. Dazu Bootcamp, Finly Live und Zusatzdienste. Alle Preise exkl. MWST.",
+};
+
 export const partnerMeta = {
   title: "Partnerprogramm",
   description:

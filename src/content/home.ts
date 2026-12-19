@@ -187,6 +187,7 @@ export const pricing = {
   text: "Starte gratis und für immer. Wenn dein Büro wächst, wählst du die Lizenz mit der Unterstützung, die du brauchst. Advisely ist immer dabei.",
   // Lizenzmodell Fynn 19.12.2026: pro Berater, 10 % Rabatt bei jährlicher Zahlung, Mengenrabatt für mehrere Lizenzen.
   note: "Alle Preise in CHF pro Berater und Monat, exkl. MWST. Gratis-Lizenz ohne Kosten und ohne Ablaufdatum. Monatlich kündbar. Bei jährlicher Zahlung 10 % Rabatt. Mengenrabatt für Büros mit mehreren Beratern auf Anfrage.",
+  short: "Pro Berater und Monat, exkl. MWST. Zum Start ein Bootcamp ab CHF 490 einmalig, danach Finly Live jeden Monat.",
   plans: [
     // Gratis-Lizenz Fynn 19.12.2026: für immer gratis wie bei Asana/Anthropic, Limiten pro Monat.
     {
@@ -210,7 +211,7 @@ export const pricing = {
       for: "Mit persönlicher Hilfe",
       price: "79",
       unit: "/ Berater / Monat",
-      features: ["Alles aus Self-Service", "Support per Mail und WhatsApp", "Hilfe bei Einrichtung und Fragen"],
+      features: ["Alles aus Self-Service", "Erste Hilfe per Mail und WhatsApp", "Bootcamp zum Start (Setup-Fee)"],
       highlight: true,
     },
     {
@@ -221,12 +222,25 @@ export const pricing = {
       features: [
         "Alles aus Support",
         "First-Level-Support für dein ganzes Team",
-        "Zugriff auf alle Claude-Lernpakete, z. B. Beratungsbericht, Vergleiche und Advisely befüllen",
-        "Neue Lernpakete laufend dazu",
+        "Finly Live: 2 Stunden pro Monat",
+        "Einzelfragen bis 30 Minuten pro Monat",
+        "Alle Claude-Lernpakete, z. B. Beratungsbericht, Vergleiche und Advisely befüllen",
       ],
       highlight: false,
     },
   ],
+  // Fynn 19.12.2026: Beratersatz CHF 230/h. Bootcamp mit Setup-Fee, monatlich 2 h für alle Plus-Kunden zusammen.
+  setup: {
+    eyebrow: "Einstieg und Weiterbildung",
+    title: "Gut gestartet, laufend dazugelernt",
+    text: "Damit du Finly schnell im Griff hast, startest du mit einem Bootcamp. Danach lernst du jeden Monat zusammen mit anderen Büros dazu.",
+    items: [
+      { icon: "Users", title: "Bootcamp in der Gruppe", price: "CHF 490 einmalig pro Büro", text: "Ein halber Tag online mit bis zu 8 Büros: Einrichtung, Abläufe, Vorlagen und Advisely. Für Support und Support Plus vorausgesetzt." },
+      { icon: "Headset", title: "Einrichtung nur für dein Büro", price: "CHF 690 einmalig", text: "Drei Stunden 1:1 statt Gruppen-Bootcamp, auf deine Abläufe zugeschnitten." },
+      { icon: "Presentation", title: "Finly Live", price: "In Support Plus inklusive", text: "Zwei Stunden pro Monat: neue Funktionen, Learnings aus dem Alltag bei Finpath und Fragen aus der Runde. Jede Ausgabe gibt es danach als Lernpaket." },
+      { icon: "CalendarCheck", title: "Persönliche Unterstützung", price: "CHF 230 pro Stunde", text: "In Support Plus sind Einzelfragen bis 30 Minuten pro Monat inklusive. Darüber hinaus verrechnet in 15-Minuten-Schritten." },
+    ],
+  },
   included: {
     title: "In jeder Lizenz enthalten",
     name: "Advisely",

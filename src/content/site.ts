@@ -30,7 +30,7 @@ export const links = {
 
 export const mainNav = [
   { label: "Funktionen", href: "/funktionen" },
-  { label: "Preise", href: "/#preise" },
+  { label: "Preise", href: "/preise" },
   { label: "Roadmap", href: "/roadmap" },
   { label: "Partner", href: "/partner" },
 ];
@@ -43,7 +43,7 @@ export const footer = {
       links: [
         { label: "Alle Funktionen", href: "/funktionen" },
         { label: "Bedarfsanalyse", href: "/funktionen/bedarfsanalyse" },
-        { label: "Preise", href: "/#preise" },
+        { label: "Preise", href: "/preise" },
         { label: "Roadmap", href: "/roadmap" },
       ],
     },

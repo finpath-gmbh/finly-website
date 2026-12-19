@@ -8,6 +8,7 @@ export const publicRoutes: string[] = [
   "/",
   "/funktionen",
   ...features.map((f) => `/funktionen/${f.slug}`),
+  "/preise",
   "/roadmap",
   "/partner",
   "/impressum",

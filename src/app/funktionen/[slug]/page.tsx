@@ -58,7 +58,7 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
                 <SmartLink href={links.demo} className="btn-primary">
                   Demo anfragen <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </SmartLink>
-                <Link href="/#preise" className="btn-secondary">
+                <Link href="/preise" className="btn-secondary">
                   Preise ansehen
                 </Link>
               </div>
