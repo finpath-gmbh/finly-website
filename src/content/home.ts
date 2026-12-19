@@ -1,0 +1,245 @@
+/**
+ * All texts of the finly.ch home page.
+ * Facts come from the old finly.ch (features, prices, changelog) and from Finpath.
+ * Never invent figures, customers or testimonials here. Missing facts stay a visible TODO.
+ */
+
+export const homeMeta = {
+  title: "Finly – das CRM für Schweizer Finanz- und Versicherungsberater",
+  description:
+    "Bedarfsanalyse, Kundendossier, Mandate, Aufgaben und Abrechnung in einem System. Finly nimmt dir die Administration ab, damit du mehr Zeit für deine Kundinnen und Kunden hast.",
+};
+
+export const hero = {
+  eyebrow: "Das CRM für Finanzberater in der Schweiz",
+  title: "Weniger Admin.",
+  highlight: "Mehr Beratung.",
+  text: "Finly begleitet dich durch den ganzen Beratungsprozess: vom ersten Lead über die Bedarfsanalyse und das Mandat bis zur Police und zur Abrechnung. Du erfasst alles einmal, und es steht überall dort, wo du es brauchst.",
+  primary: { label: "Demo anfragen" },
+  secondary: { label: "Zur App" },
+  badges: ["Entwickelt in der Schweiz", "Täglich im Einsatz bei Finpath", "Persönlicher Support"],
+};
+
+export const values = [
+  {
+    icon: "MapPin",
+    title: "Arbeite, wo du willst",
+    text: "Im Büro, beim Kunden oder unterwegs: Kundendaten, Aufgaben und Dokumente sind im Browser und auf dem Handy griffbereit.",
+  },
+  {
+    icon: "LayoutDashboard",
+    title: "Sieh, was ansteht",
+    text: "Pendenzen, Erinnerungen und offene Potenziale an einem Ort. Nichts geht zwischen Excel, Ordnern und Notizzetteln verloren.",
+  },
+  {
+    icon: "Sparkles",
+    title: "Berate persönlicher",
+    text: "Was du im Gespräch erfasst, wird ausgewertet und für die nächsten Schritte vorbereitet. So bleibt mehr Zeit für das, was zählt.",
+  },
+];
+
+export const analysis = {
+  eyebrow: "Bedarfsanalyse",
+  title: "Die Analyse, die dein CRM gleich mitfüllt",
+  text: "Führe deine Kundinnen und Kunden Schritt für Schritt durch ein Gespräch, das zu deinem Beratungsstil passt. Was ihr erfasst, landet direkt im Kundendossier, ohne doppelte Eingabe.",
+  points: [
+    {
+      title: "Über 100 Datenpunkte, ein Gespräch",
+      text: "Personalien, Einkommen, Budget, Vermögen, Vorsorge und bestehende Versicherungen in einem geführten Ablauf.",
+    },
+    {
+      title: "Klare Grafiken statt Zahlenkolonnen",
+      text: "Budget, Deckungen und Vorsorgelücken auf einen Blick, direkt im Termin mit dem Kunden.",
+    },
+    {
+      title: "Deine Vorlagen, deine Präsentation",
+      text: "Analyse-Vorlagen und Präsentationen passt du an. Notizvorlagen sorgen für strukturierte Gespräche.",
+    },
+  ],
+  steps: ["Personalien", "Einkommen & Budget", "Vermögen", "Vorsorge", "Versicherungen", "Empfehlung"],
+};
+
+export const signature = {
+  eyebrow: "Mandat & Unterschrift",
+  title: "Unterschreiben ohne Papierstapel",
+  text: "Das Maklermandat unterschreibt deine Kundin digital, direkt am Ende des Gesprächs. Das signierte Dokument liegt sofort im Kundendossier.",
+  steps: [
+    { title: "Gespräch abschliessen", text: "Die Analyse ist erfasst, die Empfehlung besprochen." },
+    { title: "Mandat digital unterschreiben", text: "Auf dem Tablet oder Handy, ohne Ausdruck und Scan." },
+    { title: "Mandatsprivilegien erfassen", text: "Pro Versicherer sauber dokumentiert und nachvollziehbar." },
+    { title: "Alles im Dossier", text: "Das signierte PDF liegt beim Kunden, für dich und dein Team." },
+  ],
+};
+
+export const journey = {
+  eyebrow: "Ein durchgängiger Ablauf",
+  title: "Vom Lead bis zur Abrechnung in einem System",
+  text: "Jeder Schritt baut auf dem vorherigen auf. Daten, die einmal erfasst sind, wandern mit.",
+  steps: [
+    { icon: "UserPlus", title: "Lead", text: "Kontakte mit Quelle erfassen, zuweisen und nachfassen, auf dem Handy mit Anruf per Klick." },
+    { icon: "ClipboardList", title: "Analyse", text: "Bedarf im Gespräch erfassen und Lücken sichtbar machen." },
+    { icon: "Send", title: "Ausschreibung", text: "Aus den Analysedaten eine Ausschreibung erstellen, zum Beispiel für die Motorfahrzeugversicherung." },
+    { icon: "FileSignature", title: "Antrag", text: "Offerten, Anträge und Policen verknüpft, mit KI-Unterstützung im Antragsmanagement." },
+    { icon: "ShieldCheck", title: "Police", text: "Policen mit Versicherer, Prämie und Dokumenten direkt beim Kunden." },
+    { icon: "Receipt", title: "Abrechnung", text: "Honorare per QR-Rechnung abrechnen und Einnahmen im Blick behalten." },
+  ],
+};
+
+export const features = {
+  eyebrow: "Das ganze CRM",
+  title: "Alles über deine Kunden an einem Ort",
+  text: "Finly ersetzt Excel-Listen, Ordner auf dem Laufwerk und verstreute Notizen.",
+  items: [
+    {
+      icon: "Users",
+      title: "Kundendossier",
+      text: "Haushalt, Firmenkunden, Policen, Dokumente, Notizen und offene Aufgaben in einer Ansicht.",
+    },
+    {
+      icon: "SquareKanban",
+      title: "Aufgaben auf Boards",
+      text: "Kanban-Boards für dich und dein Team. Aufgaben zuweisen, priorisieren und mit dem Kunden verknüpfen.",
+    },
+    {
+      icon: "FolderOpen",
+      title: "Dokumente pro Kunde",
+      text: "So einfach wie ein Cloud-Laufwerk, aber direkt im CRM. Dazu eigene PDF-Vorlagen, vorausgefüllt mit Kundendaten.",
+    },
+    {
+      icon: "TrendingUp",
+      title: "Umsätze und Potenziale",
+      text: "Welche Einnahmen geflossen sind, wie sie aufgeteilt werden und wo die nächsten Chancen liegen.",
+    },
+    {
+      icon: "Lightbulb",
+      title: "Policenvorschläge",
+      text: "Finly schlägt passende Policen vor und hilft dir, Lücken beim Kunden früh zu erkennen.",
+    },
+    {
+      icon: "Building2",
+      title: "Versicherer-Verzeichnis",
+      text: "Deine Produktanbieter mit Kontakten an einem Ort, verknüpft mit Policen und Mandaten.",
+    },
+  ],
+};
+
+export const practice = {
+  eyebrow: "Aus der Praxis",
+  title: "Gebaut mit Beratern, im Alltag erprobt",
+  text: "Finly ist das System, mit dem Finpath, ein unabhängiger Finanz- und Versicherungsbroker aus Glattbrugg, jeden Tag berät. Was sich im Beratungsalltag bewährt, fliesst direkt in die Weiterentwicklung ein.",
+  points: [
+    { title: "Aus dem Alltag", text: "Funktionen entstehen dort, wo Berater Zeit verlieren." },
+    { title: "Ohne Ballast", text: "Die Abläufe, die du jeden Tag brauchst, ohne Umwege." },
+    { title: "Kurzer Draht", text: "Fragen und Wünsche besprichst du direkt mit uns, nicht mit einem Callcenter." },
+  ],
+  partner: {
+    badge: "In Vorbereitung",
+    title: "Mehr als eine Software",
+    text: "Finpath bietet Beratungsbüros bald ein Partnerprogramm an: System, Marketing und KI-Automatisierung inklusive Datenschutz-Know-how, später auch Brokerpooling.",
+    cta: "Interesse anmelden",
+  },
+};
+
+export const security = {
+  eyebrow: "Datenschutz & Sicherheit",
+  title: "Deine Kundendaten in guten Händen",
+  text: "Finanzdaten sind sensibel. Finly ist so gebaut, dass du jederzeit weisst, wer was sieht und bearbeitet.",
+  items: [
+    {
+      icon: "Lock",
+      title: "Rollen und Berechtigungen",
+      text: "Ein Arbeitsbereich pro Büro, Teams und Rollen. Der Innendienst arbeitet mit, ohne alles ändern zu können.",
+    },
+    {
+      icon: "Server",
+      title: "Datenstandort",
+      // TODO(Fynn): Serverstandort mit Afraz bestätigen. Nie «Daten bleiben in der Schweiz» schreiben, solange das nicht belegt ist.
+      text: "TODO: Serverstandort von Finly bestätigen (Schweiz / EU), bevor die Seite live geht.",
+    },
+    {
+      icon: "BadgeCheck",
+      title: "Schweizer Anbieter",
+      text: "Entwickelt und betreut in der Schweiz, mit Ansprechpartnern, die den Schweizer Beratungsmarkt kennen.",
+    },
+  ],
+};
+
+export const pricing = {
+  eyebrow: "Preise",
+  title: "Investiere in deinen Beratungserfolg",
+  // TODO(Fynn): Preise 2027 bestätigen (inkl./exkl. MWST?). Übernommen von der alten finly.ch.
+  note: "Preise pro Monat. TODO: Preise 2027 und MWST-Hinweis bestätigen.",
+  plans: [
+    {
+      name: "Starter",
+      for: "Ideal für Einzelunternehmer",
+      price: "69",
+      features: ["1 Workspace-Mitglied", "Bedarfsanalyse", "CRM, Aufgaben und Mandate"],
+      highlight: false,
+    },
+    {
+      name: "Professional",
+      for: "Für wachsende Büros",
+      price: "129",
+      features: ["Unbegrenzte Workspace-Mitglieder", "Bedarfsanalyse", "CRM und Lead-Management", "Vorlagen, Abrechnungen und Teams"],
+      highlight: true,
+    },
+    {
+      name: "Backoffice",
+      for: "Add-on für den Innendienst",
+      price: "59",
+      features: ["Für jedes Team zubuchbar", "Zugriff auf Leads und Kunden", "Ohne Erfassen neuer Leads oder Kunden"],
+      highlight: false,
+    },
+  ],
+};
+
+export const onboarding = {
+  eyebrow: "So startest du",
+  title: "In vier Schritten zu Finly",
+  steps: [
+    { title: "Kennenlernen", text: "Du erzählst uns, wie du heute arbeitest und was dich bremst." },
+    { title: "Demo", text: "Wir zeigen dir Finly an deinen eigenen Abläufen." },
+    { title: "Testzugang", text: "Du testest Finly in Ruhe mit deinem Team." },
+    // TODO(Fynn): Übernehmen wir den Datenumzug für Neukunden? Sales-Learnings empfehlen es.
+    { title: "Einrichtung", text: "Wir richten deinen Arbeitsbereich mit dir ein. TODO: Datenübernahme bestätigen." },
+  ],
+};
+
+export const faq = {
+  eyebrow: "Häufige Fragen",
+  title: "Kurz und klar beantwortet",
+  items: [
+    {
+      q: "Für wen ist Finly gedacht?",
+      a: "Für unabhängige Finanz- und Versicherungsberater in der Schweiz, vom Einzelunternehmer bis zum Büro mit Innendienst und mehreren Teams.",
+    },
+    {
+      q: "Brauche ich eine Installation?",
+      a: "Nein. Finly läuft im Browser auf Computer, Tablet und Handy. Du meldest dich unter app.finly.ch an.",
+    },
+    {
+      q: "Kann ich die Bedarfsanalyse an meinen Beratungsstil anpassen?",
+      a: "Ja. Analyse-Vorlagen, Präsentationen und Notizvorlagen passt du selbst an. Was du erfasst, landet automatisch im Kundendossier.",
+    },
+    {
+      q: "Kann mein Innendienst mitarbeiten?",
+      a: "Ja. Mit dem Backoffice-Add-on sieht der Innendienst Leads und Kunden und erledigt Aufgaben, ohne selbst neue Leads oder Kunden anzulegen.",
+    },
+    {
+      q: "Wer steht hinter Finly?",
+      a: "Finly wird in der Schweiz entwickelt und ist bei Finpath, einem unabhängigen Finanz- und Versicherungsbroker aus Glattbrugg, täglich im Einsatz.",
+    },
+    {
+      q: "Wie starte ich?",
+      a: "Frag eine Demo an. Wir zeigen dir Finly an deinen Abläufen und richten danach einen Testzugang für dich ein.",
+    },
+  ],
+};
+
+export const cta = {
+  title: "Mehr Zeit für deine Kunden?",
+  text: "Lass dir Finly in einem kurzen Gespräch zeigen. Unverbindlich und an deinen eigenen Abläufen.",
+  primary: "Demo anfragen",
+  secondary: "Zur App",
+};

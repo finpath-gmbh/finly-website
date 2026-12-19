@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-brand-purple: #542778;
+  --color-brand-purple-dark: #3d1c58;
+  --color-brand-purple-soft: #f1ebf6;
+  --color-brand-gold: #f2c359;
+  --color-brand-gold-soft: #fbf3dd;
+  --color-brand-paper: #fdfcf9;
+  --color-brand-ink: #1f1a24;
+  /* Light alternate section background (finance-paper grey with a hint of violet) */
+  --color-brand-mist: #f6f4f9;
+}
+
+/* Poppins is loaded with next/font in the root layout and exposed as --font-poppins. */
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* No rubber-band scrolling past the footer (Edge/Chrome with touchpad), and if it
+     happens anyway the area below the footer stays footer-coloured. */
+  overscroll-behavior-y: none;
+  @apply bg-brand-ink;
+}
+
+body {
+  @apply bg-brand-paper text-brand-ink antialiased;
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-fp {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .card-s {
+    @apply rounded-2xl bg-white;
+    box-shadow: 0 13px 27px -5px rgba(50, 50, 93, 0.18), 0 8px 16px -8px rgba(0, 0, 0, 0.18);
+  }
+  .card-s-hover {
+    @apply transition duration-300;
+  }
+  .card-s-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 30px 60px -12px rgba(50, 50, 93, 0.25), 0 18px 36px -18px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/70 bg-white/85 backdrop-blur-xl;
+    box-shadow: 0 13px 27px -5px rgba(50, 50, 93, 0.18), 0 8px 16px -8px rgba(0, 0, 0, 0.18);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-purple px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-purple/20 transition hover:-translate-y-0.5 hover:bg-brand-purple-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-purple/20 bg-white px-6 py-3 text-sm font-semibold text-brand-purple transition hover:-translate-y-0.5 hover:border-brand-purple/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold px-6 py-3 text-sm font-semibold text-brand-ink shadow-lg shadow-brand-gold/30 transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold text-brand-purple;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 1.25rem;
+    height: 3px;
+    border-radius: 2px;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+    background: var(--color-brand-gold);
+  }
+
+  .h-section {
+    @apply text-3xl font-bold tracking-[-0.02em] text-brand-ink sm:text-[2.6rem] sm:leading-[1.1];
+  }
+  .lead {
+    @apply text-base leading-relaxed text-brand-ink/70 sm:text-lg;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Brand effects                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Animated gradient in brand tones: gold, apricot, rose, lavender, violet (Stripe-like flow, our colours) */
+.fp-mesh {
+  background:
+    radial-gradient(at 0% 60%, #f2c359 0, transparent 50%),
+    radial-gradient(at 28% 10%, #f7a86b 0, transparent 45%),
+    radial-gradient(at 52% 75%, #e2789a 0, transparent 40%),
+    radial-gradient(at 85% 0%, #c9a6ec 0, transparent 45%),
+    radial-gradient(at 95% 95%, #542778 0, transparent 50%),
+    linear-gradient(100deg, #f2c359 0%, #f6a272 30%, #e07a9c 52%, #a77ad6 76%, #6b36a0 100%);
+  background-size: 140% 140%;
+  animation: fp-gradient 20s ease infinite;
+}
+
+/*
+ * Page geometry (one system for every page):
+ * - One angle for every slanted shape: 6 degrees. Over the full width that is a drop of
+ *   tan(6deg) x 100vw = 10.51vw, so hero bands and slanted sections run exactly parallel.
+ * - Guide lines on the four columns of .container-fp, through the whole page. They sit
+ *   behind the content and above section backgrounds, light on dark sections.
+ */
+:root {
+  --fp-slope: 10.51vw;
+  --fp-gutter: 1.25rem;
+  --fp-line: rgba(84, 39, 120, 0.1);
+}
+@media (min-width: 640px) {
+  :root {
+    --fp-gutter: 2rem;
+  }
+}
+
+.fp-lines {
+  position: relative;
+  isolation: isolate;
+}
+.fp-lines::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* Same box as the content of .container-fp (max-w-7xl = 80rem incl. padding) */
+  left: max(var(--fp-gutter), calc(50% - 40rem + var(--fp-gutter)));
+  right: max(var(--fp-gutter), calc(50% - 40rem + var(--fp-gutter)));
+  z-index: -1;
+  pointer-events: none;
+  border-right: 1px solid var(--fp-line);
+  background-image: linear-gradient(to right, var(--fp-line) 1px, transparent 1px);
+  background-size: 50% 100%;
+  /* Dashed like a ledger */
+  mask-image: repeating-linear-gradient(to bottom, #000 0 6px, transparent 6px 12px);
+}
+@media (min-width: 1024px) {
+  .fp-lines::before {
+    background-size: 25% 100%;
+  }
+}
+.fp-lines-dark {
+  --fp-line: rgba(255, 255, 255, 0.12);
+}
+
+/* Slanted hero background, same angle as .fp-slant */
+.fp-hero-band {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100%;
+  top: -38%;
+  transform: skewY(-6deg);
+  transform-origin: 0 0;
+}
+
+/* Slanted section edges, parallel to the hero band */
+.fp-slant {
+  clip-path: polygon(0 var(--fp-slope), 100% 0, 100% calc(100% - var(--fp-slope)), 0 100%);
+  padding-top: calc(6rem + var(--fp-slope));
+  padding-bottom: calc(6rem + var(--fp-slope));
+}
+/* Only the top edge slanted */
+.fp-slant-top {
+  clip-path: polygon(0 var(--fp-slope), 100% 0, 100% 100%, 0 100%);
+  padding-top: calc(6rem + var(--fp-slope));
+}
+
+/* Entrance animation for content above the fold. Pure CSS, so text is visible before JavaScript loads. */
+.fp-enter {
+  animation: fp-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fp-delay-1 {
+  animation-delay: 0.1s;
+}
+
+/* Endless partner logo band */
+.fp-marquee {
+  animation: fp-marquee 40s linear infinite;
+}
+
+/* Floating hashtags */
+.fp-float {
+  animation: fp-float 4s ease-in-out infinite;
+}
+
+@keyframes fp-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes fp-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fp-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes fp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fp-mesh,
+  .fp-enter,
+  .fp-marquee,
+  .fp-float {
+    animation: none !important;
+  }
+}
+
+/* Phones: the hero band shows only the warm part of the gradient, so dark text stays readable */
+@media (max-width: 1023px) {
+  .fp-hero-band.fp-mesh {
+    background-size: 300% 140%;
+    background-position: 0% 50%;
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Finly product mockups (built in HTML, no screenshots)               */
+/* ------------------------------------------------------------------ */
+.fl-window {
+  @apply overflow-hidden rounded-2xl border border-brand-purple/10 bg-white;
+  box-shadow: 0 30px 60px -12px rgba(50, 50, 93, 0.25), 0 18px 36px -18px rgba(0, 0, 0, 0.3);
+}
+.fl-chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap;
+}
+/* Soft pulse for "live" dots */
+.fl-pulse {
+  animation: fl-pulse 2s ease-in-out infinite;
+}
+/* Progress bars that fill once when the page loads */
+.fl-fill {
+  transform-origin: left center;
+  animation: fl-fill 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+@keyframes fl-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes fl-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-pulse,
+  .fl-fill {
+    animation: none !important;
+  }
+}
