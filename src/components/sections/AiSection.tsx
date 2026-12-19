@@ -60,7 +60,7 @@ export function AiSection({ ctaHref, id }: { ctaHref: string; id?: string }) {
 
         <ul className="grid gap-4 sm:grid-cols-2">
           {ai.examples.map((ex, i) => (
-            <li key={ex.title} className={i === ai.examples.length - 1 ? "sm:col-span-2" : undefined}>
+            <li key={ex.title} className={ai.examples.length % 2 === 1 && i === ai.examples.length - 1 ? "sm:col-span-2" : undefined}>
               <Reveal delay={i * 0.05} className="h-full">
                 <label
                   htmlFor={`${id ?? "ai"}-demo-${ex.key}`}

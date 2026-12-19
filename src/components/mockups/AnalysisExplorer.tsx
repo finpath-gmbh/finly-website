@@ -1,317 +1,252 @@
 import type { ReactNode } from "react";
 import {
-  Armchair, Baby, Check, FileText, Globe, GraduationCap, HeartPulse, House, Leaf, Mail, Mountain, PiggyBank, Plane,
-  ShieldCheck, TrendingUp, UserRound,
+  ArrowDownRight, Baby, CalendarDays, CircleCheck, ClipboardCheck, ClipboardList, Cloud, CreditCard, Files, Info,
+  Landmark, MessageSquareMore, Plane, PiggyBank, Plus, Armchair, ShieldCheck, House, TrendingUp, UserRound, Briefcase,
+  NotebookPen, HousePlus, Scale, Car, Umbrella,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { analysisSteps } from "./FinlyUI";
 
 /*
- * Clickable preview of the Finly needs analysis. The step bubbles below the window switch the screen.
- * Pure HTML + CSS (radio inputs and :has in globals.css), so it works without JavaScript.
- * All numbers and names are made-up sample data.
+ * Clickable preview of the Finly needs analysis, built like the real screen in app.finpath.ch:
+ * icon rail on the left, title with note button, content, "Weiter" bottom right, progress bar at the bottom.
+ * The step bubbles below the window switch the screen. Pure HTML + CSS (radio inputs and :has in
+ * globals.css), so it works without JavaScript. All names and numbers are made-up sample data.
  */
 
 type StepKey =
   | "erwartungen" | "personalien" | "ziele" | "budget" | "vermoegen" | "versicherungen" | "gesundheit"
-  | "erwerbsausfall" | "kinder" | "anlagen" | "mandat" | "checkliste" | "empfehlungen" | "abschluss";
+  | "erwerbsausfall" | "kinder" | "checkliste";
 
-/** Index in analysisSteps for each step that has its own screen. */
-const screens: { key: StepKey; index: number }[] = [
-  { key: "erwartungen", index: 0 },
-  { key: "personalien", index: 1 },
-  { key: "ziele", index: 2 },
-  { key: "budget", index: 3 },
-  { key: "vermoegen", index: 4 },
-  { key: "versicherungen", index: 5 },
-  { key: "gesundheit", index: 6 },
-  { key: "erwerbsausfall", index: 7 },
-  { key: "kinder", index: 8 },
-  { key: "anlagen", index: 9 },
-  { key: "mandat", index: 10 },
-  { key: "checkliste", index: 11 },
-  { key: "empfehlungen", index: 12 },
-  { key: "abschluss", index: 13 },
+const screens: { key: StepKey; icon: typeof Cloud }[] = [
+  { key: "erwartungen", icon: MessageSquareMore },
+  { key: "personalien", icon: UserRound },
+  { key: "ziele", icon: Cloud },
+  { key: "budget", icon: CreditCard },
+  { key: "vermoegen", icon: HousePlus },
+  { key: "versicherungen", icon: Files },
+  { key: "gesundheit", icon: ClipboardCheck },
+  { key: "erwerbsausfall", icon: ArrowDownRight },
+  { key: "kinder", icon: Baby },
+  { key: "checkliste", icon: ClipboardList },
 ];
 
-const keyForIndex = new Map(screens.map((s) => [s.index, s.key]));
-
-function Window({ index, title, children }: { index: number; title: string; children: ReactNode }) {
+function Window({ index, title, badge, children }: { index: number; title: string; badge?: string; children: ReactNode }) {
   return (
     <div className="fl-window font-sans">
       <div className="flex">
-        <ol className="w-44 shrink-0 space-y-px border-r border-finly-navy/10 py-3 max-sm:hidden">
-          {analysisSteps.map((step, i) => (
-            <li
-              key={step}
-              className={cn(
-                "flex items-center gap-1.5 border-l-[3px] py-1 pl-3 text-[10.5px] font-medium",
-                i === index
-                  ? "border-finly-navy bg-finly-lilac/70 text-finly-navy"
-                  : i < index
-                    ? "border-transparent text-finly-navy/80"
-                    : "border-transparent text-finly-navy/45",
-              )}
-            >
-              {i < index && <Check className="h-3 w-3 text-emerald-600" />}
-              {step}
-            </li>
-          ))}
+        <ol className="flex w-11 shrink-0 flex-col items-center gap-1 border-r border-finly-navy/10 bg-[#f6f6f8] py-3 sm:w-12">
+          <li className="mb-1 flex h-6 w-6 items-center justify-center rounded-full bg-finly-lilac text-[10px] font-semibold text-finly-navy">B</li>
+          {screens.map((s, i) => {
+            const I = s.icon;
+            return (
+              <li
+                key={s.key}
+                className={cn(
+                  "flex h-7 w-full items-center justify-center border-l-[3px]",
+                  i === index ? "border-finly-navy bg-finly-lilac/80 text-finly-navy" : "border-transparent text-finly-navy/70",
+                )}
+              >
+                <I className="h-4 w-4" strokeWidth={1.8} />
+              </li>
+            );
+          })}
         </ol>
-        <div className="min-w-0 flex-1 bg-white p-4 sm:p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-lg font-semibold text-black">{title}</p>
-            <span className="text-[10px] font-medium text-finly-navy/50">
-              Schritt {index + 1} / {analysisSteps.length}
-            </span>
+        <div className="flex min-w-0 flex-1 flex-col bg-white">
+          <div className="flex-1 p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="flex min-w-0 items-center gap-2 text-base font-semibold text-black sm:text-lg">
+                <span className="truncate">{title}</span>
+                {badge && <span className="shrink-0 rounded-md bg-finly-gold/40 px-2 py-0.5 text-[10px] font-medium">{badge}</span>}
+              </p>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md shadow-[0_1px_4px_rgba(0,0,0,0.12)]">
+                <NotebookPen className="h-3.5 w-3.5 text-finly-navy" />
+              </span>
+            </div>
+            <div className="mt-3 min-h-[250px]">{children}</div>
+            <div className="mt-3 flex justify-end">
+              <span className="rounded-full bg-finly-navy px-4 py-1.5 text-[11px] font-semibold text-white">Weiter →</span>
+            </div>
           </div>
-          <div className="mt-3 min-h-[250px]">{children}</div>
-          <div className="mt-3 flex justify-end">
-            <span className="rounded-full bg-finly-navy px-4 py-1.5 text-[11px] font-semibold text-white">Weiter →</span>
-          </div>
+          <span className="block h-1.5 bg-finly-lilac/60">
+            <span className="block h-full bg-finly-navy" style={{ width: `${((index + 1) / screens.length) * 100}%` }} />
+          </span>
         </div>
       </div>
     </div>
   );
 }
 
-function Box({ title, children, className }: { title?: string; children: ReactNode; className?: string }) {
+function Field({ label, value, className }: { label: string; value?: string; className?: string }) {
   return (
-    <div className={cn("rounded-xl bg-white p-3 shadow-[0_2px_12px_rgba(11,20,101,0.08)] ring-1 ring-black/5", className)}>
-      {title && <p className="mb-2 border-b border-black/10 pb-1.5 text-[12px] font-semibold text-black">{title}</p>}
-      {children}
+    <span className={cn("relative block rounded-md border border-black/15 px-2 pt-2.5 pb-1 text-[10.5px]", className)}>
+      <span className="absolute -top-1.5 left-1.5 bg-white px-0.5 text-[8.5px] text-black/45">{label}</span>
+      <span className={value ? "text-black" : "text-black/30"}>{value ?? "–"}</span>
+    </span>
+  );
+}
+
+function Stepper({ items, active }: { items: [typeof Cloud, string][]; active: number }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      {items.map(([I, label], i) => (
+        <span key={label} className="flex min-w-0 flex-1 items-center gap-1.5 last:flex-none">
+          <span
+            className={cn(
+              "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2",
+              i === active ? "border-finly-navy text-finly-navy" : "border-black/25 text-black/40",
+            )}
+          >
+            <I className="h-3 w-3" />
+          </span>
+          <span className={cn("truncate text-[9.5px]", i === active ? "text-black" : "text-black/50")}>{label}</span>
+          {i < items.length - 1 && <span className="h-px min-w-3 flex-1 bg-black/20" />}
+        </span>
+      ))}
     </div>
   );
 }
 
-function Pill({ tone, children }: { tone: "ok" | "check" | "gap" | "navy"; children: ReactNode }) {
-  const tones = {
-    ok: "bg-[#d5f3e3] text-[#1f7a4c]",
-    check: "bg-[#fdeccb] text-[#9a6a07]",
-    gap: "bg-[#fbd5d5] text-[#a12a2a]",
-    navy: "bg-finly-lilac text-finly-navy",
-  };
-  return <span className={cn("rounded px-1.5 py-0.5 text-[9px] font-semibold tracking-wide uppercase", tones[tone])}>{children}</span>;
-}
-
-function Bar({ label, value, amount, tone = "navy" }: { label: string; value: number; amount: string; tone?: "navy" | "gold" }) {
+function Check({ label, on }: { label: string; on?: boolean }) {
   return (
-    <li className="grid grid-cols-[86px_1fr_44px] items-center gap-2 text-[10.5px]">
-      <span className="text-black/60">{label}</span>
-      <span className="h-2.5 overflow-hidden rounded-full bg-finly-lilac/50">
-        <span className={cn("fl-fill block h-full rounded-full", tone === "gold" ? "bg-finly-gold" : "bg-finly-navy")} style={{ width: `${value}%` }} />
-      </span>
-      <span className="text-right font-semibold">{amount}</span>
-    </li>
+    <span className="flex items-center gap-1.5 text-[10.5px] text-black/75">
+      <span className={cn("h-3 w-3 rounded-[3px] border", on ? "border-finly-navy bg-finly-navy" : "border-black/30")} />
+      {label}
+    </span>
   );
 }
 
-const panels: Record<StepKey, { title: string; body: ReactNode }> = {
+function Radio({ label, on }: { label: string; on?: boolean }) {
+  return (
+    <span className="flex items-center gap-1.5 text-[10.5px] text-black/75">
+      <span className={cn("h-3 w-3 rounded-full border-2 border-finly-gold", on && "bg-finly-gold")} />
+      {label}
+    </span>
+  );
+}
+
+function IllustrationCard({ icon: I, label, on, row }: { icon: typeof Cloud; label: string; on?: boolean; row?: boolean }) {
+  return (
+    <div
+      className={cn(
+        "relative flex items-center gap-2 rounded-xl border px-2 py-3",
+        row ? "flex-row" : "flex-col text-center",
+        on ? "border-finly-gold bg-finly-gold/15" : "border-black/12 bg-white",
+      )}
+    >
+      <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-lg bg-[#f4f5fb]">
+        <I className="h-6 w-6 text-finly-navy" strokeWidth={1.3} />
+      </span>
+      <span className={cn("text-[10px] leading-tight font-medium", row && "uppercase tracking-wide")}>{label}</span>
+      <CircleCheck className={cn("absolute top-1.5 right-1.5 h-4 w-4", on ? "text-finly-gold" : "text-black/30")} />
+    </div>
+  );
+}
+
+const panels: Record<StepKey, { title: string; badge?: string; body: ReactNode }> = {
   erwartungen: {
     title: "Erwartungen",
     body: (
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-        {[
-          [Plane, "Geld für Reisen und Hobbys", true],
-          [TrendingUp, "Höheres Einkommen", false],
-          [PiggyBank, "Steuern optimieren", false],
-          [Armchair, "Für den Ruhestand vorsorgen", true],
-          [ShieldCheck, "Einkommen absichern", true],
-          [House, "Wohneigentum erwerben", false],
-        ].map(([IconC, label, on]) => {
-          const I = IconC as typeof Plane;
-          return (
-            <div
-              key={label as string}
-              className={cn(
-                "flex flex-col items-center gap-2 rounded-lg border px-2 pt-4 pb-3 text-center",
-                on ? "border-finly-gold bg-finly-gold" : "border-black/10 bg-white",
-              )}
-            >
-              <I className="h-6 w-6" strokeWidth={1.4} />
-              <span className="text-[10px] leading-tight font-medium">{label as string}</span>
-            </div>
-          );
-        })}
+        <IllustrationCard icon={Plane} label="Geld für Urlaub, Hobbys etc." on />
+        <IllustrationCard icon={TrendingUp} label="Höheres Einkommen" />
+        <IllustrationCard icon={PiggyBank} label="Steuern optimieren" on />
+        <IllustrationCard icon={Armchair} label="Für den Ruhestand vorsorgen" on />
+        <IllustrationCard icon={ShieldCheck} label="Vermögen schützen" />
+        <IllustrationCard icon={House} label="Wohneigentum" />
       </div>
     ),
   },
   personalien: {
     title: "Personalien",
     body: (
-      <div className="grid gap-3 sm:grid-cols-2">
-        {[
-          ["Lea Baumann", "Kundin", "34 Jahre · verheiratet", "Angestellt · 100 %"],
-          ["Marco Baumann", "Partner", "36 Jahre · verheiratet", "Selbständig · 80 %"],
-        ].map(([name, role, age, job]) => (
-          <Box key={name}>
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-finly-lilac text-finly-navy">
-                <UserRound className="h-4 w-4" />
-              </span>
-              <span>
-                <span className="block text-[12px] font-semibold">{name}</span>
-                <span className="block text-[10px] text-black/50">{role}</span>
-              </span>
-            </div>
-            <dl className="mt-3 space-y-1.5 text-[10.5px]">
-              <div className="flex justify-between"><dt className="text-black/55">Alter</dt><dd className="font-medium">{age}</dd></div>
-              <div className="flex justify-between"><dt className="text-black/55">Erwerb</dt><dd className="font-medium">{job}</dd></div>
-              <div className="flex justify-between"><dt className="text-black/55">Wohnort</dt><dd className="font-medium">8000 Musterstadt</dd></div>
-            </dl>
-          </Box>
-        ))}
-        <p className="text-[10px] text-finly-navy sm:col-span-2">Haushalt mit 1 Kind · Daten landen direkt im Kundendossier</p>
+      <div>
+        <Stepper items={[[UserRound, "Persona"], [ClipboardList, "Stammdaten"], [Briefcase, "Erwerbstätigkeit"]]} active={0} />
+        <p className="mt-4 text-[11px] font-semibold">Deine persönlichen Angaben</p>
+        <Field label="Bevorzugte Sprache für die Kommunikation" value="Deutsch" className="mt-2.5 sm:w-2/3" />
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <Field label="Vorname *" value="Lea" />
+          <Field label="Nachname *" value="Baumann" />
+          <Field label="Geburtsdatum" value="14.03.1988" className="col-span-2 sm:col-span-1" />
+        </div>
+        <div className="mt-3 flex flex-wrap gap-3">
+          <Radio label="Männlich" />
+          <Radio label="Weiblich" on />
+          <Check label="Divers" />
+        </div>
+        <p className="mt-3 text-[11px] font-semibold">Zivilstand</p>
+        <Field label="Zivilstand" value="Verheiratet" className="mt-2 w-1/2 sm:w-1/3" />
       </div>
     ),
   },
   ziele: {
-    title: "Ziele & Wünsche",
+    title: "Finanzielle Ziele, Wünsche und Änderungen",
     body: (
-      <ul className="space-y-2">
-        {[
-          ["Eigenheim kaufen", "in 5 Jahren", "CHF 120’000 Eigenkapital", 35],
-          ["Frühpensionierung", "mit 62", "Lücke prüfen", 20],
-          ["Ausbildung Kind", "in 16 Jahren", "CHF 40’000", 10],
-          ["Weltreise", "in 3 Jahren", "CHF 15’000", 60],
-        ].map(([goal, when, amount, progress]) => (
-          <li key={goal as string} className="rounded-lg border border-black/10 px-3 py-2">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-semibold">{goal}</span>
-              <span className="text-black/50">{when}</span>
-            </div>
-            <div className="mt-1.5 grid grid-cols-[1fr_auto] items-center gap-2 text-[10px]">
-              <span className="h-2 overflow-hidden rounded-full bg-finly-lilac/50">
-                <span className="fl-fill block h-full rounded-full bg-finly-gold" style={{ width: `${progress}%` }} />
-              </span>
-              <span className="text-black/60">{amount}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    ),
-  },
-  gesundheit: {
-    title: "Gesundheitsvorsorge",
-    body: (
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Box title="Grundversicherung">
-          <dl className="space-y-1.5 text-[10.5px]">
-            <div className="flex justify-between"><dt className="text-black/55">Modell</dt><dd className="font-medium">Hausarzt</dd></div>
-            <div className="flex justify-between"><dt className="text-black/55">Franchise</dt><dd className="font-medium">CHF 2’500</dd></div>
-            <div className="flex justify-between"><dt className="text-black/55">Unfall</dt><dd className="font-medium">über Arbeitgeber</dd></div>
-          </dl>
-          <p className="mt-3 flex items-center gap-1.5 rounded-md bg-finly-lilac/50 p-2 text-[10px] text-finly-navy">
-            <HeartPulse className="h-3.5 w-3.5" /> Franchise passt zum Budget
-          </p>
-        </Box>
-        <Box title="Zusatzversicherungen">
-          <ul className="space-y-1.5 text-[10.5px]">
+      <div className="pt-4">
+        <div className="mx-auto max-w-sm">
+          <span className="block h-7 bg-finly-navy [clip-path:polygon(50%_0,100%_100%,0_100%)]" />
+          <div className="mt-1.5 grid grid-cols-3 gap-1.5 text-center text-[9.5px]">
             {[
-              ["Spital halbprivat", "ok", "Vorhanden"],
-              ["Zahnversicherung", "gap", "Fehlt"],
-              ["Alternativmedizin", "ok", "Vorhanden"],
-              ["Reiseversicherung", "check", "Prüfen"],
-            ].map(([t, tone, label]) => (
-              <li key={t} className="flex items-center justify-between rounded-md bg-[#f4f5fb] px-2 py-1.5">
-                {t}
-                <Pill tone={tone as "ok"}>{label}</Pill>
-              </li>
+              ["1. Säule", "Staatliche Vorsorge", ["AHV", "IV", "EL"]],
+              ["2. Säule", "Berufliche Vorsorge", ["BVG", "UVG"]],
+              ["3. Säule", "Private Vorsorge", ["3b", "3a"]],
+            ].map(([pillar, name, parts]) => (
+              <div key={pillar as string} className="space-y-1.5">
+                <p className="rounded bg-finly-navy py-1.5 text-white">{pillar as string}</p>
+                <p className="rounded bg-[#d79b3a] py-1.5 text-white">{name as string}</p>
+                <p className="flex gap-1">
+                  {(parts as string[]).map((p) => (
+                    <span key={p} className="flex-1 rounded bg-finly-gold/40 py-1">{p}</span>
+                  ))}
+                </p>
+              </div>
             ))}
-          </ul>
-        </Box>
-      </div>
-    ),
-  },
-  kinder: {
-    title: "Kindervorsorge",
-    body: (
-      <div className="grid gap-3 sm:grid-cols-[0.8fr_1.2fr]">
-        <Box>
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-finly-gold/30 text-finly-navy">
-              <Baby className="h-4 w-4" />
-            </span>
-            <span>
-              <span className="block text-[12px] font-semibold">Mia</span>
-              <span className="block text-[10px] text-black/50">2 Jahre</span>
-            </span>
           </div>
-          <p className="mt-3 text-[10px] text-black/55">Kinderzulage</p>
-          <p className="text-lg font-bold">CHF 215 / Mt.</p>
-        </Box>
-        <Box title="Vorsorge für Mia">
-          <ul className="space-y-1.5 text-[10.5px]">
-            {[
-              [GraduationCap, "Sparplan Ausbildung", "check", "Offen"],
-              [ShieldCheck, "Invalidität und Tod", "gap", "Lücke"],
-              [HeartPulse, "Zusatz Spital", "ok", "Vorhanden"],
-            ].map(([IconC, t, tone, label]) => {
-              const I = IconC as typeof Baby;
-              return (
-                <li key={t as string} className="flex items-center gap-2 rounded-md bg-[#f4f5fb] px-2 py-1.5">
-                  <I className="h-3.5 w-3.5 text-finly-navy" />
-                  <span className="flex-1">{t as string}</span>
-                  <Pill tone={tone as "ok"}>{label as string}</Pill>
-                </li>
-              );
-            })}
-          </ul>
-        </Box>
+        </div>
+        <div className="mt-5 flex items-center justify-between">
+          <span className="h-0.5 flex-1 bg-black/15"><span className="block h-full w-1/4 bg-finly-navy" /></span>
+          <span className="ml-3 text-lg leading-none text-[#3b82f6]">›</span>
+        </div>
+        <p className="mt-2 text-[9.5px] text-black/45">Erklärfolien für das Gespräch, danach erfasst ihr Ziele und Wünsche.</p>
       </div>
-    ),
-  },
-  checkliste: {
-    title: "Checkliste",
-    body: (
-      <Box title="Unterlagen und Punkte vor der Empfehlung">
-        <ul className="grid gap-1.5 text-[10.5px] sm:grid-cols-2">
-          {[
-            ["Ausweis erfasst", true],
-            ["Vorsorgeausweis Pensionskasse", true],
-            ["Policen Hausrat und Auto", true],
-            ["Steuererklärung Vorjahr", false],
-            ["Lohnausweis", true],
-            ["Mandat unterschrieben", true],
-          ].map(([t, done]) => (
-            <li key={t as string} className="flex items-center gap-2 rounded-md bg-[#f4f5fb] px-2 py-1.5">
-              <span
-                className={cn(
-                  "flex h-4 w-4 items-center justify-center rounded border",
-                  done ? "border-emerald-600 bg-emerald-600 text-white" : "border-black/30 bg-white",
-                )}
-              >
-                {done && <Check className="h-3 w-3" />}
-              </span>
-              {t as string}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-[10px] text-finly-navy">5 von 6 erledigt · Offenes wird als Aufgabe angelegt</p>
-      </Box>
     ),
   },
   budget: {
     title: "Budget",
     body: (
-      <div className="grid gap-3 sm:grid-cols-[1.25fr_0.75fr]">
-        <Box title="Ausgaben pro Monat (CHF)">
-          <ul className="space-y-2">
-            <Bar label="Wohnen" value={92} amount="2’300" />
-            <Bar label="Lebenshaltung" value={64} amount="1’600" />
-            <Bar label="Versicherungen" value={38} amount="950" />
-            <Bar label="Mobilität" value={26} amount="650" />
-            <Bar label="Freizeit" value={22} amount="550" />
+      <div>
+        <div className="flex items-end gap-2">
+          <div className="flex min-w-0 flex-1 gap-0.5 overflow-hidden text-[8.5px] font-medium tracking-wide uppercase">
+            {["Miete & Wohnen", "Notwendige Bedürfnisse", "Versicherung", "Freizeit & Hobbys", "Diverses"].map((t, i) => (
+              <span
+                key={t}
+                className={cn("shrink-0 rounded-t px-2 py-1.5", i === 0 ? "border-b-2 border-finly-navy text-[#c98a1b]" : "bg-[#f1f1f4] text-black/50")}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+          <span className="shrink-0 rounded-md bg-finly-navy px-2 py-1 text-[9.5px] font-semibold text-white">Neue Position</span>
+        </div>
+        <div className="mt-3 rounded-xl p-3 shadow-[0_2px_12px_rgba(11,20,101,0.08)] ring-1 ring-black/5">
+          <ul className="space-y-1.5 text-[10.5px]">
+            {[
+              ["Miete inkl. Nebenkosten", "CHF 2'150"],
+              ["Strom und Internet", "CHF 140"],
+              ["Hausrat und Haftpflicht", "CHF 38"],
+            ].map(([a, b]) => (
+              <li key={a} className="flex justify-between border-b border-black/5 pb-1.5">
+                <span className="text-black/65">{a}</span>
+                <span className="font-semibold">{b}</span>
+              </li>
+            ))}
           </ul>
-        </Box>
-        <Box title="Übersicht">
-          <dl className="space-y-1.5 text-[10.5px]">
-            <div className="flex justify-between"><dt className="text-black/55">Einkommen netto</dt><dd className="font-semibold">8’400</dd></div>
-            <div className="flex justify-between"><dt className="text-black/55">Ausgaben</dt><dd className="font-semibold">6’050</dd></div>
-            <div className="flex justify-between border-t border-black/10 pt-1.5"><dt className="font-semibold">Frei verfügbar</dt><dd className="font-bold text-emerald-700">2’350</dd></div>
-          </dl>
-          <p className="mt-3 rounded-md bg-finly-lilac/50 p-2 text-[10px] text-finly-navy">Sparziel Ferien: CHF 400 pro Monat möglich</p>
-        </Box>
+          <p className="mt-3 text-center text-[10.5px] font-semibold">Budgetlimite</p>
+          <span className="mt-1.5 block h-3 overflow-hidden rounded-full bg-black/10">
+            <span className="fl-fill block h-full w-[62%] rounded-full bg-finly-navy" />
+          </span>
+          <p className="mt-1 text-center text-[9.5px] text-black/50">62 % des Budgets für Wohnen eingeplant</p>
+        </div>
       </div>
     ),
   },
@@ -319,212 +254,156 @@ const panels: Record<StepKey, { title: string; body: ReactNode }> = {
     title: "Vermögen & Schulden",
     body: (
       <div className="grid gap-3 sm:grid-cols-2">
-        <Box title="Vermögen (CHF)">
-          <ul className="space-y-2">
-            <Bar label="Konten" value={40} amount="24’000" tone="gold" />
-            <Bar label="Säule 3a" value={70} amount="42’000" tone="gold" />
-            <Bar label="Wertschriften" value={30} amount="18’500" tone="gold" />
-            <Bar label="Pensionskasse" value={95} amount="96’000" tone="gold" />
+        <div className="rounded-xl p-3 shadow-[0_2px_12px_rgba(11,20,101,0.08)] ring-1 ring-black/5">
+          <p className="flex items-center justify-between text-[11px] font-semibold">
+            Vermögen <Plus className="h-3.5 w-3.5 text-finly-navy" />
+          </p>
+          <ul className="mt-2 space-y-1.5 text-[10.5px]">
+            {[
+              [Landmark, "Privatkonto", "CHF 18'400"],
+              [PiggyBank, "Säule 3a", "CHF 42'900"],
+              [TrendingUp, "Wertschriften", "CHF 26'000"],
+            ].map(([I, a, b]) => {
+              const C = I as typeof Cloud;
+              return (
+                <li key={a as string} className="flex items-center gap-2 rounded-lg bg-[#f4f5fb] px-2 py-1.5">
+                  <C className="h-3.5 w-3.5 text-finly-navy" />
+                  <span className="flex-1 text-black/70">{a as string}</span>
+                  <span className="font-semibold">{b as string}</span>
+                </li>
+              );
+            })}
           </ul>
-        </Box>
-        <Box title="Schulden (CHF)">
-          <ul className="space-y-2">
-            <Bar label="Leasing Auto" value={25} amount="11’200" />
+        </div>
+        <div className="rounded-xl p-3 shadow-[0_2px_12px_rgba(11,20,101,0.08)] ring-1 ring-black/5">
+          <p className="flex items-center justify-between text-[11px] font-semibold">
+            Schulden <Plus className="h-3.5 w-3.5 text-finly-navy" />
+          </p>
+          <ul className="mt-2 space-y-1.5 text-[10.5px]">
+            <li className="flex items-center gap-2 rounded-lg bg-[#f4f5fb] px-2 py-1.5">
+              <Car className="h-3.5 w-3.5 text-finly-navy" />
+              <span className="flex-1 text-black/70">Leasing Auto</span>
+              <span className="font-semibold">{"CHF 9'800"}</span>
+            </li>
           </ul>
-          <p className="mt-4 text-[10px] text-black/55">Nettovermögen</p>
-          <p className="text-xl font-bold text-black">169’300</p>
-        </Box>
+          <p className="mt-3 flex justify-between rounded-lg bg-finly-gold/20 px-2 py-1.5 text-[10.5px] font-semibold">
+            Nettovermögen <span>{"CHF 77'500"}</span>
+          </p>
+        </div>
       </div>
     ),
   },
   versicherungen: {
-    title: "Versicherungen",
+    title: "Sach- und Vermögensversicherung",
     body: (
-      <Box>
-        <table className="w-full text-left text-[10.5px]">
-          <thead>
-            <tr className="border-b border-black/10 text-black/50">
-              <th className="py-1.5 font-medium">Sparte</th>
-              <th className="py-1.5 font-medium">Anbieter</th>
-              <th className="py-1.5 font-medium">Prämie / Jahr</th>
-              <th className="py-1.5 font-medium">Beurteilung</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-black/5">
-            {[
-              ["Krankenkasse KVG", "Versicherer A", "4’944", <Pill key="a" tone="check">Prüfen</Pill>],
-              ["Zusatz VVG", "Versicherer A", "1’020", <Pill key="b" tone="ok">Passt</Pill>],
-              ["Hausrat & Haftpflicht", "Versicherer B", "386", <Pill key="c" tone="ok">Passt</Pill>],
-              ["Motorfahrzeug", "Versicherer C", "1’142", <Pill key="d" tone="check">Ausschreiben</Pill>],
-              ["Rechtsschutz", "–", "–", <Pill key="e" tone="gap">Lücke</Pill>],
-            ].map(([a, b, c, d]) => (
-              <tr key={a as string}>
-                <td className="py-2 font-medium">{a}</td>
-                <td className="py-2 text-black/60">{b}</td>
-                <td className="py-2">{c}</td>
-                <td className="py-2">{d}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="mt-2 text-[10px] text-finly-navy">Policen werden direkt aus dem Kundendossier übernommen.</p>
-      </Box>
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <IllustrationCard icon={House} label="Hausratversicherung" on row />
+        <IllustrationCard icon={Umbrella} label="Privathaftpflicht" on row />
+        <IllustrationCard icon={Scale} label="Rechtsschutzversicherung" row />
+        <IllustrationCard icon={Car} label="Autoversicherung" on row />
+      </div>
+    ),
+  },
+  gesundheit: {
+    title: "Gesundheitsvorsorge",
+    body: (
+      <div>
+        <Stepper items={[[ClipboardCheck, "Status"], [House, "Personalisierung"]]} active={0} />
+        <p className="mt-4 text-[11px] font-semibold">Bestehende Deckung</p>
+        <div className="mt-2.5 space-y-2.5 sm:w-3/4">
+          <Field label="Grundversicherung KVG" value="Hausarztmodell, Franchise CHF 2'500" />
+          <Field label="Zusatzversicherung VVG" value="Spital halbprivat, Alternativmedizin" />
+          <div className="flex items-center gap-3">
+            <Field label="seit" value="01.01.2021" className="w-28" />
+            <CalendarDays className="h-4 w-4 text-finly-gold" />
+          </div>
+          <Check label="Prüfungswunsch" on />
+        </div>
+      </div>
     ),
   },
   erwerbsausfall: {
-    title: "Erwerbsausfall",
+    title: "Einkommensabsicherung",
+    badge: "Lea Baumann",
     body: (
-      <div className="grid gap-3 sm:grid-cols-2">
-        {[
-          ["Krankheit", 58],
-          ["Unfall", 82],
-        ].map(([label, covered]) => (
-          <Box key={label as string} title={`Bei ${label}`}>
-            <div className="flex h-28 items-end gap-3 px-3">
-              <div className="flex flex-1 flex-col items-center gap-1">
-                <span className="w-full rounded-t bg-finly-navy" style={{ height: "100px" }} />
-                <span className="text-[9px] text-black/55">Bedarf</span>
-              </div>
-              <div className="flex flex-1 flex-col items-center gap-1">
-                <span className="relative w-full overflow-hidden rounded-t" style={{ height: "100px" }}>
-                  <span className="absolute inset-x-0 bottom-0 bg-finly-gold" style={{ height: `${covered}%` }} />
-                  <span
-                    className="absolute inset-x-0 top-0 bg-[repeating-linear-gradient(135deg,#f0868b_0_4px,#f8c9cb_4px_8px)]"
-                    style={{ height: `${100 - (covered as number)}%` }}
-                  />
-                </span>
-                <span className="text-[9px] text-black/55">Gedeckt</span>
-              </div>
+      <div>
+        <p className="flex items-center gap-2 rounded-lg bg-[#f1f1f4] px-2.5 py-2 text-[9.5px] text-black/70">
+          <Info className="h-3.5 w-3.5 shrink-0" /> Alle Berechnungen für eine Vollinvalidität: 80 % Lohn = Erhalt des gewohnten Lebensstandards
+        </p>
+        <div className="mt-3 grid gap-4 sm:grid-cols-[1.2fr_1fr]">
+          <div>
+            <p className="text-[11px] font-semibold">Deckungsdaten</p>
+            <div className="mt-2.5 grid grid-cols-2 gap-2">
+              <Field label="Wunschwert" value="CHF 5'800" />
+              <Field label="Wert prozentual" value="80 %" />
             </div>
-            <p className="mt-2 text-center text-[10px] font-semibold text-[#c2424a]">Lücke {100 - (covered as number)} %</p>
-          </Box>
-        ))}
-      </div>
-    ),
-  },
-  anlagen: {
-    title: "Anlagen · Anlegerprofil",
-    body: (
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Box title="Gewinn und Risiko">
-          <div className="relative mt-3 h-2 rounded-full bg-linear-to-r from-[#d5f3e3] via-finly-gold to-[#f0868b]">
-            <span className="absolute top-1/2 left-[45%] h-4 w-4 -translate-y-1/2 rounded-full border-2 border-white bg-finly-navy shadow" />
-          </div>
-          <div className="mt-1.5 flex justify-between text-[9px] text-black/50">
-            <span>Sicherheit</span>
-            <span>Ausgewogen</span>
-            <span>Rendite</span>
-          </div>
-          <p className="mt-4 text-[10.5px] text-black/60">Kenntnisse</p>
-          <div className="mt-1 flex gap-1">
-            {["Keine", "Grundlagen", "Erfahren"].map((k, i) => (
-              <span key={k} className={cn("rounded px-2 py-1 text-[10px] font-medium", i === 1 ? "bg-finly-navy text-white" : "bg-finly-lilac/50 text-finly-navy")}>
-                {k}
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-[10.5px] text-black/70">
+              Deckungsbedarf <Radio label="kurzfristig" on /> <Radio label="langfristig" />
+            </div>
+            <div className="mt-3 flex items-center gap-2 text-[10.5px] text-black/70">
+              Deckung
+              <span className="relative h-1 flex-1 rounded-full bg-black/15">
+                <span className="absolute top-1/2 left-[35%] h-3 w-3 -translate-y-1/2 rounded-full bg-finly-gold ring-2 ring-white" />
               </span>
-            ))}
+              Preis
+            </div>
           </div>
-        </Box>
-        <Box title="Präferenzen">
-          <div className="grid grid-cols-3 gap-2">
-            {[
-              [Mountain, "Schweiz", true],
-              [Globe, "Global", true],
-              [Leaf, "Nachhaltig", false],
-            ].map(([IconC, label, on]) => {
-              const I = IconC as typeof Globe;
-              return (
-                <div
-                  key={label as string}
-                  className={cn(
-                    "flex flex-col items-center gap-1.5 rounded-lg border py-3 text-[10px] font-medium",
-                    on ? "border-finly-gold bg-finly-gold" : "border-black/10",
-                  )}
-                >
-                  <I className="h-5 w-5" strokeWidth={1.5} />
-                  {label as string}
-                </div>
-              );
-            })}
+          <div>
+            <p className="text-[11px] font-semibold">Bestehende Deckung</p>
+            <Field label="Auswahl" value="Pensionskasse und UVG" className="mt-2.5" />
+            <Field label="seit" value="01.04.2019" className="mt-2.5" />
+            <div className="mt-2.5">
+              <Check label="Prüfungswunsch" on />
+            </div>
           </div>
-          <p className="mt-3 text-[10px] text-black/55">Anlagehorizont: über 10 Jahre</p>
-        </Box>
+        </div>
       </div>
     ),
   },
-  mandat: {
-    title: "Mandat",
+  kinder: {
+    title: "Kindervorsorge",
     body: (
-      <div className="grid gap-3 sm:grid-cols-[1fr_0.9fr]">
-        <Box title="Maklermandat">
-          <ul className="space-y-1.5 text-[10.5px]">
-            {["Versicherer A", "Versicherer B", "Versicherer C"].map((v, i) => (
-              <li key={v} className="flex items-center justify-between rounded-md bg-[#f4f5fb] px-2 py-1.5">
-                {v}
-                <Pill tone={i < 2 ? "ok" : "check"}>{i < 2 ? "Einwilligung" : "Offen"}</Pill>
-              </li>
-            ))}
-          </ul>
-        </Box>
-        <Box title="Unterschrift Kundin">
-          <svg viewBox="0 0 200 60" className="h-16 w-full text-finly-navy">
-            <path d="M6 42 C 24 8, 34 52, 52 30 S 80 12, 92 36 S 120 50, 132 24 S 160 18, 194 30" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-          <p className="flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
-            <Check className="h-3.5 w-3.5" /> Signiert · im Dossier abgelegt
-          </p>
-        </Box>
+      <div>
+        <div className="flex gap-1.5 text-[10px]">
+          <span className="rounded-full bg-finly-navy px-2.5 py-1 font-semibold text-white">Mia, 4</span>
+          <span className="rounded-full bg-[#f1f1f4] px-2.5 py-1 text-black/60">Noah, 1</span>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl p-3 shadow-[0_2px_12px_rgba(11,20,101,0.08)] ring-1 ring-black/5">
+            <p className="text-[11px] font-semibold">Bestehende Deckung</p>
+            <Field label="Krankenkasse" value="Grundversicherung + Zusatz" className="mt-2.5" />
+            <div className="mt-2.5">
+              <Check label="Prüfungswunsch" />
+            </div>
+          </div>
+          <div className="rounded-xl p-3 shadow-[0_2px_12px_rgba(11,20,101,0.08)] ring-1 ring-black/5">
+            <p className="text-[11px] font-semibold">Sparziel</p>
+            <Field label="Sparbetrag pro Monat" value="CHF 100" className="mt-2.5" />
+            <Field label="Ziel" value="Ausbildung ab 18" className="mt-2.5" />
+          </div>
+        </div>
       </div>
     ),
   },
-  empfehlungen: {
-    title: "Empfehlungen",
+  checkliste: {
+    title: "Checkliste",
     body: (
-      <ul className="space-y-2">
-        {[
-          ["Rechtsschutz abschliessen", "Lücke aus Schritt 6", "gap", "Hoch"],
-          ["Erwerbsausfall bei Krankheit absichern", "Lücke 42 % aus Schritt 8", "gap", "Hoch"],
-          ["Motorfahrzeug ausschreiben", "3 Offerten einholen", "check", "Mittel"],
-          ["Säule 3a aufstocken", "Steuern sparen, Ziel Ruhestand", "navy", "Mittel"],
-        ].map(([t, why, tone, prio]) => (
-          <li key={t} className="flex items-center gap-3 rounded-lg border border-black/10 px-3 py-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-finly-navy text-white">
-              <Check className="h-3 w-3" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold">{t}</span>
-              <span className="block text-[10px] text-black/50">{why}</span>
-            </span>
-            <Pill tone={tone as "gap"}>{prio}</Pill>
-          </li>
-        ))}
-        <li className="pt-1 text-[10px] font-medium text-finly-navy">→ Aufgaben werden automatisch erstellt</li>
-      </ul>
-    ),
-  },
-  abschluss: {
-    title: "Abschluss",
-    body: (
-      <div className="grid gap-3 sm:grid-cols-[1.1fr_0.9fr]">
-        <Box title="Zusammenfassung">
-          <ul className="space-y-1.5 text-[10.5px]">
-            {["14 Schritte erfasst", "4 Empfehlungen", "Mandat signiert", "3 Aufgaben erstellt"].map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <Check className="h-3.5 w-3.5 text-emerald-600" /> {t}
-              </li>
-            ))}
-          </ul>
-        </Box>
-        <Box title="Nächste Schritte">
-          <ul className="space-y-1.5 text-[10.5px]">
-            <li className="flex items-center gap-2 rounded-md bg-[#f4f5fb] px-2 py-1.5">
-              <FileText className="h-3.5 w-3.5 text-finly-navy" /> Bericht als PDF ablegen
+      <div className="pt-2 sm:px-4">
+        <p className="text-[11px] font-semibold text-[#c98a1b]">ToDo-Liste:</p>
+        <ul className="mt-2 space-y-1.5 text-[10.5px]">
+          {[
+            ["Offerte Erwerbsausfall einholen", true],
+            ["Säule 3a: Einzahlung bis Ende Jahr", false],
+            ["Zahnversicherung für Mia prüfen", false],
+          ].map(([t, done]) => (
+            <li key={t as string} className="flex items-center gap-2 rounded-lg bg-[#f4f5fb] px-2.5 py-1.5">
+              <span className={cn("h-3 w-3 rounded-[3px] border", done ? "border-finly-navy bg-finly-navy" : "border-black/30")} />
+              <span className={cn("flex-1", done && "text-black/40 line-through")}>{t as string}</span>
             </li>
-            <li className="flex items-center gap-2 rounded-md bg-[#f4f5fb] px-2 py-1.5">
-              <Mail className="h-3.5 w-3.5 text-finly-navy" /> Zusammenfassung an Kundin
-            </li>
-          </ul>
-          <p className="mt-3 rounded-md bg-finly-gold/20 p-2 text-center text-[11px] font-semibold text-black">Analyse abgeschlossen</p>
-        </Box>
+          ))}
+        </ul>
+        <p className="mt-3 rounded-lg border border-finly-gold py-1.5 text-center text-[10.5px]">Aufgabe hinzufügen</p>
+        <p className="mt-2 text-[9.5px] text-black/45">Die Punkte landen als Aufgaben im Kundendossier.</p>
       </div>
     ),
   },
@@ -537,7 +416,7 @@ const panels: Record<StepKey, { title: string; body: ReactNode }> = {
 export function AnalysisExplorer({ start = "versicherungen", id = "as" }: { start?: StepKey; id?: string }) {
   return (
     <div className="fl-explorer">
-      {screens.map((s) => (
+      {screens.map((s, i) => (
         <input
           key={s.key}
           type="radio"
@@ -546,13 +425,13 @@ export function AnalysisExplorer({ start = "versicherungen", id = "as" }: { star
           defaultChecked={s.key === start}
           className="sr-only"
           data-step={s.key}
-          aria-label={`Vorschau Schritt ${s.index + 1}: ${analysisSteps[s.index]}`}
+          aria-label={`Vorschau Schritt ${i + 1}: ${analysisSteps[i]}`}
         />
       ))}
       <div aria-hidden="true">
-        {screens.map((s) => (
+        {screens.map((s, i) => (
           <div key={s.key} data-panel={s.key}>
-            <Window index={s.index} title={panels[s.key].title}>
+            <Window index={i} title={panels[s.key].title} badge={panels[s.key].badge}>
               {panels[s.key].body}
             </Window>
           </div>
@@ -560,27 +439,17 @@ export function AnalysisExplorer({ start = "versicherungen", id = "as" }: { star
       </div>
       <p className="mt-4 mb-2 text-xs font-medium text-brand-ink/50">Klick auf einen Schritt für eine andere Vorschau:</p>
       <ol className="flex flex-wrap gap-1.5">
-        {analysisSteps.map((step, i) => {
-          const key = keyForIndex.get(i);
-          const label = `${i + 1}. ${step}`;
-          return (
-            <li key={step}>
-              {key ? (
-                <label
-                  htmlFor={`${id}-${key}`}
-                  data-chip={key}
-                  className="block cursor-pointer rounded-full bg-finly-navy px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-finly-navy/80"
-                >
-                  {label}
-                </label>
-              ) : (
-                <span className="block rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-finly-navy/45 ring-1 ring-finly-navy/15">
-                  {label}
-                </span>
-              )}
-            </li>
-          );
-        })}
+        {screens.map((s, i) => (
+          <li key={s.key}>
+            <label
+              htmlFor={`${id}-${s.key}`}
+              data-chip={s.key}
+              className="block cursor-pointer rounded-full bg-finly-navy px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-finly-navy/80"
+            >
+              {i + 1}. {analysisSteps[i]}
+            </label>
+          </li>
+        ))}
       </ol>
     </div>
   );

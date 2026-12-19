@@ -269,11 +269,7 @@ body {
 .fl-explorer:has([data-step="gesundheit"]:checked) [data-panel="gesundheit"],
 .fl-explorer:has([data-step="erwerbsausfall"]:checked) [data-panel="erwerbsausfall"],
 .fl-explorer:has([data-step="kinder"]:checked) [data-panel="kinder"],
-.fl-explorer:has([data-step="anlagen"]:checked) [data-panel="anlagen"],
-.fl-explorer:has([data-step="mandat"]:checked) [data-panel="mandat"],
-.fl-explorer:has([data-step="checkliste"]:checked) [data-panel="checkliste"],
-.fl-explorer:has([data-step="empfehlungen"]:checked) [data-panel="empfehlungen"],
-.fl-explorer:has([data-step="abschluss"]:checked) [data-panel="abschluss"] {
+.fl-explorer:has([data-step="checkliste"]:checked) [data-panel="checkliste"] {
   display: block;
 }
 .fl-explorer:has([data-step="erwartungen"]:checked) [data-chip="erwartungen"],
@@ -285,11 +281,7 @@ body {
 .fl-explorer:has([data-step="gesundheit"]:checked) [data-chip="gesundheit"],
 .fl-explorer:has([data-step="erwerbsausfall"]:checked) [data-chip="erwerbsausfall"],
 .fl-explorer:has([data-step="kinder"]:checked) [data-chip="kinder"],
-.fl-explorer:has([data-step="anlagen"]:checked) [data-chip="anlagen"],
-.fl-explorer:has([data-step="mandat"]:checked) [data-chip="mandat"],
-.fl-explorer:has([data-step="checkliste"]:checked) [data-chip="checkliste"],
-.fl-explorer:has([data-step="empfehlungen"]:checked) [data-chip="empfehlungen"],
-.fl-explorer:has([data-step="abschluss"]:checked) [data-chip="abschluss"] {
+.fl-explorer:has([data-step="checkliste"]:checked) [data-chip="checkliste"] {
   background: var(--color-finly-gold);
   color: #000;
 }
@@ -302,11 +294,7 @@ body {
 .fl-explorer:has([data-step="gesundheit"]:focus-visible) [data-chip="gesundheit"],
 .fl-explorer:has([data-step="erwerbsausfall"]:focus-visible) [data-chip="erwerbsausfall"],
 .fl-explorer:has([data-step="kinder"]:focus-visible) [data-chip="kinder"],
-.fl-explorer:has([data-step="anlagen"]:focus-visible) [data-chip="anlagen"],
-.fl-explorer:has([data-step="mandat"]:focus-visible) [data-chip="mandat"],
-.fl-explorer:has([data-step="checkliste"]:focus-visible) [data-chip="checkliste"],
-.fl-explorer:has([data-step="empfehlungen"]:focus-visible) [data-chip="empfehlungen"],
-.fl-explorer:has([data-step="abschluss"]:focus-visible) [data-chip="abschluss"] {
+.fl-explorer:has([data-step="checkliste"]:focus-visible) [data-chip="checkliste"] {
   outline: 2px solid var(--color-brand-purple);
   outline-offset: 2px;
 }
@@ -315,6 +303,7 @@ body {
 .fl-ai [data-scene-panel] {
   display: none;
 }
+.fl-ai:has([data-scene="aufgabe"]:checked) [data-scene-panel="aufgabe"],
 .fl-ai:has([data-scene="antrag"]:checked) [data-scene-panel="antrag"],
 .fl-ai:has([data-scene="abo"]:checked) [data-scene-panel="abo"],
 .fl-ai:has([data-scene="mail"]:checked) [data-scene-panel="mail"],
@@ -322,6 +311,7 @@ body {
 .fl-ai:has([data-scene="unterlagen"]:checked) [data-scene-panel="unterlagen"] {
   display: block;
 }
+.fl-ai:has([data-scene="aufgabe"]:checked) [data-scene-chip="aufgabe"],
 .fl-ai:has([data-scene="antrag"]:checked) [data-scene-chip="antrag"],
 .fl-ai:has([data-scene="abo"]:checked) [data-scene-chip="abo"],
 .fl-ai:has([data-scene="mail"]:checked) [data-scene-chip="mail"],
@@ -330,6 +320,7 @@ body {
   background: var(--color-brand-gold);
   color: var(--color-brand-ink);
 }
+.fl-ai:has([data-scene="aufgabe"]:checked) [data-scene-chip="aufgabe"] :is(p, [data-hint]),
 .fl-ai:has([data-scene="antrag"]:checked) [data-scene-chip="antrag"] :is(p, [data-hint]),
 .fl-ai:has([data-scene="abo"]:checked) [data-scene-chip="abo"] :is(p, [data-hint]),
 .fl-ai:has([data-scene="mail"]:checked) [data-scene-chip="mail"] :is(p, [data-hint]),
@@ -337,6 +328,7 @@ body {
 .fl-ai:has([data-scene="unterlagen"]:checked) [data-scene-chip="unterlagen"] :is(p, [data-hint]) {
   color: color-mix(in srgb, var(--color-brand-ink) 75%, transparent);
 }
+.fl-ai:has([data-scene="aufgabe"]:focus-visible) [data-scene-chip="aufgabe"],
 .fl-ai:has([data-scene="antrag"]:focus-visible) [data-scene-chip="antrag"],
 .fl-ai:has([data-scene="abo"]:focus-visible) [data-scene-chip="abo"],
 .fl-ai:has([data-scene="mail"]:focus-visible) [data-scene-chip="mail"],
@@ -471,9 +463,30 @@ body {
   0%, 88% { opacity: 1; }
   90%, 100% { opacity: 0; }
 }
+/* fl-peek: a popup that opens mid-recording (e.g. an invoice preview) and closes again. */
+.fl-demo .fl-peek {
+  animation: fl-peek 14s ease-out infinite both;
+}
+@keyframes fl-peek {
+  0%, 50% { opacity: 0; transform: scale(0.94); visibility: hidden; }
+  53%, 70% { opacity: 1; transform: none; visibility: visible; }
+  73%, 100% { opacity: 0; transform: none; visibility: hidden; }
+}
+/* fl-click: a second cursor that clicks something before the peek opens. */
+.fl-demo .fl-click {
+  animation: fl-click 14s ease-in-out infinite both;
+}
+@keyframes fl-click {
+  0%, 42% { opacity: 0; transform: translate(-50px, 30px); }
+  45% { opacity: 1; transform: translate(-50px, 30px); }
+  49% { opacity: 1; transform: translate(0, 0); }
+  50% { opacity: 1; transform: translate(0, 0) scale(0.85); }
+  52% { opacity: 1; transform: none; }
+  54%, 100% { opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .fl-demo [class*="fl-s"] { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .fl-demo [class*="fl-h"], .fl-demo .fl-cursor { animation: none !important; opacity: 0 !important; }
+  .fl-demo [class*="fl-h"], .fl-demo .fl-cursor, .fl-demo .fl-click, .fl-demo .fl-peek { animation: none !important; opacity: 0 !important; visibility: hidden; }
   .fl-loopbar { animation: none !important; }
 }
 @keyframes fl-pulse {

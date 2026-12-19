@@ -29,13 +29,13 @@ export const features: Feature[] = [
     icon: "ClipboardList",
     group: "Beraten",
     title: "Bedarfsanalyse",
-    short: "Ein geführtes Gespräch in 14 Schritten. Was ihr erfasst, landet direkt im Kundendossier.",
+    short: "Ein geführtes Gespräch in 10 Schritten. Was ihr erfasst, landet direkt im Kundendossier.",
     intro:
-      "Die Bedarfsanalyse führt dich und deine Kundin durch das ganze Gespräch: von den Erwartungen über Budget, Vorsorge und Versicherungen bis zum Mandat und zur Empfehlung. Über 100 Datenpunkte, ohne Papier und ohne doppelte Eingabe.",
+      "Die Bedarfsanalyse führt dich und deine Kundin durch das ganze Gespräch: von den Erwartungen über Budget, Vorsorge und Versicherungen bis zur Checkliste mit den nächsten Schritten. Über 100 Datenpunkte, ohne Papier und ohne doppelte Eingabe.",
     view: "expectations",
     explorer: true,
     points: [
-      { title: "14 klare Schritte", text: "Erwartungen, Personalien, Ziele, Budget, Vermögen, Versicherungen, Gesundheit, Erwerbsausfall, Kindervorsorge, Anlagen, Mandat, Checkliste, Empfehlungen und Abschluss." },
+      { title: "10 klare Schritte", text: "Erwartungen, Personalien, Ziele und Wünsche, Budget, Vermögen und Schulden, Versicherungen, Gesundheitsvorsorge, Erwerbsausfall, Kindervorsorge und Checkliste." },
       { title: "Bilder statt Fachsprache", text: "Die Kundin wählt ihre Erwartungen auf Karten aus. Das öffnet das Gespräch und zeigt sofort, worum es ihr geht." },
       { title: "Anlegerprofil inklusive", text: "Risikobereitschaft, Kenntnisse und Präferenzen wie Schweiz, global oder nachhaltig werden im gleichen Ablauf erfasst." },
       { title: "Lücken sichtbar machen", text: "Budget und Erwerbsausfall erscheinen als Grafik. So versteht die Kundin, wo Handlungsbedarf besteht." },
@@ -152,8 +152,7 @@ export const features: Feature[] = [
     icon: "Share2",
     group: "Beraten",
     title: "Peerly: Empfehlungen",
-    // TODO(Fynn): Ist Peerly für Lizenznehmer heute verfügbar und in der Lizenz enthalten?
-    status: "TODO: Verfügbarkeit bestätigen",
+    // Fynn 19.12.2026: Peerly ist für Lizenznehmer verfügbar.
     short: "Persönliche Empfehlungslinks mit Erklärvideos. Kunden empfehlen dich mit einem Klick weiter.",
     intro:
       "Zufriedene Kunden empfehlen gern weiter, wenn es einfach ist. Mit Peerly bekommt jede Kundin ihren persönlichen Link. Wer ihn öffnet, sieht kurze Erklärvideos zu deiner Beratung. Finpath nutzt Peerly selbst.",
@@ -162,7 +161,6 @@ export const features: Feature[] = [
       { title: "Persönlicher Link", text: "Jede Kundin hat ihren eigenen Empfehlungslink." },
       { title: "Kurze Erklärvideos", text: "Wer den Link öffnet, versteht in wenigen Minuten, wie du berätst." },
       { title: "Kein Aufwand für die Kundin", text: "Weiterempfehlen mit einem Klick." },
-      // TODO(Fynn): weitere Peerly-Funktionen ergänzen, die heute verfügbar sind.
     ],
     example: {
       title: "Beispiel: Empfehlung nach dem Abschluss",
@@ -187,12 +185,13 @@ export const features: Feature[] = [
       { title: "Digital unterschreiben", text: "Ohne Ausdruck, Scan und Nachfassen." },
       { title: "Mandatsprivilegien", text: "Einwilligungen pro Versicherer strukturiert und nachvollziehbar." },
       { title: "Sofort im Dossier", text: "Das signierte PDF ist für dich und dein Team abrufbar." },
+      { title: "Auch auf dem Handy", text: "Der ganze Ablauf funktioniert auf dem Handy, mit Zoom in der PDF-Vorschau. Der Link kommt per SMS und zusätzlich per Mail." },
     ],
     example: {
       title: "Beispiel: Abschluss der Erstberatung",
       steps: [
-        "Im Schritt «Mandat» wählt die Kundin die Versicherer aus.",
-        "Sie unterschreibt auf dem Tablet.",
+        "Nach der Analyse wählt die Kundin die Versicherer aus.",
+        "Sie unterschreibt auf dem Tablet oder auf ihrem Handy.",
         "Finly legt das Mandat ab und erstellt die Aufgabe für die Ausschreibung.",
       ],
     },
@@ -355,6 +354,8 @@ export const features: Feature[] = [
       { title: "Erwartete Abrechnungen", text: "Pro Police siehst du die letzte und die nächste erwartete Abrechnung." },
       { title: "Pool und Beteiligungen", text: "Rechnungen mit Aufteilung auf Beteiligte, Pool und Rückstellungen." },
       { title: "Einnahmen pro Monat", text: "Wie sich dein Geschäft entwickelt, auf einen Blick." },
+      { title: "Courtagenrechnungen aus Police und Antrag", text: "Die Rechnung entsteht direkt aus der Police oder dem Antrag." },
+      { title: "Zahlungsreporting", text: "Fällig, eingegangen und offen. Zahlungseingang, Durchlaufzeit, Stornoanteile und Cashflow nach pünktlich, verspätet und früh." },
     ],
     example: {
       title: "Beispiel: Honorarberatung",

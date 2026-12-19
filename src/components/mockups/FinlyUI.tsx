@@ -181,7 +181,7 @@ const expectations = [
 
 export const analysisSteps = [
   "Erwartungen", "Personalien", "Ziele & Wünsche", "Budget", "Vermögen & Schulden", "Versicherungen", "Gesundheitsvorsorge",
-  "Erwerbsausfall", "Kindervorsorge", "Anlagen", "Mandat", "Checkliste", "Empfehlungen", "Abschluss",
+  "Erwerbsausfall", "Kindervorsorge", "Checkliste",
 ];
 
 /** First step of the analysis: the client picks what matters to them. */
@@ -201,7 +201,7 @@ export function ExpectationsView() {
               {step}
             </li>
           ))}
-          <li className="pl-4 text-[11px] text-finly-navy/40">+ 5 weitere Schritte</li>
+          <li className="pl-4 text-[11px] text-finly-navy/40">+ 1 weiterer Schritt</li>
         </ol>
         <div className="min-w-0 flex-1 bg-white p-4 sm:p-5">
           <p className="text-lg font-semibold text-black">Erwartungen</p>

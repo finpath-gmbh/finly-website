@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import {
-  AudioLines, Bot, Check, FileText, Mail, MousePointer2, Paperclip, Receipt, SquarePen, Sparkles,
+  AudioLines, Bot, Check, FileText, Mail, MessageCircle, MousePointer2, Paperclip, QrCode, Receipt, SquarePen, Sparkles,
 } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
@@ -14,7 +14,7 @@ import { FinlySideNav } from "./FinlyUI";
  * Sample data only. With reduced motion the final state is shown without animation.
  */
 
-export type SceneKey = "antrag" | "abo" | "mail" | "sprache" | "unterlagen";
+export type SceneKey = "aufgabe" | "antrag" | "abo" | "mail" | "sprache" | "unterlagen";
 
 function Row({ label, value, step }: { label: string; value: string; step: number }) {
   return (
@@ -63,6 +63,47 @@ function Approve({ label = "Freigeben", done = "Freigegeben" }: { label?: string
   );
 }
 
+/** A to-do line that Claude strikes through at step `step`. */
+function Todo({ text, step }: { text: string; step: number }) {
+  return (
+    <li className="relative h-4">
+      <span className={cn("absolute inset-0 truncate", `fl-h${step}`)}>• {text}</span>
+      <span className={cn("absolute inset-0 truncate text-black/40 line-through", `fl-s${step}`)}>• {text}</span>
+    </li>
+  );
+}
+
+/** Task type tags as in Finly: a coloured pill per type. */
+function TypeTag({ tone, children, className }: { tone: "green" | "yellow"; children: ReactNode; className?: string }) {
+  return (
+    <span
+      className={cn(
+        "rounded-full px-2 py-0.5 text-[8.5px] font-semibold tracking-wide uppercase",
+        tone === "green" ? "bg-[#16a34a] text-white" : "bg-[#facc15] text-black",
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** Channel badge for connected inboxes. */
+function Channel({ kind, className }: { kind: "whatsapp" | "mail"; className?: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[8.5px] font-semibold",
+        kind === "whatsapp" ? "bg-[#dcf8c6] text-[#128c4a]" : "bg-finly-lilac text-finly-navy",
+        className,
+      )}
+    >
+      {kind === "whatsapp" ? <MessageCircle className="h-2.5 w-2.5" /> : <Mail className="h-2.5 w-2.5" />}
+      {kind === "whatsapp" ? "WhatsApp" : "Mail"}
+    </span>
+  );
+}
+
 /** Claude docked as a side panel inside Finly: request, typing, answer, final note. */
 function ClaudePanel({ request, attachment, answer, done }: { request: string; attachment?: string; answer: string; done: string }) {
   return (
@@ -92,6 +133,55 @@ function ClaudePanel({ request, attachment, answer, done }: { request: string; a
 }
 
 const scenes: Record<SceneKey, { nav: string; path: string; claude: Parameters<typeof ClaudePanel>[0]; main: ReactNode }> = {
+  aufgabe: {
+    nav: "aufgaben",
+    path: "app.finpath.ch/aufgaben?viewMode=table",
+    claude: {
+      request: "Aufgabe «Nachbearbeitung Familie Steiner» an Claude übergeben.",
+      answer: "Ich arbeite die Punkte ab und schreibe den Stand in die Aktivität.",
+      done: "Erledigt bis auf eine Mail. Sie liegt als Entwurf bereit. Die Aufgabe steht auf «Claude Freigabe».",
+    },
+    main: (
+      <>
+        <p className="text-[9.5px] text-black/45">Familie Steiner / Aufgaben / Nachbearbeitung</p>
+        <p className="mt-1 text-[13px] font-semibold">Nachbearbeitung Beratung</p>
+        <div className="mt-2 grid grid-cols-[88px_1fr] items-center gap-y-1.5 text-[10px]">
+          <span className="text-black/50">Verantwortlich</span>
+          <span className="relative h-4">
+            <span className="fl-h1 absolute inset-0">Lena Meier</span>
+            <span className="fl-s1 absolute inset-0 flex items-center gap-1 font-semibold text-brand-purple">
+              <Bot className="h-3 w-3" /> Claude
+            </span>
+          </span>
+          <span className="text-black/50">Aufgabentypen</span>
+          <span className="relative flex h-4 items-center gap-1">
+            <TypeTag tone="green">Nachbearbeitung</TypeTag>
+            <span className="relative h-4 w-24">
+              <TypeTag tone="yellow" className="fl-s6 absolute top-0 left-0">Claude Freigabe</TypeTag>
+            </span>
+          </span>
+        </div>
+        <div className="mt-2 rounded-lg border border-black/10 p-2.5 text-[10px]">
+          <p className="font-semibold">Beschreibung</p>
+          <ul className="mt-1 space-y-0.5 text-black/75">
+            <Todo text="Beratungsprotokoll im Dossier ablegen" step={3} />
+            <Todo text="Antrag Säule 3a erfassen und Aufgabe Innendienst" step={4} />
+            <Todo text="Potenzial in der Aufgabe «Vorsorge» prüfen" step={5} />
+            <li className="truncate">• Mail an Versicherer wegen Kündigung</li>
+          </ul>
+        </div>
+        <div className="fl-s7 mt-2 rounded-lg bg-[#e8f7ec] p-2.5 text-[9.5px] leading-relaxed">
+          <p className="flex items-center gap-1.5 font-semibold text-brand-purple">
+            <Bot className="h-3 w-3" /> Claude · Aktivität
+          </p>
+          <p className="mt-1"><b>Erledigt:</b> Protokoll abgelegt, Antrag erfasst, Aufgabe für den Innendienst erstellt.</p>
+          <p><b>Offen:</b> Mail an Versicherer liegt als Entwurf bereit.</p>
+          <p><b>Nächster Schritt:</b> Du gibst die Mail frei.</p>
+        </div>
+        <Approve />
+      </>
+    ),
+  },
   antrag: {
     nav: "verwaltung",
     path: "app.finpath.ch/verwaltung/antraege",
@@ -142,14 +232,30 @@ const scenes: Record<SceneKey, { nav: string; path: string; claude: Parameters<t
           <Row label="Zahlung" value="Monatlich" step={4} />
           <Row label="Betrag" value="laut Preisliste" step={4} />
         </div>
-        <div className="fl-s5 mt-2 flex items-center justify-between rounded-lg border border-black/10 px-2.5 py-1.5 text-[10px]">
+        <div className="fl-s5 relative mt-2 flex items-center justify-between rounded-lg border border-black/10 px-2.5 py-1.5 text-[10px]">
           <span className="flex items-center gap-1.5 font-medium">
             <Receipt className="h-3.5 w-3.5 text-finly-navy" /> QR-Rechnung Januar
           </span>
           <span className="rounded bg-[#e7e7ea] px-1.5 py-0.5 text-[9px] font-semibold text-[#55566a] uppercase">Entwurf</span>
+          <MousePointer2 className="fl-click absolute top-2 left-24 h-5 w-5 fill-white text-black" />
         </div>
         <TaskCard title="AM: Abo / Finpath" note="Protokoll von Claude · Abo angelegt" />
         <Approve label="Rechnung freigeben" />
+        <div className="fl-peek absolute inset-3 z-10 rounded-xl bg-white p-3 text-[9.5px] shadow-[0_10px_40px_rgba(11,20,101,0.25)] ring-1 ring-black/10">
+          <p className="flex items-center justify-between text-[11px] font-semibold">
+            Rechnungsvorschau <span className="text-black/40">Entwurf</span>
+          </p>
+          <div className="mt-2 grid grid-cols-2 gap-2 text-black/70">
+            <p><span className="block text-black/40">Von</span>Dein Büro</p>
+            <p><span className="block text-black/40">An</span>Familie Keller</p>
+            <p><span className="block text-black/40">Leistung</span>Beratungsabo Familie, Januar</p>
+            <p><span className="block text-black/40">Betrag</span>laut Preisliste</p>
+          </div>
+          <div className="mt-2 flex items-center gap-2 border-t border-dashed border-black/20 pt-2">
+            <QrCode className="h-9 w-9 text-black" strokeWidth={1.4} />
+            <p className="text-black/55">Zahlteil mit QR-Code. Wird erst nach deiner Freigabe versendet.</p>
+          </div>
+        </div>
       </>
     ),
   },
@@ -170,7 +276,7 @@ const scenes: Record<SceneKey, { nav: string; path: string; claude: Parameters<t
         </div>
         <div className="fl-s3 mt-2 rounded-lg bg-[#f4f5fb] p-2.5 text-[10px]">
           <p className="flex items-center gap-1.5 font-semibold">
-            <Mail className="h-3.5 w-3.5 text-finly-navy" /> Eingang: Frage zur Franchise
+            <Mail className="h-3.5 w-3.5 text-finly-navy" /> Eingang: Frage zur Franchise <Channel kind="mail" className="ml-auto" />
           </p>
           <p className="mt-1 text-black/55">«Lohnt sich eine höhere Franchise für mich?»</p>
         </div>
@@ -186,36 +292,46 @@ const scenes: Record<SceneKey, { nav: string; path: string; claude: Parameters<t
   },
   sprache: {
     nav: "beratungen",
-    path: "app.finpath.ch/beratungen",
+    path: "app.finpath.ch/kunden/sandra-frei",
     claude: {
-      attachment: "Sprachnachricht · 1:42",
-      request: "Transkript liegt lokal vor. Bitte als Gesprächsnotiz ablegen.",
-      answer: "Ich fasse das Gespräch zusammen und lege die nächsten Schritte als Aufgaben an.",
-      done: "Notiz und zwei Aufgaben sind erstellt. Bitte kurz prüfen.",
+      attachment: "WhatsApp · Sprachnachricht 1:42",
+      request: "Neue Sprachnachricht von Sandra Frei. Bitte ablegen und Antwort vorbereiten.",
+      answer: "Transkript ist lokal erstellt. Ich lege die Notiz an, erstelle die Aufgabe und schreibe die Antwort.",
+      done: "Antwort als WhatsApp-Entwurf bereit. Gesendet wird erst nach deiner Freigabe.",
     },
     main: (
       <>
-        <div className="flex items-center justify-between">
-          <p className="text-[13px] font-semibold">Beratung · Sandra Frei</p>
-          <Status from="Geplant" to="Protokolliert" />
-        </div>
-        <div className="mt-2 flex items-center gap-2 rounded-lg bg-[#f4f5fb] px-2.5 py-2 text-[10px]">
-          <AudioLines className="h-4 w-4 text-finly-navy" />
-          <span className="flex h-3 flex-1 items-end gap-0.5">
-            {[40, 70, 30, 90, 55, 80, 35, 65, 45, 85, 50, 30, 75, 60, 40, 90, 55, 35].map((h, i) => (
-              <span key={i} className="flex-1 rounded-sm bg-finly-navy/60" style={{ height: `${h}%` }} />
-            ))}
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold">Sandra Frei · Nachrichten</p>
+          <span className="flex gap-1">
+            <Channel kind="whatsapp" />
+            <Channel kind="mail" />
           </span>
-          <span className="text-black/50">lokal transkribiert</span>
+        </div>
+        <div className="mt-2 rounded-lg bg-[#efeae2] p-2 text-[10px]">
+          <div className="fl-s1 flex max-w-[85%] items-center gap-2 rounded-lg rounded-tl-none bg-white px-2 py-1.5 shadow-sm">
+            <AudioLines className="h-4 w-4 shrink-0 text-[#128c4a]" />
+            <span className="flex h-3 flex-1 items-end gap-0.5">
+              {[40, 70, 30, 90, 55, 80, 35, 65, 45, 85, 50, 30, 75, 60].map((h, i) => (
+                <span key={i} className="flex-1 rounded-sm bg-[#128c4a]/60" style={{ height: `${h}%` }} />
+              ))}
+            </span>
+            <span className="text-black/45">1:42</span>
+          </div>
+          <p className="fl-s2 mt-1.5 flex max-w-[85%] items-center gap-1.5 rounded-lg rounded-tl-none bg-white px-2 py-1.5 shadow-sm">
+            <Mail className="h-3 w-3 text-finly-navy" /> Per Mail: PK-Ausweis.pdf
+          </p>
+          <p className="fl-s6 mt-1.5 ml-auto max-w-[85%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-2 py-1.5 shadow-sm">
+            Hallo Sandra, danke für deine Nachricht und den Ausweis. Ich schicke dir die Offerte für die Säule 3a bis Freitag. <span className="text-black/40">Entwurf</span>
+          </p>
         </div>
         <div className="mt-2 rounded-lg border border-black/10 p-2.5 text-[10px] leading-relaxed">
-          <p className="fl-s3 font-semibold">Gesprächsnotiz</p>
+          <p className="fl-s3 font-semibold">Notiz aus der Sprachnachricht · lokal transkribiert</p>
           <p className="fl-s4 mt-1 text-black/70">• Wünscht Offerte für Säule 3a</p>
-          <p className="fl-s4 text-black/70">• Pensionskassenausweis folgt per Mail</p>
-          <p className="fl-s5 text-black/70">• Nächster Termin im Februar</p>
+          <p className="fl-s4 text-black/70">• PK-Ausweis per Mail erhalten, im Dossier abgelegt</p>
         </div>
         <TaskCard title="Offerte Säule 3a · Sandra Frei" note="Von Claude erstellt · Berater" />
-        <Approve />
+        <Approve label="Per WhatsApp senden" done="Gesendet" />
       </>
     ),
   },
@@ -294,7 +410,7 @@ export function AiDemo({ id = "ai", only, className }: { id?: string; only?: Sce
               </div>
               <div className="flex flex-col sm:flex-row">
                 <FinlySideNav active={scene.nav} compact />
-                <div className="min-w-0 flex-1 bg-white p-4 text-black">{scene.main}</div>
+                <div className="relative min-w-0 flex-1 bg-white p-4 text-black">{scene.main}</div>
                 <ClaudePanel {...scene.claude} />
               </div>
             </div>

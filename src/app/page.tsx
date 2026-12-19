@@ -76,7 +76,7 @@ export default function HomePage() {
 
       {/* Analysis */}
       <section id="analyse" className="fp-slant scroll-mt-16 bg-brand-mist">
-        <div className="container-fp grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="container-fp grid items-center gap-14 [&>*]:min-w-0 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <SectionHead eyebrow={analysis.eyebrow} title={analysis.title} text={analysis.text} />
             <ul className="mt-8 space-y-5">

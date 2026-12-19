@@ -22,6 +22,12 @@ export const roadmap = {
     { title: "Courtagenmanagement", text: "Courtagen pro Police und pro Berater aufgeteilt, mit allen Beteiligten." },
     { title: "Aufgaben, Kanban und Vorlagen", text: "Fristen werden zu Aufgaben, Boards für Teams, eigene PDF-Vorlagen." },
     { title: "Honorare per QR-Rechnung", text: "Beratungshonorare direkt aus Finly abrechnen." },
+    { title: "Globale Suche", text: "Ein Suchfeld für Kunden, Leads, Policen, Anträge, Rechnungen, Aufgaben und Dokumente. Jede Person sieht nur, was sie sehen darf." },
+    { title: "Pages und Sammlungen", text: "Eigene Wissensdatenbank mit Editor, Tabellen, Bildern und Dateien." },
+    { title: "Rechnungen und Zahlungsreporting", text: "Courtagenrechnungen aus Police und Antrag, Zahlungseingang, Durchlaufzeit, Stornoanteile und Cashflow." },
+    { title: "Unterschreiben auf dem Handy", text: "Analyse und Mandat bequem auf dem Handy unterschreiben, Link per SMS und Mail." },
+    { title: "Leads nach Quelle", text: "Leads nach Quelle, Kampagne oder empfehlendem Kontakt filtern, als Ansicht speicherbar." },
+    { title: "Peerly", text: "Persönliche Empfehlungslinks mit Erklärvideos." },
   ],
   /** In testing with Finpath, shown as «Beta» (decision Fynn 19.12.2026). */
   beta: [
@@ -41,7 +47,6 @@ export const roadmap = {
     "Kommentare mit Absender (Gesellschaft oder Kunde)",
     "Ersatzprodukte schliessen Ablaufaufgaben automatisch",
     "Aufgabenvorlagen und automatische Titel bei Anträgen",
-    "Mehrere Potenziale pro Aufgabe",
     "Aufgaben miteinander verknüpfen",
     "Ablaufende Policen direkt an den zuständigen Berater",
     "Ordnerstruktur mit Unterordnern und Tabellenansicht",
@@ -94,10 +99,11 @@ export const ai = {
   text: "Bei Finpath erledigt der KI-Assistent Claude einen grossen Teil der Routinearbeit rund um Finly. Der Mensch entscheidet, Claude bereitet vor.",
   flow: ["Auftrag", "Claude bereitet vor", "Du prüfst und gibst frei", "Abgelegt in Finly"],
   examples: [
+    { icon: "ListChecks", key: "aufgabe", title: "Aufgaben an Claude geben", text: "Du gibst eine Aufgabe in Finly an Claude. Claude arbeitet die Punkte ab, schreibt den Stand in die Aktivität und setzt sie auf «Claude Freigabe»." },
     { icon: "FileSignature", key: "antrag", title: "Anträge erfassen", text: "Unterschriebener Antrag rein, Claude legt ihn in Finly ab, ergänzt die Daten und erstellt die Aufgabe für den Innendienst." },
     { icon: "Receipt", key: "abo", title: "Abos und Rechnungen", text: "Neue Kundenabos werden angelegt und in der Finly-Aufgabe protokolliert." },
-    { icon: "Mail", key: "mail", title: "Mails und Nachrichten", text: "Antworten werden als Entwurf vorbereitet. Gesendet wird nur vom Menschen." },
-    { icon: "Mic", key: "sprache", title: "Sprachnachrichten", text: "Werden lokal auf dem eigenen Computer in Text umgewandelt, ohne Cloud." },
+    { icon: "Mail", key: "mail", title: "Mails und Nachrichten", text: "Antworten werden als Entwurf vorbereitet. Gesendet wird erst nach deiner Freigabe." },
+    { icon: "Mic", key: "sprache", title: "Sprachnachrichten", text: "Kommen per WhatsApp oder Mail rein, werden lokal auf dem eigenen Computer in Text umgewandelt und als Notiz abgelegt. Die Antwort geht nach deiner Freigabe auf dem gleichen Weg zurück." },
     { icon: "FileText", key: "unterlagen", title: "Unterlagen und Website", text: "Factsheets, Präsentationen und Änderungen an der Website entstehen im Gespräch mit Claude." },
   ],
   privacy: {
