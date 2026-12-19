@@ -28,7 +28,7 @@ export default function PricingPage() {
           </Reveal>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2">
             {s.items.map((item, i) => (
-              <li key={item.title}>
+              <li key={item.title} className={s.items.length % 2 === 1 && i === s.items.length - 1 ? "sm:col-span-2" : undefined}>
                 <Reveal delay={(i % 2) * 0.06} className="h-full">
                   <div className="card-s h-full p-6">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold-soft text-brand-purple">

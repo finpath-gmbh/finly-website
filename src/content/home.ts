@@ -187,7 +187,7 @@ export const pricing = {
   text: "Starte gratis und für immer. Wenn dein Büro wächst, wählst du die Lizenz mit der Unterstützung, die du brauchst. Advisely ist immer dabei.",
   // Lizenzmodell Fynn 19.12.2026: pro Berater, 10 % Rabatt bei jährlicher Zahlung, Mengenrabatt für mehrere Lizenzen.
   note: "Alle Preise in CHF pro Berater und Monat, exkl. MWST. Gratis-Lizenz ohne Kosten und ohne Ablaufdatum. Monatlich kündbar. Bei jährlicher Zahlung 10 % Rabatt. Mengenrabatt für Büros mit mehreren Beratern auf Anfrage.",
-  short: "Pro Berater und Monat, exkl. MWST. Zum Start ein Bootcamp ab CHF 490 einmalig, danach Finly Live jeden Monat.",
+  short: "Pro Berater und Monat, exkl. MWST. Für Support und Support Plus startest du mit einer Einrichtung (Setup-Fee).",
   plans: [
     // Gratis-Lizenz Fynn 19.12.2026: für immer gratis wie bei Asana/Anthropic, Limiten pro Monat.
     {
@@ -211,7 +211,7 @@ export const pricing = {
       for: "Mit persönlicher Hilfe",
       price: "79",
       unit: "/ Berater / Monat",
-      features: ["Alles aus Self-Service", "Erste Hilfe per Mail und WhatsApp", "Bootcamp zum Start (Setup-Fee)"],
+      features: ["Alles aus Self-Service", "Erste Hilfe per Mail und WhatsApp", "Einrichtung zum Start (Setup-Fee)"],
       highlight: true,
     },
     {
@@ -222,23 +222,25 @@ export const pricing = {
       features: [
         "Alles aus Support",
         "First-Level-Support für dein ganzes Team",
-        "Finly Live: 2 Stunden pro Monat",
-        "Einzelfragen bis 30 Minuten pro Monat",
+        "30 Minuten 1:1 pro Monat",
+        "Finly Live, sobald 3 Büros mit Support Plus dabei sind",
         "Alle Claude-Lernpakete, z. B. Beratungsbericht, Vergleiche und Advisely befüllen",
       ],
       highlight: false,
     },
   ],
-  // Fynn 19.12.2026: Beratersatz CHF 230/h. Bootcamp mit Setup-Fee, monatlich 2 h für alle Plus-Kunden zusammen.
+  // Fynn 19.12.2026: Beratersatz CHF 230/h. Einrichtung mit Setup-Fee, später Gruppen-Bootcamp und monatlich 2 h für alle Plus-Kunden.
   setup: {
     eyebrow: "Einstieg und Weiterbildung",
     title: "Gut gestartet, laufend dazugelernt",
-    text: "Damit du Finly schnell im Griff hast, startest du mit einem Bootcamp. Danach lernst du jeden Monat zusammen mit anderen Büros dazu.",
+    text: "Damit du Finly schnell im Griff hast, richten wir es mit dir ein. Sobald mehr Büros dabei sind, lernst du zusammen mit ihnen dazu.",
+    // Anfangsphase (Fynn 19.12.2026): Standard 1:1, Gruppe erst ab 3 wartenden Büros, Finly Live ab 3 Plus-Kunden.
     items: [
-      { icon: "Users", title: "Bootcamp in der Gruppe", price: "CHF 490 einmalig pro Büro", text: "Ein halber Tag online mit bis zu 8 Büros: Einrichtung, Abläufe, Vorlagen und Advisely. Für Support und Support Plus vorausgesetzt." },
-      { icon: "Headset", title: "Einrichtung nur für dein Büro", price: "CHF 690 einmalig", text: "Drei Stunden 1:1 statt Gruppen-Bootcamp, auf deine Abläufe zugeschnitten." },
-      { icon: "Presentation", title: "Finly Live", price: "In Support Plus inklusive", text: "Zwei Stunden pro Monat: neue Funktionen, Learnings aus dem Alltag bei Finpath und Fragen aus der Runde. Jede Ausgabe gibt es danach als Lernpaket." },
-      { icon: "CalendarCheck", title: "Persönliche Unterstützung", price: "CHF 230 pro Stunde", text: "In Support Plus sind Einzelfragen bis 30 Minuten pro Monat inklusive. Darüber hinaus verrechnet in 15-Minuten-Schritten." },
+      { icon: "Headset", title: "Einrichtung für dein Büro", price: "CHF 690 einmalig", text: "Drei Stunden 1:1, auf deine Abläufe zugeschnitten. Für Support und Support Plus vorausgesetzt." },
+      { icon: "Users", title: "Bootcamp in der Gruppe", price: "CHF 490 pro Büro, Termine auf Anfrage", text: "Ein halber Tag online mit bis zu 8 Büros. Findet statt, sobald mindestens 3 Büros warten, etwa einmal pro Quartal." },
+      { icon: "Presentation", title: "Finly Live", price: "In Support Plus inklusive", text: "Zwei Stunden pro Monat: neue Funktionen, Learnings aus dem Alltag bei Finpath und Fragen aus der Runde. Startet, sobald 3 Büros mit Support Plus dabei sind. Bis dahin hast du 30 Minuten 1:1 pro Monat." },
+      { icon: "CalendarCheck", title: "Persönliche Unterstützung", price: "CHF 230 pro Stunde", text: "Was über die inklusive Zeit hinausgeht, verrechnen wir in 15-Minuten-Schritten." },
+      { icon: "FileText", title: "Video-Bootcamp", price: "Geplant", text: "Die Einrichtung als Videokurs in Pages, zum Nachschauen in deinem Tempo." },
     ],
   },
   included: {
