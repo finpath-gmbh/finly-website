@@ -24,7 +24,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition has-[details[open]]:bg-brand-paper/95 has-[details[open]]:backdrop-blur-xl",
+        "fp-header fixed inset-x-0 top-0 z-50 transition has-[details[open]]:bg-brand-paper/95 has-[details[open]]:backdrop-blur-xl",
         scrolled && "bg-brand-paper/85 shadow-[0_1px_0_rgba(81,45,109,0.08)] backdrop-blur-xl",
       )}
     >

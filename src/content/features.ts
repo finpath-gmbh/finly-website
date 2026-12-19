@@ -34,7 +34,7 @@ export const features: Feature[] = [
     title: "Bedarfsanalyse",
     short: "Ein geführtes Gespräch in 10 Schritten. Was ihr erfasst, landet direkt im Kundendossier.",
     intro:
-      "Die Bedarfsanalyse führt dich und deine Kundin durch das ganze Gespräch: von den Erwartungen über Budget, Vorsorge und Versicherungen bis zur Checkliste mit den nächsten Schritten. Über 100 Datenpunkte, ohne Papier und ohne doppelte Eingabe.",
+      "Die Bedarfsanalyse führt dich und deine Kundin durch das ganze Gespräch: von den Erwartungen über Budget, Vorsorge und Versicherungen bis zur Checkliste mit den nächsten Schritten. Über 400 Datenpunkte pro Kunde, ohne Papier und ohne doppelte Eingabe.",
     view: "expectations",
     explorer: true,
     points: [

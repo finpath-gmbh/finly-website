@@ -44,7 +44,7 @@ export const analysis = {
   text: "Führe deine Kundinnen und Kunden Schritt für Schritt durch ein Gespräch, das zu deinem Beratungsstil passt. Was ihr erfasst, landet direkt im Kundendossier, ohne doppelte Eingabe.",
   points: [
     {
-      title: "Über 100 Datenpunkte, ein Gespräch",
+      title: "Über 400 Datenpunkte, ein Gespräch",
       text: "Personalien, Einkommen, Budget, Vermögen, Vorsorge und bestehende Versicherungen in einem geführten Ablauf.",
     },
     {

@@ -600,7 +600,10 @@ export function AnalysisExplorer({ id = "as" }: { id?: string }) {
           </div>
         ))}
       </div>
-      <p className="mt-4 mb-2 text-xs font-medium text-brand-ink/50">
+      <p className="mt-3 rounded-lg bg-brand-gold-soft px-3 py-2 text-xs text-brand-ink/70">
+        Vereinfachte Ansicht mit Beispieldaten. Die Bedarfsanalyse in Finly erfasst über 400 Datenpunkte pro Kunde.
+      </p>
+      <p className="mt-3 mb-2 text-xs font-medium text-brand-ink/50">
         Die Vorschau läuft als Ablauf durch alle Schritte. Klick auf einen Schritt oder auf «Weiter», um selbst zu blättern:
       </p>
       <ol className="flex flex-wrap gap-1.5">

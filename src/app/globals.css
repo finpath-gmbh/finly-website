@@ -605,3 +605,16 @@ body {
     animation: none !important;
   }
 }
+
+/* Header background after scrolling, also without JavaScript (static previews): scroll-driven animation. */
+@supports (animation-timeline: scroll()) {
+  .fp-header {
+    animation: fp-header-bg linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 24px;
+  }
+}
+@keyframes fp-header-bg {
+  from { background-color: transparent; box-shadow: none; }
+  to { background-color: color-mix(in srgb, var(--color-brand-paper) 92%, transparent); box-shadow: 0 1px 0 rgba(81, 45, 109, 0.08); }
+}

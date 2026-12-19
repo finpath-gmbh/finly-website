@@ -70,7 +70,7 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
               ) : (
                 <View name={feature.view} />
               )}
-              <p className="mt-3 text-center text-xs text-brand-ink/45">Beispieldaten, keine echten Kunden.</p>
+              <p className="mt-3 text-center text-xs text-brand-ink/45">Vereinfachte Ansicht mit Beispieldaten, keine echten Kunden.</p>
             </div>
           </div>
         </div>
