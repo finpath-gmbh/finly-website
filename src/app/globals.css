@@ -115,21 +115,17 @@ body {
  * Page geometry (one system for every page):
  * - One angle for every slanted shape: 6 degrees. Over the full width that is a drop of
  *   tan(6deg) x 100vw = 10.51vw, so hero bands and slanted sections run exactly parallel.
- * - Two dashed frame lines, like the margins of a ledger page: just outside the content box
- *   of .container-fp, in the side margin, so they frame the content and never run through
- *   text, cards or pictures. Behind the content, light on dark sections.
+ * - Guide lines on the four columns of .container-fp, through the whole page. They sit
+ *   behind the content and above section backgrounds, light on dark sections.
  */
 :root {
   --fp-slope: 10.51vw;
   --fp-gutter: 1.25rem;
   --fp-line: rgba(84, 39, 120, 0.1);
-  /* Distance from the frame line to the content */
-  --fp-frame-gap: 0.75rem;
 }
 @media (min-width: 640px) {
   :root {
     --fp-gutter: 2rem;
-    --fp-frame-gap: 1.5rem;
   }
 }
 
@@ -142,19 +138,46 @@ body {
   position: absolute;
   top: 0;
   bottom: 0;
-  /* Content box of .container-fp (max-w-7xl = 80rem incl. padding), widened by the frame gap.
-     On narrow screens the line stays in the middle of the side padding. */
-  left: max(calc(var(--fp-gutter) / 2), calc(50% - 40rem + var(--fp-gutter) - var(--fp-frame-gap)));
-  right: max(calc(var(--fp-gutter) / 2), calc(50% - 40rem + var(--fp-gutter) - var(--fp-frame-gap)));
+  /* Same box as the content of .container-fp (max-w-7xl = 80rem incl. padding) */
+  left: max(var(--fp-gutter), calc(50% - 40rem + var(--fp-gutter)));
+  right: max(var(--fp-gutter), calc(50% - 40rem + var(--fp-gutter)));
   z-index: -1;
   pointer-events: none;
-  border-left: 1px solid var(--fp-line);
   border-right: 1px solid var(--fp-line);
+  background-image: linear-gradient(to right, var(--fp-line) 1px, transparent 1px);
+  background-size: 50% 100%;
   /* Dashed like a ledger */
   mask-image: repeating-linear-gradient(to bottom, #000 0 6px, transparent 6px 12px);
 }
+@media (min-width: 1024px) {
+  .fp-lines::before {
+    background-size: 25% 100%;
+  }
+}
 .fp-lines-dark {
   --fp-line: rgba(255, 255, 255, 0.12);
+  --fp-frame-line: rgba(255, 255, 255, 0.25);
+}
+
+/*
+ * Blocks and the guide lines:
+ * - .fp-block: a see-through block (bg-white/10 on a coloured section) blurs what lies behind
+ *   it, so the guide lines disappear under the block instead of shining through.
+ * - .fp-frame: a dashed frame around a coloured block, like a construction line in geometry.
+ *   It follows the rounded corners and uses the same colour as the guide lines.
+ */
+.fp-block {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.fp-frame {
+  outline: 1px dashed var(--fp-frame-line, rgba(84, 39, 120, 0.22));
+  outline-offset: 10px;
+}
+@media (min-width: 640px) {
+  .fp-frame {
+    outline-offset: 14px;
+  }
 }
 
 /* Slanted hero background, same angle as .fp-slant */

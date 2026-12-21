@@ -109,7 +109,7 @@ export default async function FeaturePage({ params }: PageProps<"/funktionen/[sl
         </ul>
 
         <Reveal>
-          <div className="fp-lines-dark mt-14 rounded-[2rem] bg-brand-purple p-8 text-white sm:p-10">
+          <div className="fp-frame mt-14 rounded-[2rem] bg-brand-purple p-8 text-white sm:p-10">
             <p className="eyebrow text-brand-gold!">So läuft es ab</p>
             <h2 className="mt-3 text-2xl font-bold">{feature.example.title}</h2>
             <ol className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">

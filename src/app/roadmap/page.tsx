@@ -56,7 +56,7 @@ export default function RoadmapPage() {
               </div>
             </Reveal>
             <Reveal>
-              <div className="fp-lines-dark rounded-[2rem] bg-brand-purple p-8 text-white">
+              <div className="fp-frame rounded-[2rem] bg-brand-purple p-8 text-white">
                 <h2 className="flex items-center gap-3 text-2xl font-bold">
                   <Hammer className="h-6 w-6 text-brand-gold" aria-hidden="true" /> In Arbeit
                 </h2>
