@@ -109,12 +109,15 @@ export const features: Feature[] = [
     group: "Beraten",
     title: "Advisely",
     status: "Beta · in jeder Lizenz",
-    short: "Interaktive Beratung statt langer PDF-Berichte: Vorsorge, Steuern und Vergleiche live im Gespräch.",
+    short: "Interaktive Beratung mit automatischen Vergleichen für Krankenzusatz (VVG) und Vorsorgepolicen (3a/3b).",
     intro:
-      "Advisely ist das Beratungstool, mit dem Finpath selbst berät. Im Kunden-Dossier erfasst du Person, Vermögen und Ziele und siehst sofort, wie realistisch sie sind. Rechner für Säule 3a, Hypothek, Invalidität, Kaufkraft und Krankenkasse zeigst du live im Gespräch, danach präsentierst du die Kundenansicht und erstellst den Bericht als PDF. Advisely ist in der Beta-Phase und in jeder Finly-Lizenz enthalten. Am meisten bringt es mit den Claude-Lernpaketen aus Support Plus, weil Claude Advisely dann aus den Daten in Finly befüllt.",
+      "Advisely ist das Beratungstool, mit dem Finpath selbst berät. Im Kunden-Dossier erfasst du Person, Vermögen und Ziele und siehst sofort, wie realistisch sie sind. Herzstück sind die Vergleiche: Für die Krankenzusatzversicherung wählst du Versicherer und Bausteine oder liest die Offerte als PDF ein, Advisely stellt die Leistungen nebeneinander, markiert die Bestwerte und rechnet aus, was nach den Rückerstattungen netto bleibt. Für Vorsorgepolicen (Säule 3a/3b) liest Advisely die Offerten ein und vergleicht Fondsperformance, Kosten, Risikoschutz und Szenarien. Die Vergleiche fliessen automatisch in den Bericht. Rechner für Säule 3a, Hypothek und Invalidität zeigst du live im Gespräch, danach präsentierst du die Kundenansicht und erstellst den Bericht als PDF. Advisely ist in der Beta-Phase und in jeder Finly-Lizenz enthalten. Am meisten bringt es mit den Claude-Lernpaketen aus Support Plus, weil Claude Advisely dann aus den Daten in Finly befüllt.",
     view: "advisely",
     flow: "advisely",
     points: [
+      { title: "Krankenkassen-Vergleich (VVG)", text: "Versicherer und Bausteine wählen oder Offerte als PDF einlesen. Leistungen nebeneinander, Bestwerte in Gold, genutzte Leistungen mit ★ und Netto-Kosten nach Rückerstattung." },
+      { title: "Vorsorge-Vergleich (3a/3b)", text: "Offerten einlesen und Fondsperformance, Kosten, Prämienbefreiung, Erwerbsunfähigkeit und Szenarien vergleichen." },
+      { title: "Automatisch im Bericht", text: "Die gespeicherten Vergleiche erscheinen im Bericht bei Krankheit und Krankenkasse sowie bei den Vorsorge-Vergleichen." },
       { title: "Kunden-Dossier mit Zielen", text: "Eigenheim, Wunschpension oder Notreserve: Du siehst sofort, welche Ziele realistisch sind und wo eine Lücke bleibt." },
       { title: "Rechner im Gespräch", text: "Säule 3a, Hypothek, Invalidität und mehr, verständlich als Grafik statt als Tabelle." },
       { title: "Präsentation und Bericht", text: "Massnahmen aus dem Katalog wählen, der Kundin präsentieren und als PDF-Bericht abgeben." },
@@ -124,8 +127,8 @@ export const features: Feature[] = [
       title: "Beispiel: Vorsorgeberatung",
       steps: [
         "Die Bedarfsanalyse in Finly ist abgeschlossen.",
-        "Im Kunden-Dossier siehst du die Lücke bei der Wunschpension und im Erwerbsausfall.",
-        "Im Gespräch rechnet ihr die Säule 3a und die Absicherung live durch.",
+        "Du liest die Offerten für die Zusatzversicherung und die Säule 3a ein, Advisely vergleicht sie automatisch.",
+        "Im Gespräch zeigst du, welche Lösung nach Rückerstattungen und Kosten am meisten bringt.",
         "Du hältst die Massnahmen fest und gibst den Bericht als PDF ab.",
       ],
     },
@@ -178,7 +181,7 @@ export const features: Feature[] = [
       steps: [
         "Nach der Analyse wählt die Kundin die Versicherer aus.",
         "Sie bestätigt ihre Identität mit einem Code und unterschreibt auf ihrem Handy.",
-        "Finly legt das Mandat ab und erstellt die Aufgabe für die Ausschreibung.",
+        "Finly legt das signierte Mandat, die Vollmacht und die Informationen nach Art. 45 VAG im Dossier ab, mit Vorschau direkt im Tool.",
       ],
     },
   },

@@ -2495,18 +2495,63 @@ function MandateFlow() {
         </PhoneFrame>
       </Scene>
       <Scene i={8}>
-        <AppScreen active="Analysen">
-          <PageTitle title="Analysen" />
-          <Table
-            cols="1.2fr 1.3fr 1fr 1.2fr"
-            tools={<TableTools view="Voreinstellung" />}
-            head={["Kunde", "Erstellt am", "Status", "Berater"]}
-            rows={[
-              [C, "Freitag, 08.01.2027", <T key="s"><Badge>Signiert</Badge></T>, "sara@finpath.ch"],
-              ["Tim Weber", "Dienstag, 05.01.2027", <Badge key="s" tone="lilac">Abgeschlossen</Badge>, "marco@finpath.ch"],
-            ]}
-          />
-        </AppScreen>
+        <Dossier tab="Dokumente" crumb="Dokumente">
+          <Tabs items={["Dateien", "Dokumente"]} active="Dokumente" gold className="mb-1.5 uppercase" />
+          <Drawer className="w-[90%] sm:w-[70%]">
+            <p className="mb-1 flex items-center justify-between text-[8px] font-semibold">
+              lea baumann - mandate.pdf
+              <X className="h-2.5 w-2.5 rounded border border-finly-navy text-finly-navy" />
+            </p>
+            <div className="bg-black/5 p-1.5">
+              <div className="bg-white px-3 py-2 text-[4.5px] leading-snug text-black/80 shadow-sm">
+                <p className="flex items-start justify-between">
+                  <span className="text-[9px] text-black">Mandat</span>
+                  <span className="text-right">
+                    <b className="block text-[6px] text-[#542778]">
+                      Fin<span className="text-[#c9a227]">Path</span>
+                    </b>
+                    Finpath GmbH
+                    <br />
+                    Sägereistrasse 24, 8152 Glattbrugg
+                  </span>
+                </p>
+                <p className="mt-1 font-semibold text-black">Der Mandant</p>
+                <p>• Vorname/Name: {C} · Adresse: Musterweg 5, 8000 Zürich</p>
+                <p className="mt-0.5">erteilt dem Makler gemäss gewählter Mandatsart die Vollmacht und den Auftrag, seine Versicherungspolicen über die Finpath GmbH zu verwalten.</p>
+                <span className="mt-0.5 block h-px bg-black/15" />
+                <span className="mt-0.5 block h-px w-11/12 bg-black/15" />
+                <span className="mt-0.5 block h-px w-3/4 bg-black/15" />
+                <div className="mt-1.5 grid grid-cols-2 gap-3">
+                  <span>
+                    <b className="block text-black">Unterschrift Mandatsnehmer</b>
+                    <svg viewBox="0 0 100 40" className="h-5 w-16" fill="none" stroke="#111" strokeWidth="1.6" strokeLinecap="round">
+                      <path d="M10 30c6-18 10-20 12-10s4 8 8-4 6-8 8 2 6 6 10-4" />
+                    </svg>
+                    Glattbrugg, 08.01.2027
+                  </span>
+                  <T block f={0.6}>
+                    <b className="block text-black">Unterschrift Mandant</b>
+                    <svg viewBox="0 0 100 40" className="h-5 w-16" fill="none" stroke="#111" strokeWidth="1.6" strokeLinecap="round">
+                      <path d="M14 28c4-14 8-18 9-8s-2 12 3 4 8-12 9-2 3 6 8-3c3-5 6-4 6 1s4 4 8-2c3-4 6-2 9 2" />
+                    </svg>
+                    Glattbrugg, 08.01.2027
+                  </T>
+                </div>
+              </div>
+              <p className="mt-1 flex justify-center gap-0.5 text-[5.5px]">
+                {["|←", "←", "1", "2", "3", "→", "→|"].map((x) => (
+                  <span key={x} className={cn("rounded border px-1", x === "1" ? "border-finly-navy bg-finly-navy text-white" : "border-black/20 bg-white")}>
+                    {x}
+                  </span>
+                ))}
+              </p>
+            </div>
+            <p className="mt-1.5 flex gap-1">
+              <LilacButton icon={Share2}>Teilen</LilacButton>
+              <LilacButton icon={Download}>Herunterladen</LilacButton>
+            </p>
+          </Drawer>
+        </Dossier>
       </Scene>
     </>
   );
