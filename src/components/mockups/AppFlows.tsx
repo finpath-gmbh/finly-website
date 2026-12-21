@@ -1,1264 +1,1668 @@
 import type { ReactNode } from "react";
 import {
-  AtSign, Bell, Car, Check, CheckCircle2, ChevronDown, Clock, FileText, Folder, Phone, Plus, QrCode, Sparkles, Star,
-  Upload, UserRound,
+  Bell, Building2, CalendarDays, Check, ChevronDown, Clock3, Crown, File, FileText, FolderPlus, Lock, Mail, Pencil,
+  Phone, Plus, Search, Settings, ShieldPlus, SquareCheck, SquareKanban, Star, Table2, Trash2, Upload, User, UserPlus,
+  Users, X,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { Tag } from "./FinlyUI";
-import { Button, Input, Scene, T } from "./flowParts";
+import {
+  AppScreen, Avatar, Badge, type BadgeTone, Card, Drawer, Field, LilacButton, LinkChip, Modal, NavyButton, PageTitle,
+  Table, TableRow, TableTools, Tabs, dossierTabs,
+} from "./appShell";
+import { NextClick, Scene, T } from "./flowParts";
 
 /*
  * Walkthroughs of the Finly modules, five screens each (fl-n5).
- * The steps follow the real workflows in Finly (statuses and fields as in the app),
- * simplified, with made-up sample data only.
+ * Built after going through every area of app.finpath.ch on 21.12.2026: same layout, labels,
+ * statuses and buttons as in the app, simplified. Names, numbers and companies are made up.
  */
 
-/* --------------------------- shared parts --------------------------- */
+/* --------------------------------- shared --------------------------------- */
 
-function Head({ crumb, title, right }: { crumb: string; title: string; right?: ReactNode }) {
+const C = "Lea Baumann";
+
+function Click({ children, className }: { children?: ReactNode; className?: string }) {
   return (
-    <div className="mb-2.5 flex items-start justify-between gap-2">
-      <div className="min-w-0">
-        <p className="truncate text-[8.5px] text-black/45">{crumb}</p>
-        <p className="truncate text-[13px] font-semibold text-black">{title}</p>
-      </div>
-      {right}
+    <span className={cn("relative", className)}>
+      {children}
+      <NextClick />
+    </span>
+  );
+}
+
+function Menu({ items, pick, className }: { items: ReactNode[]; pick: number; className?: string }) {
+  return (
+    <div className={cn("absolute z-10 w-[118px] rounded-[4px] border border-black/10 bg-white py-0.5 text-[7px] shadow-lg", className)}>
+      {items.map((it, k) => (
+        <T block f={k * 0.5} key={k} className={cn("relative px-1.5 py-[3px]", k === pick && "bg-[#f1f3f5]")}>
+          {it}
+          {k === pick && <NextClick />}
+        </T>
+      ))}
     </div>
   );
 }
 
-function Navy({ children, className }: { children: ReactNode; className?: string }) {
-  return <Button className={cn("rounded-md! bg-finly-navy px-2.5! py-1! text-[9.5px] text-white", className)}>{children}</Button>;
-}
-
-function Avatar({ i, tone = "navy" }: { i: string; tone?: "navy" | "gold" | "mint" }) {
-  const c = { navy: "bg-finly-lilac text-finly-navy", gold: "bg-finly-gold/30 text-[#8a5a00]", mint: "bg-[#c9f4ec] text-[#13715f]" }[tone];
-  return <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[7.5px] font-semibold", c)}>{i}</span>;
-}
-
-function Box({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("rounded-lg bg-white p-2.5 shadow-[0_1px_8px_rgba(11,20,101,0.09)]", className)}>{children}</div>;
-}
-
-function Row({ k, children, className }: { k: string; children: ReactNode; className?: string }) {
+function ViewToggle({ kanban }: { kanban?: boolean }) {
   return (
-    <div className={cn("grid grid-cols-[92px_minmax(0,1fr)] items-center gap-2 py-1", className)}>
-      <span className="text-black/50">{k}</span>
-      <span className="min-w-0">{children}</span>
+    <div className="mb-1.5 flex items-center gap-1.5 text-[6.5px]">
+      <span className={cn("flex items-center gap-0.5 rounded-[3px] px-1.5 py-0.5", !kanban && "bg-finly-navy text-white")}>
+        <Table2 className="h-2.5 w-2.5" /> Tabellenansicht {!kanban && <Lock className="h-2 w-2" />}
+      </span>
+      <span className={cn("flex items-center gap-0.5 rounded-[3px] px-1.5 py-0.5", kanban && "bg-finly-navy text-white")}>
+        <SquareKanban className="h-2.5 w-2.5" /> Kanban-Ansicht {kanban && <Lock className="h-2 w-2" />}
+      </span>
     </div>
   );
 }
 
-/** A status path; `at` marks the current step, steps up to `at` appear one after the other. */
-function Steps({ items, at, from = 0 }: { items: string[]; at: number; from?: number }) {
-  return (
-    <ol className="flex flex-wrap items-center gap-1">
-      {items.map((s, k) => {
-        const done = k <= at;
-        const chip = (
-          <span
-            className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[8.5px] font-semibold",
-              k === at ? "bg-finly-navy text-white" : done ? "bg-[#d5f3e3] text-[#1f7a4c]" : "bg-black/5 text-black/40",
-            )}
-          >
-            {done && k !== at && <Check className="h-2.5 w-2.5" />}
-            {s}
-          </span>
-        );
-        return (
-          <li key={s} className="flex items-center gap-1">
-            {done && k >= from ? <T f={(k - from) * 1.5}>{chip}</T> : chip}
-            {k < items.length - 1 && <span className="h-px w-2 bg-black/20" />}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
+const lanes: Record<string, [string, BadgeTone]> = {
+  backlog: ["Backlog", "gray"],
+  todo: ["Todo", "lilac"],
+  doing: ["In Bearbeitung", "green"],
+  done: ["Beendet", "teal"],
+};
 
-function TaskCard({ title, who, due, prio, tags = [], f }: { title: string; who: string; due: string; prio?: string; tags?: string[]; f?: number }) {
-  const card = (
-    <div className="rounded-md border border-black/10 bg-white p-1.5 shadow-sm">
-      <p className="truncate text-[9.5px] font-semibold">{title}</p>
-      <div className="mt-1 flex flex-wrap items-center gap-1">
-        <Avatar i={who} />
-        <span className="text-[8.5px] text-black/50">{due}</span>
-        {prio && <Tag tone={prio === "Hoch" ? "rot" : "arbeit"}>{prio}</Tag>}
-        {tags.map((t) => (
-          <Tag key={t} tone="navy">
-            {t}
-          </Tag>
-        ))}
-      </div>
-    </div>
-  );
-  return f === undefined ? card : <T block f={f}>{card}</T>;
-}
-
-function Column({ name, tone, children, add }: { name: string; tone: string; children?: ReactNode; add?: boolean }) {
+function Lane({ lane, title, plus, children }: { lane: keyof typeof lanes; title?: string; plus?: boolean; children?: ReactNode }) {
+  const [label, tone] = lanes[lane];
   return (
-    <div className="min-w-0 rounded-lg bg-[#f4f5fb] p-1.5">
-      <p className="mb-1.5 flex items-center justify-between">
-        <Tag tone={tone}>{name}</Tag>
-        {add && (
-          <span className="relative">
-            <Plus className="h-3.5 w-3.5 text-finly-navy" />
-          </span>
-        )}
+    <div className="min-w-0">
+      <p className="mb-1 flex items-center gap-1 text-[7.5px]">
+        {title ?? label} <Badge tone={tone}>{label}</Badge>
+        {plus && <Plus className="ml-auto h-2.5 w-2.5" />}
       </p>
-      <div className="space-y-1.5">{children}</div>
+      <div className="min-h-[150px] space-y-1.5 rounded-lg bg-white p-1 shadow-[0_1px_6px_rgba(0,0,0,0.08)]">{children}</div>
     </div>
   );
 }
 
-function Phone_({ children, className }: { children: ReactNode; className?: string }) {
+function TaskCard({
+  title, text, who, date, prio, type, chip,
+}: { title: string; text?: string; who?: string; date?: string; prio?: "Hoch" | "Mittel"; type?: string; chip?: string }) {
   return (
-    <div className={cn("mx-auto w-[132px] rounded-[18px] border-4 border-black bg-white p-1.5 shadow-lg", className)}>{children}</div>
+    <div className="rounded-md border border-black/10 bg-white p-1.5 text-[6.5px] shadow-sm">
+      <p className="flex items-center gap-1 text-[7px] font-semibold">
+        <SquareCheck className="h-2.5 w-2.5 shrink-0" /> <span className="truncate">{title}</span>
+      </p>
+      {text && <p className="mt-0.5 line-clamp-2 text-black/70">{text}</p>}
+      <p className="mt-0.5 text-finly-navy">Mehr anzeigen</p>
+      {(who || chip) && (
+        <p className="mt-1 flex items-center gap-1">
+          {chip && <LinkChip icon={Users}>{chip}</LinkChip>}
+          {who && <Avatar i={who} />}
+        </p>
+      )}
+      {date && <p className="mt-0.5 text-black/50">{date}</p>}
+      {(prio || type) && (
+        <p className="mt-0.5 flex gap-0.5">
+          {prio && <Badge tone={prio === "Hoch" ? "red" : "orange"}>{prio}</Badge>}
+          {type && <Badge tone="yellow">{type}</Badge>}
+        </p>
+      )}
+    </div>
   );
 }
 
-/* ------------------------------ Aufgaben ----------------------------- */
+/** Label/value row as in the task panel and the contract cards. */
+function KV({ k, children, className }: { k: string; children?: ReactNode; className?: string }) {
+  return (
+    <div className={cn("grid grid-cols-[78px_minmax(0,1fr)] items-center gap-1 py-[3px] text-[7px]", className)}>
+      <span className="text-black/80">{k}</span>
+      <span className="min-w-0 truncate">{children}</span>
+    </div>
+  );
+}
+
+function Toast({ children, f = 3 }: { children: ReactNode; f?: number }) {
+  return (
+    <T block f={f} className="absolute right-2 bottom-2 z-20 flex items-center gap-1 rounded-[4px] border-l-2 border-[#2b8a3e] bg-white px-2 py-1 text-[7px] shadow-lg">
+      <Check className="h-2.5 w-2.5 text-[#2b8a3e]" /> {children}
+    </T>
+  );
+}
+
+/* ------------------------------ Aufgaben ------------------------------- */
+
+function TaskPanelHead({ title }: { title: string }) {
+  return (
+    <>
+      <p className="text-[6px] text-finly-navy">
+        {C} / Aufgaben / {title}
+      </p>
+      <span className="mt-0.5 inline-flex items-center gap-0.5 rounded-full border border-finly-navy px-1 text-[6px] text-finly-navy">
+        <Check className="h-2 w-2" /> Als erledigt markieren
+      </span>
+      <p className="mt-1.5 mb-1 flex items-center justify-between text-[10px] font-semibold">
+        {title}
+        <span className="flex gap-1 text-black/50">
+          <FileText className="h-2.5 w-2.5" />
+          <Check className="h-2.5 w-2.5" />
+        </span>
+      </p>
+    </>
+  );
+}
+
+function DossierKanban({ children }: { children?: ReactNode }) {
+  return (
+    <>
+      <PageTitle title={C} caret right={<Search className="h-3 w-3" />} />
+      <ViewToggle kanban />
+      <Settings className="mb-1 h-2.5 w-2.5 text-black/50" />
+      <div className="grid grid-cols-3 gap-1.5">
+        <Lane lane="backlog" plus>
+          <TaskCard title="Ablauf Police Hausrat" text="Die Police läuft in sechs Monaten ab. Bitte mit dem Kunden prüfen." who="S" date="01.06.2027" />
+        </Lane>
+        <Lane lane="todo" title="Aufgabe" plus>
+          {children}
+        </Lane>
+        <Lane lane="doing" plus />
+      </div>
+    </>
+  );
+}
 
 function TasksFlow() {
+  const shell = (body: ReactNode) => (
+    <AppScreen set="customer" active="Kunde" tabs={dossierTabs} tab="Aufgaben">
+      {body}
+    </AppScreen>
+  );
   return (
     <>
-      <Scene i={0} className="p-3">
-        <Head
-          crumb="Aufgaben · Persönliche Aufgaben · Meine Aufgaben"
-          title="Guten Morgen, Sara"
-          right={<T className="rounded-full bg-finly-gold/25 px-2 py-0.5 text-[9px] font-semibold text-[#8a5a00]">Heute fällig: 2</T>}
-        />
-        <div className="grid grid-cols-3 gap-1.5 text-[9px]">
-          <Column name="Todo" tone="navy" add>
-            <TaskCard title="Rückruf Tim Weber" who="SK" due="Heute" prio="Hoch" />
-            <TaskCard title="Unterlagen Lea Baumann" who="SK" due="Heute" prio="Mittel" />
-          </Column>
-          <Column name="In Bearbeitung" tone="arbeit">
-            <TaskCard title="Antrag 3a einreichen" who="NF" due="20.12." tags={["AM"]} />
-          </Column>
-          <Column name="Erledigt" tone="erledigt">
-            <TaskCard title="Jahresgespräch Roth" who="SK" due="18.12." />
-          </Column>
-        </div>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>
-            <Plus className="h-3 w-3" /> Aufgabe
-          </Navy>
-        </div>
-      </Scene>
-
-      <Scene i={1} className="p-3">
-        <Head crumb="Aufgaben · Neue Aufgabe" title="Aufgabe erstellen" />
-        <div className="grid gap-2 text-[10px] sm:grid-cols-2">
-          <Input label="Titel" value="Offerte Hausrat nachfassen" f={0} className="sm:col-span-2" />
-          <Input label="Kunde" value="Lea Baumann" f={1.5} />
-          <Input label="Fälligkeitsdatum" value="22.12.2026" f={2.5} />
-          <Input label="Priorität" value="Hoch" f={3.5} />
-          <Input label="Umfang" value="Kurz" f={4.5} />
-          <Input label="Aufgabentyp" value="Statuscheck" f={5.5} className="sm:col-span-2" />
-        </div>
-        <div className="mt-3 flex justify-end">
-          <Navy>Speichern</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={2} className="p-3">
-        <Head crumb="Aufgaben · Offerte Hausrat nachfassen" title="Verantwortlich wechseln" />
-        <Box className="text-[10px]">
-          <Row k="Verantwortlicher Benutzer">
-            <span className="relative block">
-              <span className="flex items-center justify-between rounded border border-finly-navy/40 px-1.5 py-1">
-                <span className="flex items-center gap-1">
-                  <Avatar i="NF" tone="mint" /> <T>Nina Frei</T>
-                </span>
-                <ChevronDown className="h-3 w-3" />
-              </span>
-              <T block f={0.5} className="mt-1 rounded border border-black/10 bg-white text-[9.5px] shadow">
-                {[
-                  ["SK", "Sara Keller", false],
-                  ["NF", "Nina Frei", true],
-                  ["MR", "Marco Rossi", false],
-                ].map(([i, n, on]) => (
-                  <span key={n as string} className={cn("flex items-center gap-1.5 px-1.5 py-1", on && "bg-finly-lilac/60 font-semibold")}>
-                    <Avatar i={i as string} /> {n} {on && <Check className="ml-auto h-3 w-3" />}
+      <Scene i={0}>
+        {shell(
+          <>
+            <DossierKanban />
+            <Menu
+              className="top-[58px] left-[52%]"
+              pick={3}
+              items={[
+                <span key="c" className="flex items-center gap-1">
+                  <Plus className="h-2 w-2" /> Erstellen
+                </span>,
+                "Vorsorge",
+                "Gesundheit",
+                "Gespräch",
+                "Empfehlungsbonus",
+                "AM: Sparte / Anbieter",
+              ].map((x, k) =>
+                typeof x === "string" ? (
+                  <span key={k} className="flex items-center gap-1">
+                    <Check className="h-2 w-2 rounded-full border border-black/40" /> {x}
                   </span>
-                ))}
-              </T>
-            </span>
-          </Row>
-          <Row k="Verantwortliches Team">
-            <T f={3}>Innendienst</T>
-          </Row>
-          <Row k="Fälligkeitsdatum">22.12.2026</Row>
-          <Row k="Zeitschätzung">
-            <T f={4}>00:30</T>
-          </Row>
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Speichern</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={3} className="p-3">
-        <Head crumb="Aufgaben · Offerte Hausrat nachfassen" title="Aktivität" />
-        <Box className="text-[10px]">
-          <div className="relative rounded border border-black/15 p-2">
-            <T>
-              <span className="rounded bg-finly-lilac px-1 font-semibold text-finly-navy">@Nina Frei</span> kannst du die Offerte bis Freitag
-              einholen? Die Police liegt im Dossier.
-            </T>
-            <T block f={0.3} className="absolute top-7 left-2 w-36 rounded border border-black/10 bg-white text-[9px] shadow-md">
-              <span className="flex items-center gap-1.5 bg-finly-lilac/60 px-1.5 py-1 font-semibold">
-                <AtSign className="h-3 w-3" /> Nina Frei
-              </span>
-              <span className="flex items-center gap-1.5 px-1.5 py-1">
-                <AtSign className="h-3 w-3" /> Marco Rossi
-              </span>
-            </T>
-          </div>
-          <div className="mt-2 flex justify-end">
-            <Navy>Kommentieren</Navy>
-          </div>
-          <T block f={7} className="mt-2 flex items-center gap-2 rounded-md bg-[#f4f5fb] px-2 py-1.5">
-            <Avatar i="SK" />
-            <span className="min-w-0 flex-1 truncate">Sara Keller hat kommentiert · gerade eben</span>
-          </T>
-        </Box>
-        <T block f={8} className="mt-2 ml-auto flex w-fit items-center gap-1.5 rounded-lg bg-finly-navy px-2.5 py-1.5 text-[9.5px] text-white shadow-lg">
-          <Bell className="h-3 w-3 text-finly-gold" /> Nina Frei wurde benachrichtigt
-        </T>
-      </Scene>
-
-      <Scene i={4} className="p-3">
-        <Head crumb="Aufgaben · Arbeitsbereich · Team Innendienst" title="Daily Check-in Innendienst" />
-        <div className="grid grid-cols-3 gap-1.5 text-[9px]">
-          <Column name="Todo" tone="navy">
-            <TaskCard title="Police Roth ablegen" who="NF" due="23.12." />
-          </Column>
-          <Column name="In Bearbeitung" tone="arbeit">
-            <TaskCard title="Offerte Hausrat nachfassen" who="NF" due="22.12." prio="Hoch" f={0} />
-          </Column>
-          <Column name="Erledigt" tone="erledigt">
-            <TaskCard title="Antrag 3a einreichen" who="NF" due="20.12." tags={["AM"]} f={2} />
-          </Column>
-        </div>
-        <T block f={4} className="mt-2.5 flex flex-wrap items-center gap-2 text-[9.5px]">
-          <span className="flex items-center gap-1 rounded-full bg-[#f4f5fb] px-2 py-0.5">
-            <Clock className="h-3 w-3" /> Verbrachte Zeit 25 Min.
-          </span>
-          <span className="flex items-center gap-1 rounded-full bg-[#d5f3e3] px-2 py-0.5 font-semibold text-[#1f7a4c]">
-            <CheckCircle2 className="h-3 w-3" /> Als erledigt markiert
-          </span>
-        </T>
-      </Scene>
-    </>
-  );
-}
-
-/* ------------------------- Einnahmen / Rechnung ---------------------- */
-
-const invoiceSteps = ["Entwurf", "Eingereicht", "Akzeptiert", "Bezahlt"];
-
-function InvoiceFlow() {
-  return (
-    <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Einnahmen · Rechnungen" title="Rechnungen" right={<Navy><Plus className="h-3 w-3" /> Rechnung</Navy>} />
-        <Box className="text-[9.5px]">
-          {[
-            ["Honorar Vorsorgeberatung", "Daniel Roth", "erledigt", "Bezahlt", "480.00"],
-            ["Abo Beratung 2027", "Julia Graf", "lila", "Akzeptiert", "290.00"],
-            ["Courtage Hausrat", "Lea Baumann", "arbeit", "Eingereicht", "1’200.00"],
-            ["Honorar Steuererklärung", "Tim Weber", "backlog", "Entwurf", "180.00"],
-          ].map(([n, c, tone, st, chf]) => (
-            <div key={n} className="grid grid-cols-[minmax(0,1fr)_auto_52px] items-center gap-2 border-b border-black/5 py-1.5 last:border-0">
-              <span className="min-w-0 truncate">
-                <span className="font-semibold">{n}</span> <span className="text-black/50">· {c}</span>
-              </span>
-              <Tag tone={tone}>{st}</Tag>
-              <span className="text-right font-semibold">{chf}</span>
-            </div>
-          ))}
-        </Box>
-      </Scene>
-
-      <Scene i={1} className="p-3">
-        <Head crumb="Einnahmen · Rechnungen · Neu" title="Honorar Finanzplanung" />
-        <div className="grid gap-2 text-[10px] sm:grid-cols-2">
-          <Input label="Kunde" value="Lea Baumann" f={0} />
-          <Input label="Fälligkeitsdatum" value="18.01.2027" f={1} />
-        </div>
-        <Box className="mt-2 text-[9.5px]">
-          <div className="grid grid-cols-[minmax(0,1fr)_60px] gap-1 border-b border-black/10 pb-1 font-semibold text-black/50">
-            <span>Position</span>
-            <span className="text-right">CHF</span>
-          </div>
-          {[
-            ["Beratung Finanzplan, 2 Std. à 180.00", "360.00", 2],
-            ["Analyse und Bericht, pauschal", "250.00", 3.5],
-          ].map(([p, chf, f]) => (
-            <T block key={p as string} f={f as number} className="grid grid-cols-[minmax(0,1fr)_60px] gap-1 py-1">
-              <span className="truncate">{p}</span>
-              <span className="text-right">{chf}</span>
-            </T>
-          ))}
-          <T block f={5} className="space-y-0.5 border-t border-black/10 pt-1">
-            <span className="flex justify-between text-black/55">
-              <span>MWST 8,1 %</span> <span>49.41</span>
-            </span>
-            <span className="flex justify-between font-semibold">
-              <span>Total</span> <span>659.41</span>
-            </span>
-          </T>
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Entwurf speichern</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={2} className="p-3">
-        <Head crumb="Einnahmen · Honorar Finanzplanung" title="Prüfen" right={<Tag tone="backlog">Entwurf</Tag>} />
-        <div className="grid gap-2.5 text-[9.5px] sm:grid-cols-[1fr_1fr]">
-          <Box>
-            <p className="text-[8.5px] font-semibold text-black/50">PDF-Vorschau</p>
-            <div className="mt-1 space-y-0.5">
-              {[80, 60, 90, 50].map((w, k) => (
-                <span key={k} className="block h-1 rounded bg-black/10" style={{ width: `${w}%` }} />
-              ))}
-            </div>
-            <div className="mt-2 flex gap-2 border-t border-dashed border-black/30 pt-1.5">
-              <QrCode className="h-11 w-11 text-black" strokeWidth={1.2} />
-              <div className="text-[8px] leading-tight text-black/60">
-                <p className="font-semibold text-black">Zahlteil</p>
-                <p>Konto CH00 0000 0000 0000 0</p>
-                <p>CHF 659.41</p>
-              </div>
-            </div>
-          </Box>
-          <Box className="space-y-1.5">
-            {["Kunde und Adresse", "Positionen und MWST", "Konto für QR-Rechnung", "Fälligkeit 30 Tage"].map((c, k) => (
-              <T block key={c} f={k * 1.3} className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> {c}
-              </T>
-            ))}
-            <div className="flex justify-end pt-1">
-              <Navy>Einreichen</Navy>
-            </div>
-          </Box>
-        </div>
-      </Scene>
-
-      <Scene i={3} className="p-3">
-        <Head crumb="Einnahmen · Honorar Finanzplanung" title="Status verfolgen" />
-        <Steps items={invoiceSteps} at={3} from={1} />
-        <Box className="mt-3 text-[9.5px]">
-          {[
-            ["19.12.2026", "Eingereicht, PDF liegt im Dossier", 0],
-            ["21.12.2026", "Status: Akzeptiert", 1.5],
-            ["08.01.2027", "Zahlung eingegangen: CHF 659.41", 3],
-          ].map(([d, t, f]) => (
-            <T block key={t as string} f={f as number} className="flex gap-2 border-b border-black/5 py-1.5 last:border-0">
-              <span className="w-16 shrink-0 text-black/45">{d}</span>
-              <span>{t}</span>
-            </T>
-          ))}
-        </Box>
-      </Scene>
-
-      <Scene i={4} className="p-3">
-        <Head crumb="Einnahmen" title="Übersicht Januar 2027" />
-        <div className="grid grid-cols-3 gap-2 text-[9.5px]">
-          {[
-            ["Bezahlt", "4’830", "text-emerald-700", 0],
-            ["Offen", "1’470", "text-[#9a6a07]", 1],
-            ["Erwartete Courtagen", "6’200", "text-finly-navy", 2],
-          ].map(([k, chf, c, f]) => (
-            <T block key={k as string} f={f as number}>
-              <Box>
-                <p className="text-black/50">{k}</p>
-                <p className={cn("text-[14px] font-semibold", c as string)}>CHF {chf}</p>
-              </Box>
-            </T>
-          ))}
-        </div>
-        <Box className="mt-2">
-          <div className="flex h-16 items-end gap-1.5">
-            {[30, 45, 38, 60, 52, 70, 64, 82].map((h, k) => (
-              <T block key={k} f={3 + k * 0.4} className="flex h-full flex-1 flex-col justify-end">
-                <span className="block rounded-t bg-finly-navy/80" style={{ height: `${h}%` }} />
-              </T>
-            ))}
-          </div>
-          <p className="mt-1 text-[8.5px] text-black/45">Einnahmen pro Monat (Beispielzahlen)</p>
-        </Box>
-      </Scene>
-    </>
-  );
-}
-
-/* ------------------------ Provisionen / Courtagen -------------------- */
-
-const shares: [string, string, string, number, string][] = [
-  ["Berater", "Sara Keller", "SK", 45, "540"],
-  ["Teamleiter", "Marco Rossi", "MR", 10, "120"],
-  ["Tippgeberin", "Anna Muster", "AM", 5, "60"],
-  ["Pool", "Büro", "B", 30, "360"],
-  ["Rückstellung", "Storno", "R", 10, "120"],
-];
-
-function CommissionFlow() {
-  return (
-    <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Verwaltung · Anträge" title="Antrag Hausrat · Lea Baumann" right={<Tag tone="arbeit">Eingereicht</Tag>} />
-        <Box className="text-[10px]">
-          <Row k="Versicherer">Beispiel Versicherung AG</Row>
-          <Row k="Jahresprämie">CHF 312.40</Row>
-          <Row k="Vergütung">
-            <T>Courtage, jährlich</T>
-          </Row>
-          <Row k="Schätzwert">
-            <T f={1.5}>CHF 1’200.00</T>
-          </Row>
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Beteiligte erfassen</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={1} className="p-3">
-        <Head crumb="Antrag Hausrat · Beteiligte" title="Wer ist beteiligt?" right={<span className="text-[8.5px] text-black/45">Beispiel</span>} />
-        <Box className="space-y-1.5 text-[9.5px]">
-          {shares.map(([role, name, i, pct, chf], k) => (
-            <T block key={role} f={k * 1.1} className="grid grid-cols-[20px_minmax(0,1fr)_64px_32px_34px] items-center gap-1.5">
-              <Avatar i={i} tone={k > 2 ? "gold" : "navy"} />
-              <span className="min-w-0 truncate">
-                <span className="font-semibold">{role}</span> <span className="text-black/50">· {name}</span>
-              </span>
-              <span className="h-1.5 overflow-hidden rounded-full bg-finly-lilac/60">
-                <span className="block h-full rounded-full bg-finly-navy" style={{ width: `${pct * 2}%` }} />
-              </span>
-              <span className="text-right text-black/55">{pct} %</span>
-              <span className="text-right font-semibold">{chf}</span>
-            </T>
-          ))}
-          <p className="flex justify-between border-t border-black/10 pt-1 font-semibold">
-            <span>Verteilt</span> <span>100 % · CHF 1’200</span>
-          </p>
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Speichern</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={2} className="p-3">
-        <Head crumb="Antrag Hausrat · Lea Baumann" title="Policiert: Courtage erwartet" />
-        <Steps items={["Offen", "Eingereicht", "Risikoprüfung", "Policiert"]} at={3} from={2} />
-        <T block f={3} className="mt-3">
-          <Box className="text-[10px]">
-            <p className="font-semibold">Courtage Hausrat 2027</p>
-            <Row k="Erwartet">CHF 1’200.00</Row>
-            <Row k="Fällig">31.03.2027</Row>
-            <Row k="Status">
-              <Tag tone="arbeit">Eingereicht</Tag>
-            </Row>
-          </Box>
-        </T>
-      </Scene>
-
-      <Scene i={3} className="p-3">
-        <Head crumb="Einnahmen · Courtage Hausrat 2027" title="Abrechnung eingetroffen" right={<T><Tag tone="erledigt">Bezahlt</Tag></T>} />
-        <Box className="space-y-1 text-[9.5px]">
-          {shares.slice(0, 3).map(([role, name, i, , chf], k) => (
-            <T block key={role} f={1 + k} className="flex items-center gap-1.5">
-              <Avatar i={i} /> <span className="flex-1">{name}</span> <span className="text-black/50">{role}</span>
-              <span className="w-12 text-right font-semibold">{chf}</span>
-              <CheckCircle2 className="h-3 w-3 text-emerald-600" />
-            </T>
-          ))}
-          <T block f={4} className="flex items-center justify-between border-t border-black/10 pt-1 text-black/55">
-            <span>Pool und Rückstellung gebucht</span> <span>480</span>
-          </T>
-        </Box>
-      </Scene>
-
-      <Scene i={4} className="p-3">
-        <Head crumb="Einnahmen · Meine Anteile" title="Sara Keller" />
-        <Box className="text-[9.5px]">
-          {[
-            ["Courtage Hausrat · Baumann", "540", "erledigt", "Bezahlt"],
-            ["Courtage Säule 3a · Roth", "910", "arbeit", "Erwartet"],
-            ["Courtage KVG · Graf", "220", "arbeit", "Erwartet"],
-          ].map(([n, chf, tone, st], k) => (
-            <T block key={n} f={k} className="grid grid-cols-[minmax(0,1fr)_auto_44px] items-center gap-2 border-b border-black/5 py-1.5 last:border-0">
-              <span className="truncate">{n}</span>
-              <Tag tone={tone}>{st}</Tag>
-              <span className="text-right font-semibold">{chf}</span>
-            </T>
-          ))}
-        </Box>
-        <T block f={3.5} className="mt-2 grid grid-cols-2 gap-2 text-[9.5px]">
-          <Box>
-            <p className="text-black/50">Erhalten</p>
-            <p className="text-[14px] font-semibold text-emerald-700">CHF 540</p>
-          </Box>
-          <Box>
-            <p className="text-black/50">Noch erwartet</p>
-            <p className="text-[14px] font-semibold text-finly-navy">CHF 1’130</p>
-          </Box>
-        </T>
-      </Scene>
-    </>
-  );
-}
-
-/* --------------------------- Anträge / Policen ----------------------- */
-
-function PolicyFlow() {
-  return (
-    <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Verwaltung · Anträge · Neu" title="Antrag hochladen" right={<Tag tone="lila">KI Beta</Tag>} />
-        <div className="grid gap-2.5 text-[10px] sm:grid-cols-[110px_minmax(0,1fr)]">
-          <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-finly-navy/30 bg-[#f4f5fb] p-2 text-center">
-            <Upload className="h-5 w-5 text-finly-navy" />
-            <T className="mt-1 flex items-center gap-1 rounded bg-white px-1.5 py-0.5 text-[9px] shadow">
-              <FileText className="h-3 w-3" /> Antrag_Hausrat.pdf
-            </T>
-          </div>
-          <Box className="space-y-1">
-            {[
-              ["Dokument gelesen", 1.5],
-              ["Anbieter erkannt: Beispiel Versicherung AG", 3],
-              ["Sparte erkannt: Hausrat", 4.5],
-              ["Vertragsdaten ausgelesen", 6],
-            ].map(([t, f]) => (
-              <T block key={t as string} f={f as number} className="flex items-center gap-1.5">
-                <Sparkles className="h-3 w-3 text-[#7a2aa8]" /> {t}
-              </T>
-            ))}
-          </Box>
-        </div>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Prüfen</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={1} className="p-3">
-        <Head crumb="Antrag Hausrat · Lea Baumann" title="Daten prüfen und freigeben" />
-        <Box className="text-[10px]">
-          {[
-            ["Kunde", "Lea Baumann"],
-            ["Versicherer", "Beispiel Versicherung AG"],
-            ["Beginn", "01.01.2027"],
-            ["Ablauf", "31.12.2029"],
-            ["Jahresprämie", "CHF 312.40"],
-          ].map(([k, val], n) => (
-            <Row key={k} k={k}>
-              <span className="flex items-center gap-1.5">
-                <T f={n}>{val}</T>
-                <span className="rounded bg-[#ecd2fb] px-1 text-[7.5px] font-semibold text-[#7a2aa8]">KI</span>
-              </span>
-            </Row>
-          ))}
-        </Box>
-        <p className="mt-1.5 text-[8.5px] text-black/45">Du prüfst jedes Feld, bevor der Antrag weitergeht.</p>
-        <div className="mt-1.5 flex justify-end">
-          <Navy>Freigeben</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={2} className="p-3">
-        <Head crumb="Antrag Hausrat · Lea Baumann" title="Status" />
-        <Steps items={["Offen", "Eingereicht", "Risikoprüfung", "Policiert"]} at={3} from={1} />
-        <T block f={5} className="mt-3">
-          <TaskCard title="AM: Hausrat / Beispiel Versicherung" who="NF" due="Innendienst" tags={["AM"]} />
-        </T>
-        <T block f={6} className="mt-1.5 text-[9px] text-black/50">
-          Aufgabe für den Innendienst automatisch erstellt.
-        </T>
-      </Scene>
-
-      <Scene i={3} className="p-3">
-        <Head crumb="Verwaltung · Policen" title="Police Hausrat" right={<Tag tone="erledigt">Aktiv</Tag>} />
-        <Box className="text-[10px]">
-          <Row k="Policennummer">HR-2027-0142</Row>
-          <Row k="Laufzeit">01.01.2027 – 31.12.2029</Row>
-          <Row k="Kündigungsrecht">
-            <T>jährlich, 3 Monate vor Ablauf</T>
-          </Row>
-          <Row k="Jahresprämie">CHF 312.40</Row>
-          <Row k="Dokumente">
-            <T f={2} className="flex items-center gap-1">
-              <Folder className="h-3 w-3" /> Police, Antrag
-            </T>
-          </Row>
-        </Box>
-      </Scene>
-
-      <Scene i={4} className="p-3">
-        <Head crumb="Aufgaben · Backlog" title="Fristen im Griff" />
-        <T block>
-          <Box className="text-[10px]">
-            <p className="flex items-center gap-1.5 font-semibold">
-              <Bell className="h-3.5 w-3.5 text-finly-navy" /> Ablauf Police HR-2027-0142
-            </p>
-            <p className="mt-1 text-black/65">
-              Diese Police läuft in drei Monaten ab. Bitte prüfe mit der Kundin, ob der Vertrag verlängert oder eine neue Police gesucht
-              werden soll.
-            </p>
-            <div className="mt-1.5 flex items-center gap-1.5">
-              <Avatar i="SK" /> <span className="text-[9px] text-black/50">fällig 30.09.2029</span>
-              <Tag tone="arbeit">Mittel</Tag>
-            </div>
-          </Box>
-        </T>
-        <T block f={3} className="mt-2 text-[9px] text-black/50">
-          Finly erstellt die Aufgabe automatisch vor Ablauf.
-        </T>
-      </Scene>
-    </>
-  );
-}
-
-/* ---------------------------- Ausschreibungen ------------------------ */
-
-function TenderFlow() {
-  const offers: [string, string, string, boolean][] = [
-    ["Versicherer A", "1’184.00", "500", false],
-    ["Versicherer B", "1’062.50", "500", true],
-    ["Versicherer C", "1’211.80", "1’000", false],
-  ];
-  return (
-    <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Kunden · Lea Baumann · Fahrzeuge" title="Aus der Analyse übernommen" />
-        <Box className="text-[10px]">
-          <p className="mb-1 flex items-center gap-1.5 font-semibold">
-            <Car className="h-3.5 w-3.5" /> VW Golf, Jahrgang 2021
-          </p>
-          <Row k="Lenkerin">Lea Baumann, Ausweis seit 2007</Row>
-          <Row k="Heute">Teilkasko, Selbstbehalt 1’000</Row>
-          <Row k="Wunsch">
-            <T>Vollkasko, Selbstbehalt 500</T>
-          </Row>
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Ausschreibung erstellen</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={1} className="p-3">
-        <Head crumb="Verwaltung · Ausschreibung Motorfahrzeug" title="Versicherer anfragen" right={<Tag tone="navy">Offen</Tag>} />
-        <Box className="space-y-1.5 text-[10px]">
-          {["Versicherer A", "Versicherer B", "Versicherer C"].map((n, k) => (
-            <span key={n} className="flex items-center gap-2">
-              <T f={k} className="flex h-3.5 w-3.5 items-center justify-center rounded bg-finly-navy text-white">
-                <Check className="h-2.5 w-2.5" />
-              </T>
-              {n}
-            </span>
-          ))}
-          <p className="text-[9px] text-black/50">Fahrzeug, Lenker und Deckung gehen mit jeder Anfrage mit.</p>
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Offertanfragen erstellen</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={2} className="p-3">
-        <Head crumb="Ausschreibung Motorfahrzeug" title="Offerten treffen ein" />
-        <Box className="text-[9.5px]">
-          <div className="grid grid-cols-[minmax(0,1fr)_64px_56px] gap-2 border-b border-black/10 pb-1 font-semibold text-black/50">
-            <span>Versicherer</span>
-            <span className="text-right">Prämie CHF</span>
-            <span className="text-right">Selbstbehalt</span>
-          </div>
-          {offers.map(([n, p, sb], k) => (
-            <T block key={n} f={k * 1.6} className="grid grid-cols-[minmax(0,1fr)_64px_56px] gap-2 py-1.5">
-              <span>{n}</span>
-              <span className="text-right">{p}</span>
-              <span className="text-right">{sb}</span>
-            </T>
-          ))}
-        </Box>
-      </Scene>
-
-      <Scene i={3} className="p-3">
-        <Head crumb="Ausschreibung Motorfahrzeug" title="Vergleich" />
-        <div className="grid gap-1.5 text-[9.5px] sm:grid-cols-3">
-          {offers.map(([n, p, sb, best]) => (
-            <Box key={n} className={cn(best && "ring-2 ring-finly-gold")}>
-              <p className="font-semibold">{n}</p>
-              <p className="text-[13px] font-semibold">CHF {p}</p>
-              <p className="text-black/50">Selbstbehalt {sb}</p>
-              {best && (
-                <T className="mt-1 inline-block rounded bg-finly-gold/30 px-1.5 py-0.5 text-[8.5px] font-semibold text-[#8a5a00]">Günstigste</T>
+                ) : (
+                  x
+                ),
               )}
-            </Box>
-          ))}
-        </div>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Offerte B wählen</Navy>
-        </div>
+            />
+          </>,
+        )}
       </Scene>
 
-      <Scene i={4} className="p-3">
-        <Head crumb="Verwaltung · Anträge" title="Antrag aus Offerte B" right={<Tag tone="navy">Offen</Tag>} />
-        <Box className="text-[10px]">
-          <Row k="Versicherer">Versicherer B</Row>
-          <Row k="Prämie">CHF 1’062.50</Row>
-          <Row k="Daten">
-            <T>aus Ausschreibung übernommen</T>
-          </Row>
-          <Row k="Ausschreibung">
-            <T f={2}>
-              <Tag tone="erledigt">Abgeschlossen</Tag>
-            </T>
-          </Row>
-        </Box>
-        <T block f={3.5} className="mt-2 text-[9px] text-black/50">
-          Ersparnis gegenüber heute: CHF 148.30 pro Jahr (Beispiel).
-        </T>
+      <Scene i={1}>
+        {shell(
+          <>
+            <DossierKanban />
+            <Drawer>
+              <TaskPanelHead title="Gespräch" />
+              <KV k="Verantwortlicher Benutzer">
+                <T className="inline-flex items-center gap-1">
+                  <Avatar i="S" /> Sara Keller
+                </T>
+              </KV>
+              <KV k="Verantwortlicher Team">
+                <T f={0.7}>Beratung</T>
+              </KV>
+              <KV k="Fälligkeitsdatum">
+                <T f={1.4}>08.01.2027</T>
+              </KV>
+              <KV k="Umfang">
+                <span className="inline-flex overflow-hidden rounded-[3px] bg-black/5 text-[6px]">
+                  <span className="bg-black/10 px-1">Kurz</span>
+                  <span className="px-1">Lang</span>
+                </span>
+              </KV>
+              <KV k="Priorität">
+                <T f={2.1}>
+                  <Badge tone="red">Hoch</Badge>
+                </T>
+              </KV>
+              <KV k="Aufgabentypen">
+                <Badge tone="yellow">Gespräch</Badge>
+              </KV>
+              <p className="mt-1 text-[7px]">Beschreibung</p>
+              <div className="mt-0.5 space-y-0.5 border-t border-black/15 pt-1 text-[6.5px] text-black/70">
+                <p>Aufgaben Berater</p>
+                <p>Aufgaben Innendienst</p>
+                <p>Aufgaben Kunde</p>
+              </div>
+              <Click className="absolute top-[38px] right-[14px] h-3 w-3" />
+            </Drawer>
+          </>,
+        )}
+      </Scene>
+
+      <Scene i={2}>
+        {shell(
+          <>
+            <DossierKanban>
+              <TaskCard title="Gespräch" who="S" date="08.01.2027" prio="Hoch" type="Gespräch" />
+            </DossierKanban>
+            <Drawer>
+              <TaskPanelHead title="Gespräch" />
+              <KV k="Verantwortlicher Benutzer">
+                <span className="flex items-center justify-between rounded-[3px] border border-finly-navy px-1 py-0.5">
+                  <span className="inline-flex items-center gap-1">
+                    <Avatar i="S" /> Sara Keller
+                  </span>
+                  <ChevronDown className="h-2.5 w-2.5" />
+                </span>
+              </KV>
+              <div className="relative ml-[80px] rounded-[4px] border border-black/10 bg-white py-0.5 text-[7px] shadow-lg">
+                {[
+                  ["S", "Sara Keller", "#8fb8f0"],
+                  ["M", "Marco Rossi", "#f0a35e"],
+                  ["N", "Nina Frei", "#8fd19e"],
+                ].map(([i, n, r], k) => (
+                  <T block f={k * 0.5} key={n} className={cn("relative flex items-center gap-1 px-1.5 py-[3px]", k === 1 && "bg-[#f1f3f5]")}>
+                    <Avatar i={i} ring={r} /> {n}
+                    {k === 1 && <NextClick />}
+                  </T>
+                ))}
+              </div>
+              <KV k="Verantwortlicher Team">Beratung</KV>
+              <KV k="Fälligkeitsdatum">08.01.2027</KV>
+            </Drawer>
+          </>,
+        )}
+      </Scene>
+
+      <Scene i={3}>
+        {shell(
+          <>
+            <DossierKanban>
+              <TaskCard title="Gespräch" who="M" date="08.01.2027" prio="Hoch" type="Gespräch" />
+            </DossierKanban>
+            <Drawer>
+              <KV k="Verantwortlicher Benutzer">
+                <span className="inline-flex items-center gap-1">
+                  <Avatar i="M" ring="#f0a35e" /> Marco Rossi
+                </span>
+              </KV>
+              <p className="mt-1 flex items-center gap-1 text-[7.5px] font-semibold">
+                Unteraufgaben <Plus className="h-2.5 w-2.5" />
+              </p>
+              <p className="mt-1 flex items-center gap-1 border-b border-black/10 pb-1.5 text-[7.5px] font-semibold">
+                Verbundene Aufgaben <Plus className="h-2.5 w-2.5" />
+              </p>
+              <p className="mt-1.5 text-[7.5px] font-semibold">Aktivität</p>
+              <div className="mt-1 rounded-[3px] border border-black/15 p-1 text-[7px]">
+                <T>
+                  <span className="rounded bg-finly-lilac px-0.5 font-medium text-finly-navy">@Marco Rossi</span>
+                </T>
+                <T f={1}> bitte die Unterlagen bis Freitag prüfen.</T>
+                <span className="mt-1 flex justify-end">
+                  <span className="rounded-[3px] border border-black/30 px-1.5 py-0.5 text-[6.5px]">Kommentieren</span>
+                </span>
+              </div>
+              <T block f={2.5} className="mt-1.5 flex items-start gap-1 border-l-2 border-[#69db7c] bg-[#ebfbee] p-1 text-[6.5px]">
+                <Avatar i="S" />
+                <span>
+                  <b className="font-semibold">sara@finpath.ch</b>
+                  <span className="block text-black/55">Kommentiert · gerade eben</span>
+                  <span className="text-finly-navy">@Marco Rossi</span> bitte die Unterlagen bis Freitag prüfen.
+                </span>
+              </T>
+              <div className="mt-1 flex items-start gap-1 border-l-2 border-[#69db7c] bg-[#ebfbee] p-1 text-[6.5px]">
+                <Avatar i="S" />
+                <span>
+                  <b className="font-semibold">sara@finpath.ch</b>
+                  <span className="block text-black/55">Erstellt · vor 2 Minuten</span>
+                </span>
+              </div>
+            </Drawer>
+          </>,
+        )}
+      </Scene>
+
+      <Scene i={4}>
+        <AppScreen active="Aufgaben">
+          <PageTitle title="Aufgaben" />
+          <Tabs items={["Alle Aufgaben", "Persönliche Aufgaben", "Arbeitsbereich Aufgaben"]} active="Persönliche Aufgaben" className="mb-1.5" />
+          <ViewToggle />
+          <Table
+            cols="1.6fr 1.3fr 1.1fr 0.7fr"
+            tools={
+              <TableTools
+                view="Persönliche Ansicht"
+                left={
+                  <span className="flex items-center gap-0.5 rounded-[3px] bg-finly-lilac px-1 py-0.5 text-[6px] whitespace-nowrap">
+                    Gruppiert nach <Badge tone="navy">Fälligkeitsdatum</Badge>, dann nach <Badge tone="navy">Priority</Badge>
+                  </span>
+                }
+              />
+            }
+            head={["Titel", <><Crown key="c" className="h-2 w-2" /> Prospekt</>, <><CalendarDays key="d" className="h-2 w-2" /> Fälligkeitsdatum</>, <><Clock3 key="p" className="h-2 w-2" /> Priority</>]}
+            rows={
+              <>
+                <TableRow cols="1fr" cells={["Freitag, 08.01.2027 (3)"]} className="bg-finly-lilac pl-[44%] text-[6.5px]" />
+                <TableRow cols="1fr" cells={[<Badge key="h" tone="red">Hoch</Badge>]} className="bg-finly-lilac/60 pl-[80%]" />
+                {[
+                  ["Gespräch", C],
+                  ["Rückruf Offerte Hausrat", "Tim Weber"],
+                  ["Unterlagen Säule 3a", "Julia Graf"],
+                ].map(([t, p], k) => (
+                  <T block f={k * 0.8} key={t}>
+                    <TableRow cols="1.6fr 1.3fr 1.1fr 0.7fr" cells={[t, <LinkChip key="p">{p}</LinkChip>, "", ""]} />
+                  </T>
+                ))}
+              </>
+            }
+          />
+        </AppScreen>
       </Scene>
     </>
   );
 }
 
-/* --------------------------------- Leads ----------------------------- */
+/* -------------------------------- Leads -------------------------------- */
+
+function Dashboard({ children }: { children?: ReactNode }) {
+  return (
+    <AppScreen active="Dashboard">
+      <PageTitle title="Dashboard" />
+      <p className="mb-1.5 text-[11px] font-bold">Hello sara@finpath.ch</p>
+      <div className="grid grid-cols-[1fr_1fr] gap-1.5 sm:grid-cols-[1fr_1fr_1fr]">
+        <Card>
+          <p className="flex items-center gap-1 border-b border-black/60 pb-1">
+            <span className="text-[20px] leading-none font-bold">8.</span>
+            <span className="text-[7px] leading-tight">
+              2027
+              <br />
+              <b className="text-[8px]">Januar</b>
+            </span>
+          </p>
+          <span className="mt-1.5 flex items-center justify-between rounded-[3px] bg-finly-navy px-1.5 py-1 text-[6.5px] font-semibold text-white">
+            <span className="flex items-center gap-0.5">
+              <FileText className="h-2 w-2" /> Analyse starten
+            </span>
+            <ChevronDown className="h-2 w-2" />
+          </span>
+          <span className="relative mt-1 flex items-center justify-center gap-0.5 rounded-[3px] bg-finly-lilac px-1.5 py-1 text-[6.5px] font-semibold text-finly-navy">
+            Lead erstellen <UserPlus className="h-2 w-2" />
+            {children}
+          </span>
+        </Card>
+        <Card className="max-sm:hidden">
+          <p className="mb-1 text-center text-[6.5px]">‹ Januar 2027 ›</p>
+          <div className="grid grid-cols-7 gap-y-0.5 text-center text-[5.5px]">
+            {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((d) => (
+              <span key={d} className="text-black/45">
+                {d}
+              </span>
+            ))}
+            {Array.from({ length: 35 }, (_, k) => {
+              const d = k - 3;
+              return (
+                <span key={k} className={cn(k % 7 >= 5 && "text-[#e03131]", d === 8 && "rounded-full bg-finly-navy text-white")}>
+                  {d >= 1 && d <= 31 ? d : ""}
+                </span>
+              );
+            })}
+          </div>
+        </Card>
+        <Card title="Neue Leads" right={<Badge>Neu</Badge>}>
+          <div className="border-t border-black/60 text-[6.5px]">
+            {[
+              ["Daniel Roth", "Direktkontakt", "violet"],
+              ["Anna Muster", "Marketingkampagne", "teal"],
+              ["Tim Weber", "Direktkontakt", "violet"],
+            ].map(([n, s, t]) => (
+              <p key={n} className="flex items-center justify-between gap-1 border-b border-black/5 py-1">
+                <span className="truncate">{n}</span> <Badge tone={t as BadgeTone}>{s}</Badge>
+              </p>
+            ))}
+          </div>
+        </Card>
+      </div>
+    </AppScreen>
+  );
+}
+
+function LeadDetail({ status, children }: { status: ReactNode; children?: ReactNode }) {
+  return (
+    <AppScreen active="Leads">
+      <PageTitle title="Julia Graf" />
+      <div className="mb-1.5 flex flex-wrap items-center gap-1 text-[6.5px]">
+        Status {status}
+        <span className="ml-auto flex gap-1">
+          <NavyButton icon={FileText}>Analyse starten</NavyButton>
+          <LilacButton icon={UserPlus} className="max-sm:hidden">
+            Zu Kunde konvertieren
+          </LilacButton>
+        </span>
+      </div>
+      {children}
+    </AppScreen>
+  );
+}
 
 function LeadsFlow() {
   return (
     <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Leads" title="Neue Leads" right={<Navy><Plus className="h-3 w-3" /> Lead</Navy>} />
-        <Box className="text-[9.5px]">
-          {[
-            ["Julia Graf", "Kontaktformular", "Neu", "navy"],
-            ["Daniel Roth", "Marketingkampagne", "Kontakt", "arbeit"],
-            ["Eva Steiner", "Direktkontakt", "Warten", "backlog"],
-          ].map(([n, src, st, tone]) => (
-            <div key={n} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1.5 border-b border-black/5 py-1.5 last:border-0">
-              <span className="truncate font-semibold">{n}</span>
-              <Tag tone="mint">{src}</Tag>
-              <Tag tone={tone}>{st}</Tag>
+      <Scene i={0}>
+        <Dashboard>
+          <NextClick />
+        </Dashboard>
+      </Scene>
+
+      <Scene i={1}>
+        <div className="relative h-full">
+          <Dashboard />
+          <Modal title="Lead hinzufügen">
+            <div className="space-y-1.5">
+              <Field label="Vorname *">
+                <T>Julia</T>
+              </Field>
+              <Field label="Nachname *">
+                <T f={0.8}>Graf</T>
+              </Field>
+              <Field label="Template" select />
+              <Field label="Quelle *" select>
+                <T f={1.6}>Empfehlung</T>
+              </Field>
+              <p className="flex justify-end">
+                <NavyButton click>Erstellen</NavyButton>
+              </p>
             </div>
-          ))}
-        </Box>
-      </Scene>
-
-      <Scene i={1} className="p-3">
-        <Head crumb="Leads · Neu" title="Lead erfassen" />
-        <div className="grid gap-2 text-[10px] sm:grid-cols-2">
-          <Input label="Vorname" value="Tim" f={0} />
-          <Input label="Nachname" value="Weber" f={1} />
-          <Input label="Telefon" value="079 000 00 00" f={2} />
-          <Input label="Quelle" value="Empfehlung von Lea Baumann" f={3} />
-          <Input label="Berater" value="Sara Keller" f={4.5} className="sm:col-span-2" />
-        </div>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Speichern</Navy>
+          </Modal>
         </div>
       </Scene>
 
-      <Scene i={2} className="grid items-center gap-3 p-3 sm:grid-cols-[140px_minmax(0,1fr)]">
-        <Phone_>
-          <p className="text-center text-[8px] text-black/45">Finly · Lead</p>
-          <p className="mt-1 text-center text-[10px] font-semibold">Tim Weber</p>
-          <T block className="mx-auto mt-2 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-white">
-            <Phone className="h-4 w-4" />
-          </T>
-          <T block f={1} className="mt-1 text-center text-[8px] text-black/50">
-            Anruf läuft · 03:12
-          </T>
-        </Phone_>
-        <Box className="text-[10px]">
-          <p className="mb-1 font-semibold">Interaktion erfassen</p>
-          <Row k="Art">
-            <T f={2}>Telefon</T>
-          </Row>
-          <Row k="Interesse">
-            <T f={3} className="flex gap-0.5">
-              {[1, 2, 3, 4, 5].map((s) => (
-                <Star key={s} className={cn("h-3 w-3", s <= 4 ? "fill-finly-gold text-finly-gold" : "text-black/20")} />
-              ))}
-            </T>
-          </Row>
-          <Row k="Notiz">
-            <T f={4}>Erstgespräch am 08.01.2027</T>
-          </Row>
-          <div className="mt-1 flex justify-end">
-            <Navy>Speichern</Navy>
+      <Scene i={2}>
+        <LeadDetail status={<Badge>Neu</Badge>}>
+          <Card title="Interaktion planen" className="mb-1.5">
+            <div className="flex items-center gap-1.5">
+              <Field label="Typ" select className="w-20">
+                <T>Anruf</T>
+              </Field>
+              <Field label="Datum" className="w-24">
+                <T f={0.8}>11/01/2027 10:00</T>
+              </Field>
+              <LilacButton className="ml-auto" click>
+                Speichern
+              </LilacButton>
+            </div>
+          </Card>
+          <div className="grid grid-cols-[1.6fr_1fr] gap-1.5">
+            <Card title="Grunddaten">
+              <div className="grid grid-cols-3 gap-1 text-[6.5px]">
+                <span>
+                  <b className="block font-semibold">Vorname</b>Julia
+                </span>
+                <span>
+                  <b className="block font-semibold">Nachname</b>Graf
+                </span>
+                <span>
+                  <b className="block font-semibold">Ansprache</b>-
+                </span>
+              </div>
+              <p className="mt-1 text-[6.5px] font-semibold">Zugewiesen an:</p>
+              <p className="flex items-center gap-0.5 text-[6px]">
+                <Avatar i="S" className="h-3 w-3" /> SARA@FINPATH.CH
+              </p>
+            </Card>
+            <Card title="Quelle">
+              <LinkChip>Anna Muster</LinkChip>
+              <p className="mt-1 text-[7px] font-semibold">Kontaktdaten</p>
+              <p className="text-[6.5px] text-black/60">julia.graf@example.ch</p>
+            </Card>
           </div>
-        </Box>
+        </LeadDetail>
       </Scene>
 
-      <Scene i={3} className="p-3">
-        <Head crumb="Leads · Tim Weber" title="Status und Potenzial" />
-        <Steps items={["Neu", "Kontakt", "Warten", "Abgeschlossen"]} at={1} from={1} />
-        <Box className="mt-3 text-[10px]">
-          <p className="mb-1 font-semibold">Potenzial</p>
-          <Row k="Thema">
-            <T f={1.5}>Säule 3a eröffnen</T>
-          </Row>
-          <Row k="Schätzwert">
-            <T f={2.5}>CHF 800</T>
-          </Row>
-          <Row k="Wahrscheinlichkeit">
-            <T f={3.5}>60 %</T>
-          </Row>
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Zum Kunden machen</Navy>
-        </div>
+      <Scene i={3}>
+        <AppScreen active="Leads">
+          <PageTitle title="Leads" />
+          <p className="mb-1 flex items-center gap-0.5 text-[6.5px]">Filter</p>
+          <div className="grid grid-cols-3 gap-1.5">
+            {[
+              ["Neu", "gray", [["Daniel Roth", "Direktkontakt", "S"]]],
+              ["Kontakt", "lilac", [["Anna Muster", "Marketingkampagne - 3a", "N"], ["Julia Graf", "Empfehlung", "S"]]],
+              ["Abwarten", "orange", [["Tim Weber", "Empfehlung", "M"]]],
+            ].map(([col, tone, cards]) => (
+              <div key={col as string} className="min-w-0 rounded-lg bg-white p-1 shadow-[0_1px_6px_rgba(0,0,0,0.08)]">
+                <Badge tone={tone as BadgeTone} className="mb-1 flex! justify-center">
+                  {col as string}
+                </Badge>
+                <div className="space-y-1">
+                  {(cards as string[][]).map(([n, s, w]) => {
+                    const card = (
+                      <div className="rounded-md border border-black/10 p-1 text-[6.5px]">
+                        <p className="mb-0.5 truncate">{n}</p>
+                        <p className="flex items-center gap-0.5 truncate">
+                          <Mail className="h-2 w-2 shrink-0" /> {s}
+                        </p>
+                        <p className="mt-0.5 flex items-center gap-0.5">
+                          <Avatar i={w} className="h-3 w-3" /> <span className="truncate">{w === "S" ? "sara" : w === "N" ? "nina" : "marco"}@finpath.ch</span>
+                        </p>
+                      </div>
+                    );
+                    return n === "Julia Graf" ? (
+                      <T block key={n} f={1} className="rounded-md ring-2 ring-finly-navy/40">
+                        {card}
+                      </T>
+                    ) : (
+                      <div key={n}>{card}</div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </AppScreen>
       </Scene>
 
-      <Scene i={4} className="p-3">
-        <Head crumb="Kunden" title="Tim Weber ist jetzt Kunde" right={<Tag tone="erledigt">Kunde</Tag>} />
-        <Box className="space-y-1 text-[10px]">
-          {["Kontaktdaten übernommen", "Quelle: Empfehlung von Lea Baumann", "Interaktionen und Potenzial übernommen"].map((t, k) => (
-            <T block key={t} f={k} className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> {t}
-            </T>
-          ))}
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Analyse starten</Navy>
-        </div>
+      <Scene i={4}>
+        <LeadDetail
+          status={
+            <span className="relative inline-flex items-center gap-0.5">
+              <Badge tone="lilac">Kontakt</Badge> <ChevronDown className="h-2 w-2" />
+              <Menu
+                className="top-3 left-0 w-[80px]!"
+                pick={3}
+                items={[
+                  <Badge key="a">Neu</Badge>,
+                  <Badge key="b" tone="lilac">Kontakt</Badge>,
+                  <Badge key="c" tone="orange">Abwarten</Badge>,
+                  <Badge key="d" tone="green">Konvertiert</Badge>,
+                  <Badge key="e" tone="red">Abgelehnt</Badge>,
+                ]}
+              />
+            </span>
+          }
+        >
+          <Card title="Interaktionen" right={<Plus className="h-2.5 w-2.5" />} className="mt-1 ml-auto w-[62%]">
+            <p className="flex items-center gap-1 border-t border-black/10 pt-1 text-[6.5px]">
+              <Phone className="h-2.5 w-2.5" /> Anruf · 11.01.2027 10:00
+              <span className="ml-auto text-[#2b8a3e]">✓</span>
+            </p>
+          </Card>
+        </LeadDetail>
       </Scene>
     </>
   );
 }
 
-/* ----------------------------- Kundendossier ------------------------- */
+/* ------------------------------ Kundendossier --------------------------- */
 
-const dossierTabs = ["Übersicht", "Produkte", "Dokumente", "Analysen"];
-
-function DossierTabs({ at }: { at: number }) {
+function Dossier({ tab, active = "Kunde", children, crumb }: { tab: string; active?: string; children: ReactNode; crumb?: string }) {
   return (
-    <div className="mb-2 flex gap-1 overflow-hidden text-[9px]">
-      {dossierTabs.map((t, k) => (
-        <span key={t} className={cn("rounded-full px-2 py-0.5", k === at ? "bg-finly-navy font-semibold text-white" : "bg-[#f4f5fb] text-black/55")}>
-          {t}
-        </span>
-      ))}
-    </div>
+    <AppScreen set="customer" active={active} tabs={dossierTabs} tab={tab}>
+      <PageTitle title={C} crumb={crumb} caret right={<Search className="h-3 w-3" />} />
+      {children}
+    </AppScreen>
+  );
+}
+
+function SourceChip() {
+  return (
+    <span className="inline-flex items-center gap-0.5 rounded-full border border-[#e9c46a] bg-[#fff9db] px-1 text-[5px] font-semibold text-black/70 uppercase">
+      ● Lea Baumann am Montag, 04.01.2027 →
+    </span>
   );
 }
 
 function DossierFlow() {
   return (
     <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Kunden" title="Lea Baumann" right={<Avatar i="LB" tone="gold" />} />
-        <DossierTabs at={0} />
-        <div className="grid gap-2 text-[9.5px] sm:grid-cols-3">
-          <Box>
-            <p className="font-semibold">Profil</p>
-            <p className="text-black/55">38 Jahre, Zürich</p>
-            <p className="text-black/55">Pflegefachfrau, 80 %</p>
-          </Box>
-          <T block>
-            <Box>
-              <p className="font-semibold">Geplant</p>
-              <p className="text-black/55">Jahresgespräch 12.01.</p>
-            </Box>
-          </T>
-          <T block f={1}>
-            <Box>
-              <p className="font-semibold">Potenzial</p>
-              <p className="text-black/55">Säule 3a · CHF 900</p>
-            </Box>
-          </T>
-        </div>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Produkte</Navy>
-        </div>
+      <Scene i={0}>
+        <AppScreen active="Kunden">
+          <PageTitle title="Kunden" />
+          <span className="mb-1.5 inline-flex rounded-[3px] bg-black/10 p-0.5 text-[6.5px]">
+            <span className="flex items-center gap-0.5 rounded-[2px] bg-white px-1">
+              <User className="h-2 w-2" /> Privatkunden
+            </span>
+            <span className="flex items-center gap-0.5 px-1">
+              <Building2 className="h-2 w-2" /> Firmenkunden
+            </span>
+          </span>
+          <Table
+            cols="1.3fr 1.3fr 1fr 0.8fr 1.4fr"
+            tools={<TableTools view="Allgemeine Ansicht" />}
+            head={["Name", "Erstellt am", "Geburtstag", "Geschlecht", "E-Mail"]}
+            rows={[
+              [<Click key="l">{C}</Click>, "Mo, 04.01.2027", "12.03.1990", "Weiblich", "lea.baumann@example.ch"],
+              ["Tim Weber", "Di, 29.12.2026", "02.07.1985", "Männlich", "tim.weber@example.ch"],
+              ["Anna Muster", "Mo, 21.12.2026", "18.11.1993", "Weiblich", "anna.muster@example.ch"],
+              ["Daniel Roth", "Do, 17.12.2026", "05.05.1978", "Männlich", "daniel.roth@example.ch"],
+            ]}
+          />
+        </AppScreen>
       </Scene>
 
-      <Scene i={1} className="p-3">
-        <Head crumb="Kunden · Lea Baumann" title="Produkte" />
-        <DossierTabs at={1} />
-        <Box className="text-[9.5px]">
-          {[
-            ["KVG", "Beispiel Kasse", "31.12.2026", "rot"],
-            ["Hausrat", "Beispiel Versicherung AG", "31.12.2029", "erledigt"],
-            ["Motorfahrzeug", "Versicherer B", "31.12.2027", "erledigt"],
-          ].map(([s, v, d, tone], k) => (
-            <T block key={s} f={k} className="grid grid-cols-[70px_minmax(0,1fr)_auto] items-center gap-2 border-b border-black/5 py-1.5 last:border-0">
-              <span className="font-semibold">{s}</span>
-              <span className="truncate text-black/55">{v}</span>
-              <Tag tone={tone}>bis {d}</Tag>
+      <Scene i={1}>
+        <Dossier tab="Übersicht">
+          <p className="-mt-1 mb-1 flex justify-end">
+            <NavyButton icon={FileText}>Analyse starten ▾</NavyButton>
+          </p>
+          <Card title="Interaktion planen" className="mb-1.5">
+            <div className="flex items-center gap-1.5">
+              <Field label="Typ" select className="w-20">
+                Anruf
+              </Field>
+              <Field label="Datum" className="w-24">
+                08/01/2027 09:30
+              </Field>
+              <LilacButton className="ml-auto">Speichern</LilacButton>
+            </div>
+          </Card>
+          <div className="grid grid-cols-[1.7fr_1fr] gap-1.5">
+            <Card title="Kundenprofil">
+              <p className="border-b border-black/20 text-[6.5px] text-black/70">Kundeninformationen</p>
+              <div className="mt-1 grid grid-cols-3 gap-1 text-[6px]">
+                {[
+                  ["Sprachen", "Deutsch"],
+                  ["Begrüssung", "Frau"],
+                  ["Nachname", "Baumann"],
+                  ["Vorname", "Lea"],
+                  ["Geburtstag", "12.03.1990"],
+                  ["Zivilstand", "Verheiratet"],
+                ].map(([k, val], n) => (
+                  <T key={k} f={n * 0.4}>
+                    <span className="block text-black/55">{k}</span>
+                    {val}
+                  </T>
+                ))}
+              </div>
+            </Card>
+            <Card title="Neue Aufgaben">
+              <p className="text-[6.5px] text-finly-navy">Alle Kundenaufgaben</p>
+              <T block f={2} className="mt-1">
+                <LinkChip icon={SquareCheck}>Gespräch</LinkChip>
+              </T>
+            </Card>
+          </div>
+          <Click className="absolute top-[34px] left-[34px] block h-3 w-3 sm:left-[46px]" />
+        </Dossier>
+      </Scene>
+
+      <Scene i={2}>
+        <Dossier tab="" active="KVG & VVG" crumb="Gesundheitsprofil">
+          <div className="grid grid-cols-2 gap-1.5">
+            <Card title="Generelle Informationen">
+              <SourceChip />
+              <div className="mt-1 grid grid-cols-3 gap-1 text-[6px]">
+                {[
+                  ["Lifestyle", "Normal"],
+                  ["Grösse", "168 cm"],
+                  ["Tabakkonsum", "Nein"],
+                ].map(([k, val]) => (
+                  <span key={k}>
+                    <span className="block text-black/55">{k}</span>
+                    {val}
+                  </span>
+                ))}
+              </div>
+            </Card>
+            <Card title="Angaben zum Arzt">
+              <SourceChip />
+              <div className="mt-1 grid grid-cols-2 gap-1 text-[6px]">
+                <span>
+                  <span className="block text-black/55">Hausarzt</span>Praxis Muster
+                </span>
+                <span>
+                  <span className="block text-black/55">Ort</span>Zürich
+                </span>
+              </div>
+            </Card>
+            <T block className="col-span-2">
+              <Card title="Personalisierung" right={<SourceChip />}>
+                <div className="grid grid-cols-3 gap-1 text-[6px]">
+                  {[
+                    ["Spitalabteilung", "Allgemein"],
+                    ["Wunschmodell", "Hausarzt"],
+                    ["Wunsch Franchise", "1'500"],
+                  ].map(([k, val]) => (
+                    <span key={k}>
+                      <span className="block text-black/55">{k}</span>
+                      {val}
+                    </span>
+                  ))}
+                </div>
+              </Card>
             </T>
-          ))}
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Interaktion planen</Navy>
-        </div>
+          </div>
+        </Dossier>
       </Scene>
 
-      <Scene i={2} className="p-3">
-        <Head crumb="Kunden · Lea Baumann" title="Interaktion planen" />
-        <div className="grid gap-2 text-[10px] sm:grid-cols-2">
-          <Input label="Art" value="Telefon" f={0} />
-          <Input label="Geplant am" value="08.01.2027, 09:00" f={1} />
-          <Input label="Notiz" value="KVG-Wechsel besprechen" f={2.5} className="sm:col-span-2" />
-        </div>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Speichern</Navy>
-        </div>
+      <Scene i={3}>
+        <Dossier tab="Produkte" crumb="Produkte">
+          <p className="text-[10px] font-bold">Versicherungen</p>
+          <Tabs items={["Ausschreibungen", "Offerten", "Anträge", "Policen"]} active="Policen" className="mb-1.5" />
+          <div className="mb-1.5 rounded-[3px] bg-[#fff9db] p-1.5 text-[6.5px]">
+            <p className="mb-1 text-[#c48a10]">ⓘ Folgende bestehende Deckungen wurden aus Analysen erkannt. Wollen Sie die Policen hinterlegen?</p>
+            {[
+              ["Krankenversicherung", "green"],
+              ["Haftpflicht", "red"],
+              ["Haushalt", "lilac"],
+            ].map(([s, t], k) => (
+              <T block f={k * 0.7} key={s} className="flex items-center justify-between py-0.5">
+                <span className="flex gap-1">
+                  <Badge tone={t as BadgeTone}>{s}</Badge> <Badge>Versicherer {"ABC"[k]}</Badge>
+                </span>
+                <LilacButton icon={FileText} className="px-1! py-px! text-[6px]!">
+                  Erstellen
+                </LilacButton>
+              </T>
+            ))}
+          </div>
+          <Table cols="1fr 1fr 0.8fr 1fr" head={["Name", "Nummer", "Status", "Sparte"]} rows={[["Keine Einträge", "", "", ""]]} />
+        </Dossier>
       </Scene>
 
-      <Scene i={3} className="p-3">
-        <Head crumb="Kunden · Lea Baumann" title="Dokumente" />
-        <DossierTabs at={2} />
-        <div className="grid grid-cols-2 gap-1.5 text-[9.5px] sm:grid-cols-4">
-          {[
-            ["Policen", 4],
-            ["Anträge", 2],
-            ["Steuern", 3],
-            ["Ausweise", 1],
-          ].map(([n, c], k) => (
-            <T block key={n as string} f={k}>
-              <Box className="flex items-center gap-1.5">
-                <Folder className="h-4 w-4 text-finly-navy" />
-                <span className="flex-1 font-semibold">{n}</span>
-                <span className="text-black/45">{c}</span>
-              </Box>
-            </T>
-          ))}
-        </div>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Analysen</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={4} className="p-3">
-        <Head crumb="Kunden · Lea Baumann" title="Analysen und Beratungen" />
-        <DossierTabs at={3} />
-        <Box className="text-[9.5px]">
-          {[
-            ["Bedarfsanalyse 2027", "12.01.2027", "Abgeschlossen", "erledigt"],
-            ["Beratungsbericht (Advisely)", "12.01.2027", "Freigegeben", "lila"],
-            ["Bedarfsanalyse 2026", "15.01.2026", "Abgeschlossen", "backlog"],
-          ].map(([n, d, st, tone], k) => (
-            <T block key={n} f={k} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-black/5 py-1.5 last:border-0">
-              <span className="truncate">
-                <span className="font-semibold">{n}</span> <span className="text-black/45">· {d}</span>
-              </span>
-              <Tag tone={tone}>{st}</Tag>
-            </T>
-          ))}
-        </Box>
+      <Scene i={4}>
+        <Dossier tab="Analysen" crumb="Analysen">
+          <Table
+            cols="1.3fr 1fr 1.3fr"
+            tools={<TableTools left={<LinkChip icon={Check}>{C}</LinkChip>} />}
+            head={["Erstellt am", "Status", <><Crown key="c" className="h-2 w-2" /> Berater</>]}
+            rows={[
+              ["Montag, 04.01.2027", <T key="a"><Badge tone="green">Aktiv</Badge></T>, "sara@finpath.ch"],
+              ["Mittwoch, 02.12.2026", <Badge key="b">Signiert</Badge>, "sara@finpath.ch"],
+              ["Freitag, 04.07.2025", <Badge key="c" tone="lilac">Abgeschlossen</Badge>, "nina@finpath.ch"],
+            ]}
+          />
+        </Dossier>
       </Scene>
     </>
   );
 }
 
-/* ------------------------------- Beratungen -------------------------- */
+/* -------------------------------- Beratungen ------------------------------ */
 
 function ConsultationsFlow() {
-  const week: [string, string, number][] = [
-    ["Mo 11.01.", "Julia Graf", 100],
-    ["Di 12.01.", "Tim Weber", 40],
-    ["Di 12.01.", "Lea Baumann", 70],
-  ];
   return (
     <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Beratungen" title="Diese Woche" />
-        <Box className="text-[9.5px]">
-          {week.map(([d, n, p], k) => (
-            <T block key={n} f={k} className="grid grid-cols-[58px_minmax(0,1fr)_72px_28px] items-center gap-2 border-b border-black/5 py-1.5 last:border-0">
-              <span className="text-black/50">{d}</span>
-              <span className="truncate font-semibold">{n}</span>
-              <span className="h-1.5 overflow-hidden rounded-full bg-finly-lilac/60">
-                <span className={cn("block h-full rounded-full", p === 100 ? "bg-emerald-500" : "bg-finly-gold")} style={{ width: `${p}%` }} />
+      <Scene i={0}>
+        <AppScreen active="Beratungen">
+          <PageTitle title="Beratungen" />
+          <Table
+            cols="1.1fr 0.9fr 1fr 1fr 0.9fr 0.9fr"
+            tools={<TableTools />}
+            head={["Kunde", "Erstellt am", "Geplant um", "Analysestatus", "Berater", "Erinnerungskanal"]}
+            rows={[
+              [<Click key="l">{C}</Click>, "04.01.2027", "08.01.2027 09:30", <Badge key="s" tone="green">Aktiv</Badge>, "Sara Keller", "E-Mail"],
+              ["Tim Weber", "29.12.2026", "12.01.2027 18:00", <Badge key="s">Signiert</Badge>, "Marco Rossi", "SMS"],
+              ["Anna Muster", "21.12.2026", "14.01.2027 17:15", <Badge key="s" tone="lilac">Abgeschlossen</Badge>, "Nina Frei", "WhatsApp"],
+            ]}
+          />
+        </AppScreen>
+      </Scene>
+
+      <Scene i={1}>
+        <AppScreen active="Dashboard">
+          <PageTitle title="Dashboard" />
+          <div className="grid grid-cols-[1fr_1.5fr] gap-1.5">
+            <Card title="Anstehende Interaktionen">
+              {[
+                ["8", "Januar", `${C} Beratung`, "09:30"],
+                ["11", "Januar", "Julia Graf anrufen", "10:00"],
+              ].map(([d, m, t, h], k) => (
+                <T block f={k} key={t} className="border-b border-black/10 py-1 text-[6.5px]">
+                  <p className="flex items-center gap-1">
+                    <span className="text-[9px] leading-none">{d}</span>
+                    <span className="truncate">{t}</span>
+                  </p>
+                  <p className="flex items-center gap-1 text-black/55">
+                    {m} <Clock3 className="h-2 w-2" /> {h}
+                    <Phone className="h-2 w-2" />
+                    <span className="ml-auto text-[#2b8a3e]">✓</span>
+                    <span className="text-[#e03131]">✕</span>
+                  </p>
+                </T>
+              ))}
+            </Card>
+            <Card title="Meine Aufgaben">
+              {[
+                ["Gespräch", "Todo", "lilac", "08.01.2027"],
+                ["Unterlagen Säule 3a", "Backlog", "gray", "15.01.2027"],
+                ["Ablauf Police Hausrat", "Backlog", "gray", "01.06.2027"],
+              ].map(([t, s, tone, d]) => (
+                <p key={t} className="flex items-center gap-1 border-b border-black/10 py-1 text-[6.5px]">
+                  <Check className="h-2 w-2 rounded-full border border-black/40" /> {t} <Badge tone={tone as BadgeTone}>{s}</Badge>
+                  <span className="ml-auto text-black/55">{d}</span>
+                </p>
+              ))}
+            </Card>
+          </div>
+        </AppScreen>
+      </Scene>
+
+      <Scene i={2}>
+        <AppScreen set="analysis" active="Erwartungen">
+          <PageTitle title="Erwartungen" />
+          <div className="grid grid-cols-3 gap-1.5">
+            {["Geld für Hobbies", "Höheres Einkommen", "Steuern optimieren", "Ruhestand versorgen", "Einkommen absichern", "Wohneigentum erwerben"].map((t, k) => (
+              <div key={t} className="relative rounded-lg border border-black/10 p-1.5 text-center text-[6.5px]">
+                <span className="mx-auto mb-1 block h-5 w-8 rounded bg-[linear-gradient(135deg,#f4f4f6,#e9e2c9)]" />
+                {t}
+                {[0, 2, 4].includes(k) ? (
+                  <T f={k / 2} className="absolute top-1 right-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-finly-navy text-white">
+                    <Check className="h-1.5 w-1.5" />
+                  </T>
+                ) : (
+                  <span className="absolute top-1 right-1 h-2.5 w-2.5 rounded-full border border-black/40" />
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="mt-1.5 flex justify-center">
+            <span className="rounded-[3px] bg-[#e5b43f] px-2 py-0.5 text-[6.5px] font-semibold text-white">Ein wenig konkreter?</span>
+          </p>
+          <p className="absolute right-2.5 bottom-2.5">
+            <NavyButton click>Next →</NavyButton>
+          </p>
+        </AppScreen>
+      </Scene>
+
+      <Scene i={3}>
+        <AppScreen set="analysis" active="Personalien">
+          <PageTitle title="Personalien" />
+          <div className="mb-2 flex items-center gap-1 text-[6.5px]">
+            {["Persona", "Stammdaten", "Erwerbstätigkeit"].map((s, k) => (
+              <span key={s} className="flex flex-1 items-center gap-1">
+                <span className={cn("flex h-3.5 w-3.5 items-center justify-center rounded-full border", k === 0 ? "border-finly-navy" : "border-black/30")}>
+                  <User className="h-2 w-2" />
+                </span>
+                {s}
+                {k < 2 && <span className="h-px flex-1 bg-black/30" />}
               </span>
-              <span className="text-right text-black/55">{p} %</span>
-            </T>
-          ))}
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Tim Weber öffnen</Navy>
-        </div>
+            ))}
+          </div>
+          <p className="mb-1 text-[7px] font-semibold">Deine persönlichen Angaben</p>
+          <div className="grid grid-cols-3 gap-1.5">
+            <Field label="Vorname *">
+              <T>Lea</T>
+            </Field>
+            <Field label="Nachname *">
+              <T f={0.7}>Baumann</T>
+            </Field>
+            <Field label="Geburtsdatum">
+              <T f={1.4}>12.03.1990</T>
+            </Field>
+          </div>
+          <p className="mt-1.5 text-[7px] font-semibold">Zivilstand</p>
+          <Field label="Zivilstand" select className="mt-1 w-24">
+            <T f={2.1}>Verheiratet</T>
+          </Field>
+          <p className="mt-1.5 text-[7px]">Hast du Kinder?</p>
+          <p className="mt-1 flex gap-1.5 text-[6.5px]">
+            <T f={2.8} className="rounded-[3px] bg-[#5c4fc4] px-1.5 py-0.5 font-semibold text-white">Ja!</T>
+            <span className="rounded-[3px] px-1.5 py-0.5 shadow">Nein!</span>
+          </p>
+          <p className="absolute right-2.5 bottom-2.5">
+            <NavyButton>Next →</NavyButton>
+          </p>
+        </AppScreen>
       </Scene>
 
-      <Scene i={1} className="p-3">
-        <Head crumb="Beratungen · Tim Weber" title="Analyse zu 40 % erfasst" />
-        <Box className="space-y-1 text-[9.5px]">
-          {[
-            ["Personalien", true],
-            ["Ziele", true],
-            ["Einkommen und Budget", false],
-            ["Bestehende Policen", false],
-          ].map(([t, ok]) => (
-            <span key={t as string} className="flex items-center gap-1.5">
-              {ok ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> : <Clock className="h-3.5 w-3.5 text-[#9a6a07]" />} {t}
-            </span>
-          ))}
-          <T block f={2} className="rounded bg-finly-gold/20 px-1.5 py-1">
-            Fehlt: Lohnausweis, Policen Hausrat und Auto
-          </T>
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Unterlagenliste senden</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={2} className="grid items-center gap-3 p-3 sm:grid-cols-[minmax(0,1fr)_140px]">
-        <Box className="text-[10px]">
-          <p className="mb-1 font-semibold">Erinnerung an den Kunden</p>
-          <Row k="Kanal">
-            <span className="flex gap-1">
-              <span className="rounded bg-black/5 px-1.5">Mail</span>
-              <T className="rounded bg-finly-navy px-1.5 text-white">SMS</T>
-              <span className="rounded bg-black/5 px-1.5">WhatsApp</span>
-            </span>
-          </Row>
-          <Row k="Termin">Di 12.01.2027, 14:00</Row>
-        </Box>
-        <Phone_>
-          <p className="text-center text-[8px] text-black/45">SMS</p>
-          <T block f={2} className="mt-1 rounded-lg bg-[#f1f1f4] p-1.5 text-[8.5px] leading-snug">
-            Hallo Tim, morgen um 14:00 ist dein Termin mit Sara Keller. Bitte bring deinen Lohnausweis mit.
-          </T>
-        </Phone_>
-      </Scene>
-
-      <Scene i={3} className="p-3">
-        <Head crumb="Beratungen · Tim Weber" title="Vor dem Termin" />
-        <Box className="text-[9.5px]">
-          <span className="flex items-center justify-between">
-            <span className="font-semibold">Analyse</span>
-            <T className="font-semibold text-emerald-700">100 %</T>
-          </span>
-          <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-finly-lilac/60">
-            <T block className="h-full w-full rounded-full bg-emerald-500" />
-          </span>
-          <T block f={2} className="mt-2 flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Unterlagen hochgeladen (3)
-          </T>
-          <T block f={3} className="mt-1 flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[#7a2aa8]" /> Beratungsbericht vorbereitet (Advisely, Beta)
-          </T>
-        </Box>
-      </Scene>
-
-      <Scene i={4} className="p-3">
-        <Head crumb="Beratungen · Tim Weber" title="Nach dem Termin" />
-        <div className="grid grid-cols-2 gap-1.5 text-[9px]">
-          <TaskCard title="Antrag Säule 3a" who="SK" due="15.01." prio="Hoch" f={0} />
-          <TaskCard title="Offerte Hausrat" who="NF" due="19.01." f={1} />
-          <TaskCard title="Rapport senden" who="SK" due="13.01." f={2} />
-          <TaskCard title="Folgetermin Juni" who="SK" due="01.06." f={3} />
-        </div>
-        <T block f={4} className="mt-2 text-[9px] text-black/50">
-          Alles hängt am Kunden: Termin, Analyse, Aufgaben.
-        </T>
+      <Scene i={4}>
+        <AppScreen active="Analysen">
+          <PageTitle title="Analysen" />
+          <Table
+            cols="1.2fr 1.3fr 1fr 1.2fr"
+            tools={<TableTools view="Voreinstellung" />}
+            head={["Kunde", "Erstellt am", "Status", <><Crown key="c" className="h-2 w-2" /> Berater</>]}
+            rows={[
+              [C, "Freitag, 08.01.2027", <T key="s"><Badge tone="lilac">Abgeschlossen</Badge></T>, "sara@finpath.ch"],
+              ["Tim Weber", "Dienstag, 05.01.2027", <Badge key="s">Signiert</Badge>, "marco@finpath.ch"],
+              ["Anna Muster", "Montag, 21.12.2026", <Badge key="s" tone="green">Aktiv</Badge>, "nina@finpath.ch"],
+            ]}
+          />
+        </AppScreen>
       </Scene>
     </>
   );
 }
 
-/* ------------------------- Dokumente und Vorlagen -------------------- */
+/* -------------------------------- Dokumente ------------------------------- */
 
 function DocumentsFlow() {
   return (
     <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Kunden · Lea Baumann · Dokumente" title="Ablage" />
-        <div className="grid grid-cols-2 gap-1.5 text-[9.5px] sm:grid-cols-4">
-          {["Policen", "Anträge", "Steuern", "Ausweise"].map((n) => (
-            <Box key={n} className={cn("flex items-center gap-1.5", n === "Steuern" && "ring-2 ring-finly-gold")}>
-              <Folder className="h-4 w-4 text-finly-navy" /> <span className="font-semibold">{n}</span>
-            </Box>
-          ))}
-        </div>
-        <T block f={1} className="mt-2 flex items-center gap-1.5 rounded-lg border-2 border-dashed border-finly-navy/30 bg-[#f4f5fb] px-2 py-2 text-[9.5px]">
-          <Upload className="h-3.5 w-3.5" /> Lohnausweis_2026.pdf → Steuern
-        </T>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Aus Vorlage erstellen</Navy>
-        </div>
+      <Scene i={0}>
+        <Dossier tab="Dokumente" crumb="Dokumente">
+          <Tabs items={["Dateien", "Dokumente"]} active="Dateien" gold className="mb-1.5 uppercase" />
+          <Card>
+            <p className="mb-1.5 flex justify-end gap-1 text-black/60">
+              <Upload className="h-2.5 w-2.5" />
+              <span className="rounded-[2px] bg-black/10 px-0.5">▦</span>
+            </p>
+            <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
+              {["Antrag_3a.pdf", "Police_Hausrat.pdf", "Lohnausweis_2026.pdf", "Ausweis.pdf"].map((n, k) => (
+                <T block f={k * 0.6} key={n} className="rounded-md border border-black/10 p-1.5 text-center text-[6px]">
+                  <File className="mx-auto mb-0.5 h-4 w-4 text-[#e03131]" strokeWidth={1.5} />
+                  <span className="block truncate">{n}</span>
+                </T>
+              ))}
+            </div>
+          </Card>
+          <Click className="absolute top-[52px] left-[58px] block h-3 w-3" />
+        </Dossier>
       </Scene>
 
-      <Scene i={1} className="p-3">
-        <Head crumb="Dokumente · Vorlagen" title="Vorlage wählen" />
-        <div className="grid gap-1.5 text-[9.5px] sm:grid-cols-3">
-          {["Kündigung", "Beratungsprotokoll", "Maklermandat"].map((n, k) => (
-            <Box key={n} className={cn(k === 0 && "ring-2 ring-finly-navy")}>
-              <FileText className="h-4 w-4 text-finly-navy" />
-              <p className="mt-1 font-semibold">{n}</p>
-              <p className="text-black/45">PDF-Vorlage</p>
-            </Box>
-          ))}
-        </div>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Kündigung</Navy>
-        </div>
+      <Scene i={1}>
+        <Dossier tab="Dokumente" crumb="Dokumente">
+          <Tabs items={["Dateien", "Dokumente"]} active="Dokumente" gold className="mb-1.5 uppercase" />
+          <Table
+            cols="1.6fr 0.8fr 1.2fr"
+            tools={<TableTools view="Voreinstellung" />}
+            head={["Name", "Typ", "Vorlage"]}
+            rows={[
+              ["lea baumann - mandate", "PDF", "Maklermandat"],
+              ["lea baumann - vag45", "PDF", "Informationspflicht Art. 45 VAG"],
+              ["lea baumann - power_of_attorney", "PDF", "Vollmacht"],
+            ].map((r, k) => r.map((c, n) => (n === 0 ? <T key={n} f={k * 0.7}>{c}</T> : c)))}
+          />
+        </Dossier>
       </Scene>
 
-      <Scene i={2} className="p-3">
-        <Head crumb="Vorlage Kündigung · Lea Baumann" title="Mit Kundendaten gefüllt" />
-        <Box className="text-[9.5px] leading-relaxed">
-          <p>
-            <T>Lea Baumann</T>, <T f={1}>Musterweg 5, 8000 Zürich</T>
+      <Scene i={2}>
+        <Dossier tab="Produkte" crumb="Antrag">
+          <p className="mb-1.5 flex items-center gap-1 text-[6.5px]">
+            <Badge>Eingereicht</Badge> <ChevronDown className="h-2 w-2" />
           </p>
-          <p className="mt-1.5">Kündigung der Police Nr. <T f={2.5} className="rounded bg-finly-lilac px-1 font-semibold">KVG-55-1234</T></p>
-          <p className="mt-1 text-black/60">
-            Hiermit kündige ich die oben genannte Police auf den <T f={4} className="rounded bg-finly-lilac px-1 font-semibold">31.12.2026</T>.
-          </p>
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>PDF erstellen</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={3} className="p-3">
-        <Head crumb="Vorlage Kündigung · Lea Baumann" title="PDF erstellt" />
-        <div className="grid gap-2.5 text-[9.5px] sm:grid-cols-[110px_minmax(0,1fr)]">
-          <T block className="mx-auto w-[96px] rounded border border-black/15 bg-white p-2 shadow">
-            <FileText className="h-4 w-4 text-finly-navy" />
-            {[90, 70, 85, 60, 75].map((w, k) => (
-              <span key={k} className="mt-1 block h-1 rounded bg-black/10" style={{ width: `${w}%` }} />
-            ))}
-          </T>
-          <Box className="space-y-1">
-            {["Abgelegt in «Policen»", "Mit der Police KVG verknüpft", "Bereit zur Unterschrift"].map((t, k) => (
-              <T block key={t} f={1.5 + k * 1.3} className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> {t}
+          <div className="grid grid-cols-2 gap-1.5">
+            <Card title="Entschädigung">
+              <KV k="Art">
+                <Badge>Provision</Badge>
+              </KV>
+              <KV k="Anteilshaber">
+                <Avatar i="S" />
+              </KV>
+            </Card>
+            <Card title="Dokument">
+              <T>
+                <LinkChip icon={FileText}>Antrag_Saeule3a_Lea_Baumann.pdf</LinkChip>
               </T>
-            ))}
-          </Box>
-        </div>
+              <p className="mt-1.5 flex justify-center">
+                <LilacButton icon={Upload} click>
+                  Neue Datei hochladen
+                </LilacButton>
+              </p>
+            </Card>
+          </div>
+        </Dossier>
       </Scene>
 
-      <Scene i={4} className="p-3">
-        <Head crumb="Kunden · Lea Baumann · Dokumente · Policen" title="Policen" />
-        <Box className="text-[9.5px]">
-          {[
-            ["Kuendigung_KVG_2026.pdf", "gerade eben"],
-            ["Police_Hausrat_2027.pdf", "19.12.2026"],
-            ["Police_Motorfahrzeug.pdf", "02.03.2026"],
-          ].map(([n, d], k) => (
-            <T block key={n} f={k} className="flex items-center gap-1.5 border-b border-black/5 py-1.5 last:border-0">
-              <FileText className="h-3.5 w-3.5 text-finly-navy" /> <span className="flex-1 truncate">{n}</span>
-              <span className="text-black/45">{d}</span>
-            </T>
-          ))}
-        </Box>
+      <Scene i={3}>
+        <AppScreen active="Kunden">
+          <PageTitle title="Kunden" />
+          <div className="absolute inset-0 z-10 flex items-start justify-center bg-black/35 pt-5">
+            <div className="w-[min(260px,92%)] overflow-hidden rounded-md bg-white shadow-xl">
+              <p className="flex items-center gap-1 border-b border-black/10 px-2 py-1.5 text-[8px]">
+                <Search className="h-2.5 w-2.5" /> <T>Baumann</T>
+              </p>
+              <div className="px-2 py-1 text-[6.5px]">
+                {[
+                  ["Datei", "Antrag_3a.pdf", "Lea Baumann", "Datei", "gray"],
+                  ["Dokument", "lea baumann - mandate", "Lea Baumann", "Dokument", "lilac"],
+                  ["Kunde", "Lea Baumann", "lea.baumann@example.ch", "Kunde", "green"],
+                ].map(([g, t, s, b, tone], k) => (
+                  <T block f={1 + k * 0.6} key={t}>
+                    <p className="mt-1 text-[5px] font-semibold text-black/50 uppercase">{g}</p>
+                    <p className={cn("relative flex items-center gap-1 rounded px-1 py-1", k === 1 && "bg-finly-lilac/70")}>
+                      <FileText className="h-2.5 w-2.5 shrink-0" />
+                      <span className="min-w-0">
+                        <span className="block truncate text-[7px]">{t}</span>
+                        <span className="block truncate text-black/50">{s}</span>
+                      </span>
+                      <Badge tone={tone as BadgeTone} className="ml-auto">
+                        {b}
+                      </Badge>
+                      {k === 1 && <NextClick />}
+                    </p>
+                  </T>
+                ))}
+              </div>
+              <p className="border-t border-black/10 bg-black/[0.03] px-2 py-1 text-[5.5px] text-black/55">↑ ↓ navigieren · ↵ öffnen · esc schliessen</p>
+            </div>
+          </div>
+        </AppScreen>
+      </Scene>
+
+      <Scene i={4}>
+        <Dossier tab="Dokumente" crumb="Dokumente">
+          <Tabs items={["Dateien", "Dokumente"]} active="Dokumente" gold className="mb-1.5 uppercase" />
+          <Table
+            cols="1.6fr 0.8fr 1.2fr"
+            tools={<TableTools view="Voreinstellung" />}
+            head={["Name", "Typ", "Vorlage"]}
+            rows={
+              <>
+                <T block>
+                  <TableRow cols="1.6fr 0.8fr 1.2fr" cells={["lea baumann - mandate", "PDF", "Maklermandat"]} className="bg-finly-lilac" />
+                </T>
+                <TableRow cols="1.6fr 0.8fr 1.2fr" cells={["lea baumann - vag45", "PDF", "Informationspflicht Art. 45 VAG"]} />
+              </>
+            }
+          />
+        </Dossier>
       </Scene>
     </>
   );
 }
 
-/* ----------------------------- Teams und Rollen ---------------------- */
+/* ---------------------------- Anträge & Policen --------------------------- */
+
+const sparte: Record<string, BadgeTone> = { Leben: "pink", Krankenversicherung: "green", Auto: "teal", Haushalt: "lilac", Rechtsschutz: "lilac" };
+
+function ApplicationsTable({ first }: { first: ReactNode[] }) {
+  return (
+    <AppScreen active="Verwaltung" sub="Anträge">
+      <PageTitle title="Anträge" />
+      <Table
+        cols="1.1fr 0.9fr 0.5fr 1fr 0.9fr 1fr"
+        tools={<TableTools />}
+        head={["Nummer", "Status", "Version", "Sparte", "Anbieter", "Beginn"]}
+        rows={[
+          first,
+          ["51'128'457", <Badge key="s" tone="green">Policiert</Badge>, "0", <Badge key="p" tone="pink">Leben</Badge>, <Badge key="a" tone="lilac">Versicherer B</Badge>, "01.12.2026"],
+          ["MOT-8136", <Badge key="s" tone="green">Policiert</Badge>, "1", <Badge key="p" tone="teal">Auto</Badge>, <Badge key="a" tone="lime">Versicherer C</Badge>, "16.11.2026"],
+        ]}
+      />
+    </AppScreen>
+  );
+}
+
+function ApplicationDetail({ status, children }: { status: ReactNode; children?: ReactNode }) {
+  return (
+    <Dossier tab="Produkte" crumb="Antrag">
+      <div className="-mt-1 mb-1.5 flex items-center gap-1 text-[6.5px]">
+        {status}
+        <span className="ml-auto">{children}</span>
+      </div>
+      <Card title="Aufgaben" className="mb-1.5">
+        <LinkChip icon={SquareCheck} className="border-[#2b8a3e] text-[#2b8a3e]">
+          AM: Leben / Versicherer A
+        </LinkChip>
+      </Card>
+      <div className="grid grid-cols-[1fr_1fr_0.8fr] gap-1.5">
+        <Card title="Allgemeine Vertragsdaten">
+          <KV k="Sparte" className="grid-cols-[40px_1fr]!">
+            <Badge tone="pink">Leben</Badge>
+          </KV>
+          <KV k="Nummer" className="grid-cols-[40px_1fr]!">
+            4711-3A
+          </KV>
+          <KV k="Anbieter" className="grid-cols-[40px_1fr]!">
+            <LinkChip icon={ShieldPlus}>Versicherer A</LinkChip>
+          </KV>
+        </Card>
+        <Card title="Vertragsdetails">
+          <KV k="Vertragsbeginn" className="grid-cols-[62px_1fr]!">
+            01.02.2027
+          </KV>
+          <KV k="Nettoprämie p.a." className="grid-cols-[62px_1fr]!">
+            7&apos;056
+          </KV>
+          <KV k="Bruttoprämie p.a." className="grid-cols-[62px_1fr]!">
+            7&apos;056
+          </KV>
+        </Card>
+        <Card title="Versionen">
+          <div className="rounded bg-finly-lilac p-1 text-[6px]">
+            <span className="rounded-full bg-white px-1">0</span>
+            <p className="mt-0.5">08.01.2027</p>
+            <p className="text-right text-[5px] font-semibold">AKTUELLSTE</p>
+          </div>
+        </Card>
+      </div>
+    </Dossier>
+  );
+}
+
+function PolicyFlow() {
+  return (
+    <>
+      <Scene i={0}>
+        <ApplicationsTable
+          first={[
+            <Click key="n">4711-3A</Click>,
+            <T key="s"><Badge>Eingereicht</Badge></T>,
+            "0",
+            <Badge key="p" tone="pink">Leben</Badge>,
+            <Badge key="a" tone="grape">Versicherer A</Badge>,
+            "01.02.2027",
+          ]}
+        />
+      </Scene>
+
+      <Scene i={1}>
+        <ApplicationDetail status={<><Badge>Eingereicht</Badge> <ChevronDown className="h-2 w-2" /></>}>
+          <NavyButton icon={ShieldPlus} click>
+            Policieren
+          </NavyButton>
+        </ApplicationDetail>
+      </Scene>
+
+      <Scene i={2}>
+        <div className="relative h-full">
+          <ApplicationDetail status={<><Badge>Eingereicht</Badge> <ChevronDown className="h-2 w-2" /></>}>
+            <NavyButton icon={ShieldPlus}>Policieren</NavyButton>
+          </ApplicationDetail>
+          <Modal title="Antrag policieren">
+            <div className="space-y-1.5">
+              <Field label="Policennummer">
+                <T>4711-3A</T>
+              </Field>
+              <Field label="Vertragsbeginn">
+                <T f={0.8}>01.02.2027</T>
+              </Field>
+              <Field label="Dokument">
+                <T f={1.6}>Police_Saeule3a.pdf</T>
+              </Field>
+              <p className="flex justify-end">
+                <NavyButton click>Policieren</NavyButton>
+              </p>
+            </div>
+          </Modal>
+        </div>
+      </Scene>
+
+      <Scene i={3}>
+        <ApplicationDetail status={<><T><Badge tone="green">Policiert</Badge></T> <ChevronDown className="h-2 w-2" /></>} />
+      </Scene>
+
+      <Scene i={4}>
+        <AppScreen active="Verwaltung" sub="Policen">
+          <PageTitle title="Policen" />
+          <Table
+            cols="0.6fr 1.2fr 1.1fr 0.9fr 0.7fr 0.9fr"
+            tools={<TableTools />}
+            head={["Aktionen", "Name", "Prospekt", "Nummer", "Status", "Sparte"]}
+            rows={[
+              ["Säule 3a", "Hausrat", "Rechtsschutz"].map((n, k) => [
+                <span key="a" className="flex gap-1">
+                  <Pencil className="h-2 w-2" /> <Trash2 className="h-2 w-2 text-[#e03131]" />
+                </span>,
+                k === 0 ? <T key="n">{n}</T> : n,
+                <LinkChip key="p">{k === 0 ? C : k === 1 ? "Tim Weber" : "Anna Muster"}</LinkChip>,
+                ["4711-3A", "7529146", "G-1834"][k],
+                <Badge key="s" tone="orange">Aktiv</Badge>,
+                <Badge key="sp" tone={sparte[["Leben", "Haushalt", "Rechtsschutz"][k]]}>{["Leben", "Haushalt", "Rechtsschutz"][k]}</Badge>,
+              ]),
+            ][0]}
+          />
+        </AppScreen>
+      </Scene>
+    </>
+  );
+}
+
+/* ------------------------------ Ausschreibungen --------------------------- */
+
+function ProductsTabs({ active, children }: { active: string; children: ReactNode }) {
+  return (
+    <Dossier tab="Produkte" crumb="Produkte">
+      <p className="text-[10px] font-bold">Versicherungen</p>
+      <Tabs items={["Ausschreibungen", "Offerten", "Anträge", "Policen"]} active={active} className="mb-1.5" />
+      {children}
+    </Dossier>
+  );
+}
+
+function TenderFlow() {
+  const offers = [
+    ["Versicherer A", "CHF 412.40"],
+    ["Versicherer B", "CHF 398.10"],
+    ["Versicherer C", "CHF 455.00"],
+  ];
+  return (
+    <>
+      <Scene i={0}>
+        <ProductsTabs active="Ausschreibungen">
+          <p className="mb-1 flex justify-end">
+            <LilacButton icon={Plus} click>
+              Ausschreibung
+            </LilacButton>
+          </p>
+          <Table cols="0.8fr 1.1fr 1fr 0.9fr 0.9fr" tools={<TableTools />} head={["Status", "Sparte", "Prämienzahlung", "Beginn", "Ablauf"]} rows={[["Keine Einträge", "", "", "", ""]]} />
+        </ProductsTabs>
+      </Scene>
+
+      <Scene i={1}>
+        <ProductsTabs active="Ausschreibungen">
+          <Table
+            cols="0.8fr 1.1fr 1fr 0.9fr 0.9fr"
+            tools={<TableTools />}
+            head={["Status", "Sparte", "Prämienzahlung", "Beginn", "Ablauf"]}
+            rows={[
+              [
+                <T key="s"><Badge tone="green">Offen</Badge></T>,
+                <T key="p" f={0.6}><Badge tone="lilac">Haushalt</Badge></T>,
+                <T key="z" f={1.2}>jährlich</T>,
+                <T key="b" f={1.8}>01.04.2027</T>,
+                <T key="a" f={2.4}>31.03.2030</T>,
+              ],
+            ]}
+          />
+          <Toast f={3}>Ausschreibung an 3 Anbieter</Toast>
+        </ProductsTabs>
+      </Scene>
+
+      <Scene i={2}>
+        <ProductsTabs active="Offerten">
+          <Table
+            cols="0.3fr 1.1fr 0.9fr 0.8fr 0.9fr 0.9fr"
+            tools={<TableTools />}
+            head={["", "Anbieter", "Sparte", "Status", "Prämie", "Ersteller"]}
+            rows={offers.map(([a, p], k) => [
+              <span key="c" className="block h-2 w-2 rounded-[2px] border border-black/40" />,
+              <T key="a" f={k * 0.7}>{a}</T>,
+              <Badge key="s" tone="lilac">Haushalt</Badge>,
+              <Badge key="st">Offen</Badge>,
+              p,
+              "sara@finpath.ch",
+            ])}
+          />
+        </ProductsTabs>
+      </Scene>
+
+      <Scene i={3}>
+        <ProductsTabs active="Offerten">
+          <Table
+            cols="0.3fr 1.1fr 0.9fr 0.8fr 0.9fr 0.9fr"
+            tools={<TableTools />}
+            head={["", "Anbieter", "Sparte", "Status", "Prämie", "Ersteller"]}
+            rows={offers.map(([a, p], k) => [
+              k === 1 ? (
+                <T key="c" className="flex h-2 w-2 items-center justify-center rounded-[2px] bg-finly-navy text-white">
+                  <Check className="h-1.5 w-1.5" />
+                </T>
+              ) : (
+                <span key="c" className="block h-2 w-2 rounded-[2px] border border-black/40" />
+              ),
+              a,
+              <Badge key="s" tone="lilac">Haushalt</Badge>,
+              k === 1 ? <T key="st" f={0.8}><Badge tone="green">Angenommen</Badge></T> : <Badge key="st">Offen</Badge>,
+              p,
+              "sara@finpath.ch",
+            ])}
+          />
+          <p className="mt-1.5 flex justify-end">
+            <NavyButton click>Antrag erstellen</NavyButton>
+          </p>
+        </ProductsTabs>
+      </Scene>
+
+      <Scene i={4}>
+        <ProductsTabs active="Anträge">
+          <Table
+            cols="1fr 0.9fr 0.9fr 1fr 0.9fr"
+            tools={<TableTools />}
+            head={["Nummer", "Status", "Sparte", "Anbieter", "Beginn"]}
+            rows={[
+              [
+                <T key="n">neu</T>,
+                <T key="s" f={0.6}><Badge>Offen</Badge></T>,
+                <Badge key="p" tone="lilac">Haushalt</Badge>,
+                <Badge key="a" tone="grape">Versicherer B</Badge>,
+                "01.04.2027",
+              ],
+            ]}
+          />
+          <Toast f={1.6}>Antrag aus Offerte erstellt</Toast>
+        </ProductsTabs>
+      </Scene>
+    </>
+  );
+}
+
+/* --------------------------- Provisionen & Courtagen ---------------------- */
+
+function InvoicesTable({ menu, rows }: { menu?: ReactNode; rows?: ReactNode[][] }) {
+  return (
+    <AppScreen active="Einnahmen" sub="Rechnungen">
+      <PageTitle title="Rechnungen" />
+      <div className="relative">
+        <Table
+          cols="0.9fr 1.6fr 1fr 0.9fr"
+          tools={
+            <TableTools
+              view="Cleane Ansicht"
+              left={
+                <span className="text-[6px] text-black/50 italic">
+                  Tabelle vorgefiltert nach <Badge tone="lilac" plain>sara@finpath.ch (Ersteller oder Anteilseigner)</Badge>
+                </span>
+              }
+            />
+          }
+          head={["Aktionen", "Name", "Tags", "Status"]}
+          rows={
+            rows ?? [
+              [
+                <span key="a" className="relative flex gap-1">
+                  <Pencil className="h-2 w-2" /> <Click><UserPlus className="h-2 w-2 text-[#862e9c]" /></Click> <Trash2 className="h-2 w-2 text-[#e03131]" />
+                </span>,
+                `${C} - 4711-3A`,
+                <span key="t" className="flex gap-0.5">
+                  <Badge tone="pink" plain>EL</Badge> <Badge tone="lime" plain>Versicherer A</Badge>
+                </span>,
+                <Badge key="s" tone="lilac">Entwurf</Badge>,
+              ],
+              [<ActionIcons key="a" />, "Tim Weber - 7529146", <Badge key="t" tone="teal" plain>VV</Badge>, <Badge key="s" tone="green">Bezahlt</Badge>],
+              [<ActionIcons key="a" />, "Abonnement Anna Muster", <Badge key="t" plain>Honorar</Badge>, <Badge key="s" tone="green">Bezahlt</Badge>],
+            ]
+          }
+        />
+        {menu}
+      </div>
+    </AppScreen>
+  );
+}
+
+function ActionIcons() {
+  return (
+    <span className="flex gap-1">
+      <Pencil className="h-2 w-2" /> <UserPlus className="h-2 w-2 text-[#862e9c]" /> <Trash2 className="h-2 w-2 text-[#e03131]" />
+    </span>
+  );
+}
+
+function ShareholderModal({ role, who, pct }: { role: string; who: string; pct: string }) {
+  return (
+    <Modal title="Anteilshaber hinzufügen">
+      <div className="space-y-1.5">
+        <Field label={role} select>
+          <T className="inline-flex items-center gap-1">
+            <Avatar i={who[0]} className="h-3 w-3" /> {who}
+          </T>
+        </Field>
+        <Field label="Prozentualer Anteil % (max. 100.00%)">
+          <span className="flex justify-between">
+            <T f={1}>{pct}</T>
+            <span className="rounded-[2px] bg-black/10 px-0.5 text-[6px]">% CHF</span>
+          </span>
+        </Field>
+        <p className="flex items-center justify-end gap-2 text-[7px]">
+          Abbrechen <NavyButton click>Hinzufügen</NavyButton>
+        </p>
+      </div>
+    </Modal>
+  );
+}
+
+function CommissionFlow() {
+  return (
+    <>
+      <Scene i={0}>
+        <InvoicesTable
+          menu={
+            <Menu
+              className="top-[58px] left-[22px]"
+              pick={6}
+              items={["Begleitperson", "Experte", "Manager", "Tippgeber", "Quelle", "Telefonist", "Berater"]}
+            />
+          }
+        />
+      </Scene>
+
+      <Scene i={1}>
+        <div className="relative h-full">
+          <InvoicesTable />
+          <ShareholderModal role="Berater" who="Sara Keller" pct="50.0000" />
+        </div>
+      </Scene>
+
+      <Scene i={2}>
+        <div className="relative h-full">
+          <InvoicesTable />
+          <ShareholderModal role="Tippgeber" who="Marco Rossi" pct="10.0000" />
+        </div>
+      </Scene>
+
+      <Scene i={3}>
+        <AppScreen active="Einnahmen" sub="Rechnungen">
+          <PageTitle title="Rechnungen" />
+          <div className="rounded-xl bg-white shadow-[0_1px_8px_rgba(0,0,0,0.1)]">
+            <TableRow cols="0.9fr 1.6fr 1fr 0.9fr" cells={[<ActionIcons key="a" />, `${C} - 4711-3A`, <Badge key="t" tone="pink" plain>EL</Badge>, <Badge key="s" tone="lilac">Entwurf</Badge>]} />
+            <div className="grid grid-cols-[1fr_1fr] gap-2 bg-[#e6e7f5] p-2 text-[6.5px]">
+              <div>
+                <p className="mb-1 text-[7.5px] font-semibold">Detailansicht</p>
+                <KV k="Anzahl der Anteilshaber">2</KV>
+                <KV k="Kunde">
+                  <LinkChip>{C}</LinkChip>
+                </KV>
+                <KV k="Antrag">4711-3A</KV>
+              </div>
+              <div>
+                <p className="mb-1 text-[7.5px] font-semibold">Anteilverteilung</p>
+                <div className="flex items-center gap-2">
+                  <T>
+                    <span
+                      className="block h-12 w-12 rounded-full"
+                      style={{ background: "conic-gradient(#5c7cfa 0 50%, #f0a35e 50% 60%, #f06595 60% 70%, #a5a9d6 70% 100%)", mask: "radial-gradient(circle, transparent 42%, #000 43%)" }}
+                    />
+                  </T>
+                  <ul className="space-y-0.5 text-[5.5px]">
+                    {[
+                      ["#5c7cfa", "Sara Keller (Berater): 50.00%"],
+                      ["#f0a35e", "Marco Rossi (Tippgeber): 10.00%"],
+                      ["#f06595", "Stornoreserve: 10.00%"],
+                      ["#a5a9d6", "Restanteil: 30.00%"],
+                    ].map(([c, l], k) => (
+                      <T block f={0.6 + k * 0.5} key={l} className="flex items-center gap-0.5">
+                        <span className="h-1.5 w-2.5" style={{ background: c }} /> {l}
+                      </T>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </AppScreen>
+      </Scene>
+
+      <Scene i={4}>
+        <ReportingKpis />
+      </Scene>
+    </>
+  );
+}
+
+/* ---------------------------- Einnahmen / Rechnungen ---------------------- */
+
+function InvoiceFlow() {
+  const row = (status: ReactNode, extra: ReactNode[]) => (
+    <AppScreen active="Einnahmen" sub="Rechnungen">
+      <PageTitle title="Rechnungen" />
+      <Table
+        cols="1.5fr 0.9fr 1fr 1fr 0.8fr 0.9fr"
+        tools={<TableTools view="Cleane Ansicht" />}
+        head={["Name", "Status", "Eingereicht am", "Bezahlt am", "Durchlaufzeit", "Wert"]}
+        rows={[
+          [`${C} - 4711-3A`, status, ...extra],
+          ["Tim Weber - 7529146", <Badge key="s" tone="green">Bezahlt</Badge>, "05.11.2026", "02.12.2026", "27.0 T", "CHF 1'250"],
+          ["Abonnement Anna Muster", <Badge key="s" tone="green">Bezahlt</Badge>, "01.12.2026", "04.12.2026", "3.0 T", "CHF 288"],
+        ]}
+      />
+    </AppScreen>
+  );
+  return (
+    <>
+      <Scene i={0}>
+        <Dossier tab="Produkte" crumb="Antrag">
+          <div className="grid grid-cols-2 gap-1.5">
+            <Card title="Entschädigung">
+              <KV k="Art">
+                <Badge>Provision</Badge>
+              </KV>
+              <KV k="Anteilshaber">
+                <span className="flex items-center gap-0.5">
+                  <Avatar i="S" /> <UserPlus className="h-2.5 w-2.5 text-[#862e9c]" />
+                </span>
+              </KV>
+              <KV k="Rechnungen">
+                <span className="text-finly-navy">Alle Rechnungen</span>
+              </KV>
+              <p className="mt-1 flex justify-center">
+                <LilacButton click>Neue Rechnung erstellen</LilacButton>
+              </p>
+            </Card>
+            <Card title="Dokument">
+              <LinkChip icon={FileText}>Antrag_Saeule3a_Lea_Baumann.pdf</LinkChip>
+            </Card>
+          </div>
+        </Dossier>
+      </Scene>
+      <Scene i={1}>{row(<T><Badge tone="lilac">Entwurf</Badge></T>, ["", "", "", <T key="w" f={1}>CHF 2&apos;980</T>])}</Scene>
+      <Scene i={2}>{row(<T><Badge tone="orange">Eingereicht</Badge></T>, [<T key="e" f={0.8}>08.01.2027</T>, "", "", "CHF 2'980"])}</Scene>
+      <Scene i={3}>{row(<T><Badge tone="teal">Akzeptiert</Badge></T>, ["08.01.2027", "", "", "CHF 2'980"])}</Scene>
+      <Scene i={4}>
+        {row(<T><Badge tone="green">Bezahlt</Badge></T>, ["08.01.2027", <T key="b" f={0.8}>22.01.2027</T>, <T key="d" f={1.4}>14.0 T</T>, "CHF 2'980"])}
+      </Scene>
+    </>
+  );
+}
+
+/* ---------------------------------- Teams --------------------------------- */
+
+function TeamsTable({ count, members, plus }: { count: ReactNode; members: string[]; plus?: boolean }) {
+  return (
+    <AppScreen active="Teams">
+      <PageTitle title="Teamübersicht" />
+      <Table
+        cols="0.9fr 1fr 0.9fr 0.8fr 0.6fr 1.1fr"
+        tools={<TableTools />}
+        head={["Aktionen", "Team Name", "Erstellt", "Mitglieder", "Unterteams", "Mitglieder"]}
+        rows={[
+          [
+            <span key="a" className="flex gap-1">
+              <Pencil className="h-2 w-2" /> <FolderPlus className="h-2 w-2 text-[#2b8a3e]" />
+              {plus ? <Click><UserPlus className="h-2 w-2 text-[#862e9c]" /></Click> : <UserPlus className="h-2 w-2 text-[#862e9c]" />}
+            </span>,
+            <b key="n" className="font-semibold">Beratung</b>,
+            "15.04.2025",
+            count,
+            "0",
+            <span key="m" className="flex -space-x-1">
+              {members.map((m) => (
+                <Avatar key={m} i={m} className="bg-white" />
+              ))}
+            </span>,
+          ],
+          [<ActionIcons key="a" />, <b key="n" className="font-semibold">Innendienst</b>, "18.11.2026", "2", "0", <span key="m" className="flex -space-x-1"><Avatar i="L" /><Avatar i="P" /></span>],
+        ]}
+      />
+    </AppScreen>
+  );
+}
 
 function TeamsFlow() {
   return (
     <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Teams" title="Dein Büro" right={<Navy><Plus className="h-3 w-3" /> Team</Navy>} />
-        <div className="text-[9.5px]">
-          <Box className="mx-auto w-fit font-semibold">Büro Keller Finanz</Box>
-          <div className="mx-auto h-3 w-px bg-black/20" />
-          <div className="grid grid-cols-2 gap-2">
-            <Box>
-              <p className="font-semibold">Beratung</p>
-              <p className="text-black/50">3 Mitglieder</p>
-            </Box>
-            <Box>
-              <p className="font-semibold">Innendienst</p>
-              <p className="text-black/50">2 Mitglieder</p>
-            </Box>
+      <Scene i={0}>
+        <TeamsTable count="3" members={["S", "M", "N"]} plus />
+      </Scene>
+      <Scene i={1}>
+        <div className="relative h-full">
+          <TeamsTable count="3" members={["S", "M", "N"]} />
+          <Modal title="Mitglied hinzufügen">
+            <div className="space-y-1.5">
+              <span className="block rounded-[3px] bg-black/5 px-1.5 py-1 text-[7px] text-black/45">Beratung</span>
+              <Field label="Mitglied *" select>
+                <T>daniel@finpath.ch</T>
+              </Field>
+              <Field label="Rolle *" select>
+                <T f={1}>Berater</T>
+              </Field>
+              <p className="flex items-center justify-end gap-2 text-[7px]">
+                Abbrechen <NavyButton click>Hinzufügen</NavyButton>
+              </p>
+            </div>
+          </Modal>
+        </div>
+      </Scene>
+      <Scene i={2}>
+        <TeamsTable count={<T>4</T>} members={["S", "M", "N", "D"]} />
+      </Scene>
+      <Scene i={3}>
+        <AppScreen active="Aufgaben">
+          <PageTitle title="Aufgaben" />
+          <Tabs items={["Alle Aufgaben", "Persönliche Aufgaben", "Arbeitsbereich Aufgaben"]} active="Alle Aufgaben" className="mb-1.5" />
+          <ViewToggle kanban />
+          <div className="grid grid-cols-3 gap-1.5">
+            <Lane lane="backlog">
+              <TaskCard title="Ablauf Police Hausrat" text="Die Police läuft in sechs Monaten ab." who="M" date="01.06.2027" />
+            </Lane>
+            <Lane lane="todo">
+              <T block>
+                <TaskCard title="AM: Leben / Versicherer A" text="Ein neues Geschäft wird eingereicht." chip="Beratung-Team" date="11.01.2027" prio="Mittel" type="Statuscheck" />
+              </T>
+            </Lane>
+            <Lane lane="doing">
+              <TaskCard title="Gespräch" who="D" date="08.01.2027" prio="Hoch" />
+            </Lane>
           </div>
-        </div>
+        </AppScreen>
       </Scene>
-
-      <Scene i={1} className="p-3">
-        <Head crumb="Teams · Neu" title="Unterteam erstellen" />
-        <div className="grid gap-2 text-[10px] sm:grid-cols-2">
-          <Input label="Name" value="Team Zürich" f={0} />
-          <Input label="Übergeordnetes Team" value="Beratung" f={1.5} />
-        </div>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Erstellen</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={2} className="p-3">
-        <Head crumb="Teams · Beratung · Team Zürich" title="Mitglieder" />
-        <Box className="text-[9.5px]">
-          {[
-            ["MR", "Marco Rossi", "Leiter"],
-            ["SK", "Sara Keller", "Berater"],
-            ["NF", "Nina Frei", "Innendienst"],
-          ].map(([i, n, r], k) => (
-            <T block key={n} f={k * 1.3} className="flex items-center gap-1.5 border-b border-black/5 py-1.5 last:border-0">
-              <Avatar i={i} /> <span className="flex-1 font-semibold">{n}</span> <Tag tone="navy">{r}</Tag>
-            </T>
-          ))}
-        </Box>
-      </Scene>
-
-      <Scene i={3} className="p-3">
-        <Head crumb="Teams · Rollen" title="Wer sieht was?" />
-        <Box className="text-[9px]">
-          <div className="grid grid-cols-[minmax(0,1fr)_44px_44px_52px] gap-1 border-b border-black/10 pb-1 font-semibold text-black/50">
-            <span />
-            <span className="text-center">Leiter</span>
-            <span className="text-center">Berater</span>
-            <span className="text-center">Innendienst</span>
-          </div>
-          {[
-            ["Kunden des Teams", true, true, true],
-            ["Aufgaben bearbeiten", true, true, true],
-            ["Anträge erfassen", true, true, true],
-            ["Team verwalten", true, false, false],
-          ].map(([t, a, b, c], k) => (
-            <T block key={t as string} f={k} className="grid grid-cols-[minmax(0,1fr)_44px_44px_52px] items-center gap-1 py-1">
-              <span className="truncate">{t}</span>
-              {[a, b, c].map((on, n) => (
-                <span key={n} className="flex justify-center">
-                  {on ? <Check className="h-3 w-3 text-emerald-600" /> : <span className="text-black/25">–</span>}
-                </span>
-              ))}
-            </T>
-          ))}
-        </Box>
-        <p className="mt-1.5 text-[8.5px] text-black/45">Vereinfachte Darstellung (Beispiel).</p>
-      </Scene>
-
-      <Scene i={4} className="p-3">
-        <Head crumb="Aufgaben · Arbeitsbereich · Team Zürich" title="Team-Board" />
-        <div className="grid grid-cols-3 gap-1.5 text-[9px]">
-          <Column name="Todo" tone="navy">
-            <TaskCard title="Leads Januar verteilen" who="MR" due="04.01." f={0} />
-          </Column>
-          <Column name="In Bearbeitung" tone="arbeit">
-            <TaskCard title="Antrag Säule 3a" who="SK" due="15.01." f={1} />
-          </Column>
-          <Column name="Erledigt" tone="erledigt">
-            <TaskCard title="Police Roth ablegen" who="NF" due="23.12." f={2} />
-          </Column>
-        </div>
+      <Scene i={4}>
+        <AppScreen active="Reporting" sub="Zeit-Tracking">
+          <PageTitle title="Task-Zeitaufnahmen" />
+          <Table
+            cols="1.3fr 1.2fr 0.9fr 1fr 1fr"
+            tools={<TableTools view="Voreinstellung" />}
+            head={["Aufgabe", "Prospekt", "Aufgewendete Zeit", "Erstellt am", "Erstellt von"]}
+            rows={[
+              [<LinkChip key="a" icon={SquareCheck}>Pensionsplanung</LinkChip>, <LinkChip key="p">{C}</LinkChip>, "2 Stunden", "08.01.2027", "daniel@finpath.ch"],
+              [<LinkChip key="a" icon={SquareCheck}>Gespräch</LinkChip>, <LinkChip key="p">Tim Weber</LinkChip>, "eine Stunde", "07.01.2027", "marco@finpath.ch"],
+              [<LinkChip key="a" icon={SquareCheck}>Steuererklärung</LinkChip>, <LinkChip key="p">Anna Muster</LinkChip>, "30 Minuten", "06.01.2027", "sara@finpath.ch"],
+            ]}
+          />
+          <p className="mt-1 text-center text-[7px]">
+            Total: <b>3.5 Stunden</b>
+          </p>
+        </AppScreen>
       </Scene>
     </>
   );
 }
 
-/* ---------------------------------- Pages ---------------------------- */
+/* ---------------------------------- Pages --------------------------------- */
 
-function PagesSide({ active }: { active: string }) {
+function PagesScreen({ children, fav }: { children: ReactNode; fav?: boolean }) {
   return (
-    <div className="hidden w-28 shrink-0 space-y-0.5 border-r border-black/10 pr-2 text-[9px] sm:block">
-      {["Abläufe", "Produkte", "Onboarding"].map((c) => (
-        <p key={c} className={cn("flex items-center gap-1 rounded px-1.5 py-1", c === active ? "bg-finly-lilac font-semibold text-finly-navy" : "text-black/55")}>
-          <Folder className="h-3 w-3" /> {c}
+    <div className="flex h-full min-h-[300px] bg-white text-black">
+      <aside className="w-[38%] shrink-0 bg-[#f7f7f7] p-2 text-[6.5px] shadow-[0_0_14px_rgba(122,122,122,0.22)] sm:w-[120px]">
+        <p className="mb-1.5 flex items-center gap-1 text-[8.5px] font-medium">
+          <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#ece6fb] text-[6.5px] text-[#5f3dc4]">F</span> Finpath
         </p>
-      ))}
+        <p className="mb-1.5 flex items-center gap-1 text-finly-navy">
+          <Search className="h-3 w-3" /> Suchen
+        </p>
+        {[
+          ["Favoriten", fav ? ["Onboarding Kunden"] : []],
+          ["Meine Sammlungen", ["Marketing", "Mitarbeiter"]],
+          ["Arbeitsbereich Sammlungen", ["Academy", "· Systeme", "· Onboarding Kunden", "· Beschriftungen"]],
+        ].map(([h, items]) => (
+          <div key={h as string} className="mb-1.5">
+            <p className="flex justify-between border-b border-black/15 text-[5px] font-semibold text-black/60 uppercase">
+              {h as string} <Plus className="h-2 w-2" />
+            </p>
+            {(items as string[]).map((it) => (
+              <p key={it} className={cn("flex items-center gap-1 py-[2px]", it.startsWith("·") && "pl-2.5")}>
+                <span className={cn("h-2 w-2 shrink-0 rounded-[2px]", it.startsWith("·") ? "bg-[#d0ebff]" : "bg-finly-lilac")} />
+                <span className="truncate">{it.replace("· ", "")}</span>
+                {it === "Onboarding Kunden" && h === "Favoriten" && <Star className="ml-auto h-2 w-2 fill-[#e5b43f] text-[#e5b43f]" />}
+              </p>
+            ))}
+          </div>
+        ))}
+      </aside>
+      <div className="relative min-w-0 flex-1 p-3 text-[7px]">{children}</div>
     </div>
   );
 }
@@ -1266,293 +1670,380 @@ function PagesSide({ active }: { active: string }) {
 function PagesFlow() {
   return (
     <>
-      <Scene i={0} className="flex gap-3 p-3">
-        <PagesSide active="Abläufe" />
-        <div className="min-w-0 flex-1">
-          <Head crumb="Pages · Abläufe" title="Abläufe" right={<Navy><Plus className="h-3 w-3" /> Seite</Navy>} />
-          <Box className="text-[9.5px]">
-            {["KVG-Wechsel", "Neukunde aufnehmen", "Schaden melden"].map((t) => (
-              <p key={t} className="flex items-center gap-1.5 border-b border-black/5 py-1.5 last:border-0">
-                <FileText className="h-3.5 w-3.5 text-finly-navy" /> {t}
-              </p>
-            ))}
-          </Box>
-        </div>
-      </Scene>
-
-      <Scene i={1} className="flex gap-3 p-3">
-        <PagesSide active="Abläufe" />
-        <div className="min-w-0 flex-1 text-[10px]">
-          <p className="text-[8.5px] text-black/45">Pages · Abläufe · Neue Seite</p>
-          <T block className="text-[14px] font-semibold">Antrag einreichen</T>
-          <T block f={2} className="mt-1.5 font-semibold">1. Antrag prüfen</T>
-          <T block f={3} className="text-black/60">Unterschriften, Beginn und Prämie kontrollieren.</T>
-          <T block f={4.5} className="mt-1 font-semibold">2. Im DMS ablegen</T>
-          <T block f={5.5} className="text-black/60">PDF beim Kunden unter «Anträge» hochladen.</T>
-        </div>
-      </Scene>
-
-      <Scene i={2} className="flex gap-3 p-3">
-        <PagesSide active="Abläufe" />
-        <div className="relative min-w-0 flex-1 text-[10px]">
-          <p className="text-[14px] font-semibold">Antrag einreichen</p>
-          <p className="mt-1.5 rounded border border-black/15 px-1.5 py-1 text-black/45">
+      <Scene i={0}>
+        <PagesScreen>
+          <p className="mb-1 text-[11px] font-semibold">👋 Onboarding Kunden</p>
+          <p className="text-black/70">Diese Seite fasst zusammen, wie wir neue Kundinnen und Kunden begrüssen.</p>
+          <p className="mt-2 text-[9px] font-semibold">✍️ Ablauf</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-3 text-black/70">
+            <li>Erstgespräch planen</li>
+            <li>Analyse starten</li>
+            <li>Mandat unterschreiben lassen</li>
+          </ul>
+          <p className="mt-2 text-black/40">
             <T>/</T>
           </p>
-          <T block f={0.5} className="mt-1 w-40 rounded border border-black/10 bg-white text-[9px] shadow-md">
-            {["Überschrift", "Checkliste", "Tabelle", "Bild"].map((t, k) => (
-              <span key={t} className={cn("block px-1.5 py-1", k === 1 && "bg-finly-lilac/60 font-semibold")}>
-                {t}
-              </span>
-            ))}
-          </T>
-          <T block f={4} className="mt-1.5 space-y-0.5">
-            {["Unterschriften vollständig", "Aufgabe für Innendienst erstellt"].map((c) => (
-              <span key={c} className="flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded border border-finly-navy" /> {c}
-              </span>
-            ))}
-          </T>
-        </div>
+        </PagesScreen>
       </Scene>
-
-      <Scene i={3} className="flex gap-3 p-3">
-        <PagesSide active="Abläufe" />
-        <div className="min-w-0 flex-1">
-          <Head crumb="Pages · Abläufe" title="Antrag einreichen" />
-          <Box className="text-[10px]">
-            <Row k="Sammlung">Abläufe · Team Innendienst</Row>
-            <Row k="Favorit">
-              <T>
-                <Star className="h-3.5 w-3.5 fill-finly-gold text-finly-gold" />
+      <Scene i={1}>
+        <PagesScreen>
+          <p className="mb-1 text-[11px] font-semibold">👋 Onboarding Kunden</p>
+          <p className="text-black/70">Diese Seite fasst zusammen, wie wir neue Kundinnen und Kunden begrüssen.</p>
+          <p className="mt-2 text-black/40">/</p>
+          <Menu className="top-[52px] left-3" pick={0} items={["Überschrift", "Aufzählung", "Checkliste", "Code-Block", "Zitat", "Bild"]} />
+        </PagesScreen>
+      </Scene>
+      <Scene i={2}>
+        <PagesScreen>
+          <p className="mb-1 text-[11px] font-semibold">👋 Onboarding Kunden</p>
+          <p className="text-black/70">Diese Seite fasst zusammen, wie wir neue Kundinnen und Kunden begrüssen.</p>
+          <p className="mt-2 text-[9px] font-semibold">
+            <T>📎 Unterlagen vom Kunden</T>
+          </p>
+          <ul className="mt-1 space-y-0.5 text-black/70">
+            {["Ausweis", "Lohnausweis", "Bestehende Policen"].map((x, k) => (
+              <T block f={1 + k * 0.6} key={x} className="flex items-center gap-1">
+                <span className="h-2 w-2 rounded-[2px] border border-black/40" /> {x}
               </T>
-            </Row>
-            <Row k="Status">
-              <T f={2}>
-                <Tag tone="erledigt">Veröffentlicht</Tag>
-              </T>
-            </Row>
-          </Box>
-          <div className="mt-2.5 flex justify-end">
-            <Navy>Veröffentlichen</Navy>
+            ))}
+          </ul>
+        </PagesScreen>
+      </Scene>
+      <Scene i={3}>
+        <PagesScreen fav>
+          <p className="mb-1 flex items-center justify-between text-[11px] font-semibold">
+            👋 Onboarding Kunden
+            <T>
+              <Star className="h-3 w-3 fill-[#e5b43f] text-[#e5b43f]" />
+            </T>
+          </p>
+          <p className="text-black/70">Diese Seite fasst zusammen, wie wir neue Kundinnen und Kunden begrüssen.</p>
+          <p className="mt-2 text-[9px] font-semibold">📎 Unterlagen vom Kunden</p>
+          <ul className="mt-1 space-y-0.5 text-black/70">
+            {["Ausweis", "Lohnausweis", "Bestehende Policen"].map((x) => (
+              <li key={x} className="flex items-center gap-1">
+                <span className="h-2 w-2 rounded-[2px] border border-black/40" /> {x}
+              </li>
+            ))}
+          </ul>
+        </PagesScreen>
+      </Scene>
+      <Scene i={4}>
+        <PagesScreen fav>
+          <div className="absolute inset-0 z-10 flex items-start justify-center bg-black/35 pt-5">
+            <div className="w-[88%] overflow-hidden rounded-md bg-white shadow-xl">
+              <p className="flex items-center gap-1 border-b border-black/10 px-2 py-1.5 text-[8px]">
+                <Search className="h-2.5 w-2.5" /> <T>Unterlagen</T>
+              </p>
+              <div className="px-2 py-1 text-[6.5px]">
+                <p className="mt-1 text-[5px] font-semibold text-black/50 uppercase">Seite</p>
+                <T block f={1} className="flex items-center gap-1 rounded bg-finly-lilac/70 px-1 py-1">
+                  <FileText className="h-2.5 w-2.5" /> Onboarding Kunden <Badge tone="lilac" className="ml-auto">Seite</Badge>
+                </T>
+                <p className="mt-1 text-[5px] font-semibold text-black/50 uppercase">Aufgabe</p>
+                <T block f={1.6} className="flex items-center gap-1 px-1 py-1">
+                  <SquareCheck className="h-2.5 w-2.5" /> Unterlagen Säule 3a <Badge tone="green" className="ml-auto">Aufgabe</Badge>
+                </T>
+              </div>
+            </div>
           </div>
-        </div>
-      </Scene>
-
-      <Scene i={4} className="flex gap-3 p-3">
-        <PagesSide active="Abläufe" />
-        <div className="min-w-0 flex-1 text-[10px]">
-          <Head crumb="Pages · Abläufe" title="Antrag einreichen" right={<T className="text-[9px] text-black/45">12 Aufrufe</T>} />
-          <T block f={1} className="flex items-center gap-1.5 rounded-md bg-[#f4f5fb] px-2 py-1.5">
-            <UserRound className="h-3.5 w-3.5" /> Nina Frei liest die Seite
-          </T>
-          <T block f={2.5} className="mt-1.5 text-black/60">
-            So arbeitet das ganze Team nach dem gleichen Ablauf.
-          </T>
-        </div>
+        </PagesScreen>
       </Scene>
     </>
   );
 }
 
-/* ------------------------------- Reporting --------------------------- */
+/* --------------------------------- Reporting ------------------------------ */
+
+function Kpi({ title, value, sub, icon: I, tone, f }: { title: string; value: string; sub: string; icon: typeof Bell; tone: string; f: number }) {
+  return (
+    <T block f={f}>
+      <Card className="h-full">
+        <p className="flex items-center justify-between text-[6px] text-black/65">
+          {title} <I className="h-2.5 w-2.5" style={{ color: tone }} />
+        </p>
+        <p className="text-[10px] font-bold">{value}</p>
+        <p className="mt-1 border-t border-black/10 pt-0.5 text-[5.5px] text-black/55">{sub}</p>
+      </Card>
+    </T>
+  );
+}
+
+function ReportingKpis() {
+  return (
+    <AppScreen active="Reporting" sub="Einnahmen">
+      <PageTitle title="Reporting" />
+      <Card className="mb-1.5">
+        <div className="flex flex-wrap items-end justify-between gap-1">
+          <Field label="Benutzer filtern" select className="w-28">
+            Alle Benutzer
+          </Field>
+          <span className="text-[6px]">
+            <Field label="Zeitraum" className="w-32">
+              1. Januar 2027 – 31. Dezember 2027
+            </Field>
+            <span className="mt-0.5 flex gap-0.5">
+              {["Akt. Jahr", "Letztes Jahr", "Akt. Quartal"].map((c) => (
+                <span key={c} className="rounded-full border border-finly-navy px-1 text-[5px] font-semibold text-finly-navy uppercase">
+                  {c}
+                </span>
+              ))}
+            </span>
+          </span>
+        </div>
+      </Card>
+      <Tabs items={["Übersicht", "Rechnungen", "Potenzial"]} active="Übersicht" className="mb-1.5" />
+      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+        <Kpi f={0} title="Realisiertes Potenzial" value="CHF 48'300" sub="Anzahl 31" icon={Star} tone="#862e9c" />
+        <Kpi f={0.6} title="Rechnungen bezahlt" value="CHF 41'750" sub="Ø Durchlaufzeit 14 T" icon={Check} tone="#2b8a3e" />
+        <Kpi f={1.2} title="Offene Pipeline" value="CHF 22'400" sub="Rechnungen offen" icon={Clock3} tone="#e5b43f" />
+        <Kpi f={1.8} title="Überfällig / Storniert" value="CHF 1'950" sub="Storniert CHF 400" icon={X} tone="#e03131" />
+      </div>
+    </AppScreen>
+  );
+}
 
 function ReportingFlow() {
-  const lines: [string, number, string][] = [
-    ["Krankenversicherung", 46, "128"],
-    ["Sach und Haftpflicht", 30, "84"],
-    ["Vorsorge und Leben", 16, "45"],
-    ["Motorfahrzeug", 8, "22"],
+  return (
+    <>
+      <Scene i={0}>
+        <ReportingKpis />
+      </Scene>
+      <Scene i={1}>
+        <AppScreen active="Reporting" sub="Einnahmen">
+          <PageTitle title="Reporting" />
+          <Card title="Zahlungseingang & Inkasso">
+            <p className="mb-1 flex flex-wrap justify-center gap-1.5 text-[5.5px]">
+              {[
+                ["#69db7c", "Pünktlich"],
+                ["#ffa94d", "Verspätet"],
+                ["#74c0fc", "Vorzeitig"],
+                ["#ced4da", "Ohne Fälligkeit"],
+              ].map(([c, l]) => (
+                <span key={l} className="flex items-center gap-0.5">
+                  <span className="h-1.5 w-2.5" style={{ background: c }} /> {l}
+                </span>
+              ))}
+            </p>
+            <div className="flex h-[120px] items-end gap-[3px] border-b border-l border-black/20 px-1">
+              {[30, 12, 0, 45, 20, 8, 60, 25, 0, 38, 70, 15, 50, 22, 35, 80, 18, 42, 28, 55].map((h, k) => (
+                <T block f={k * 0.12} key={k} className="flex h-full flex-1 flex-col justify-end">
+                  <span className="block" style={{ height: `${h}%`, background: ["#69db7c", "#74c0fc", "#69db7c", "#ffa94d"][k % 4] }} />
+                </T>
+              ))}
+            </div>
+          </Card>
+        </AppScreen>
+      </Scene>
+      <Scene i={2}>
+        <AppScreen active="Reporting" sub="Einnahmen">
+          <PageTitle title="Reporting" />
+          <div className="grid grid-cols-2 gap-1.5">
+            <Card title="Pipeline-Trichter">
+              {[
+                ["Potenzial erwartet", "#e5b43f", 30],
+                ["Potenzial realisiert", "#9c4fd6", 90],
+                ["Rechnungen eingereicht", "#339af0", 45],
+                ["Rechnungen bezahlt", "#40c057", 78],
+              ].map(([l, c, w], k) => (
+                <div key={l as string} className="mb-1 text-[6px]">
+                  <p>{l as string}</p>
+                  <span className="block h-1 rounded-full bg-black/5">
+                    <T block f={k * 0.6} className="h-1 rounded-full" >
+                      <span className="block h-1 rounded-full" style={{ width: `${w}%`, background: c as string }} />
+                    </T>
+                  </span>
+                </div>
+              ))}
+            </Card>
+            <Card title="Konversions- & Schätzungsgesundheit">
+              {[
+                ["Abschlussquote (Potenzial)", "#40c057", 88],
+                ["Schätzungsgenauigkeit", "#e03131", 91],
+              ].map(([l, c, w], k) => (
+                <div key={l as string} className="mb-1.5 text-[6px]">
+                  <p className="flex justify-between">
+                    {l as string} <b style={{ color: c as string }}>{w as number}%</b>
+                  </p>
+                  <T block f={2.4 + k * 0.6}>
+                    <span className="block h-1 rounded-full" style={{ width: `${w}%`, background: c as string }} />
+                  </T>
+                </div>
+              ))}
+            </Card>
+          </div>
+        </AppScreen>
+      </Scene>
+      <Scene i={3}>
+        <AppScreen active="Reporting" sub="Leads">
+          <PageTitle title="Leads" />
+          <Tabs items={["Allgemeine Übersicht", "Marketing Kampagnen"]} active="Allgemeine Übersicht" className="mb-1.5" />
+          <Card title="Leads pro Status">
+            <div className="flex h-[130px] items-end gap-2 border-b border-black/20 px-2">
+              {[
+                ["Fresh", "#8c8c8c", 30],
+                ["Contact", "#0b1465", 12],
+                ["Wait", "#ff922b", 10],
+                ["Completed", "#51cf66", 68],
+                ["Rejected", "#ff6b6b", 45],
+              ].map(([l, c, h], k) => (
+                <div key={l as string} className="flex h-full flex-1 flex-col justify-end text-center text-[5.5px]">
+                  <T block f={k * 0.5} className="flex flex-1 flex-col justify-end">
+                    <span className="block" style={{ height: `${h}%`, background: c as string }} />
+                  </T>
+                  <span className="mt-0.5">{l as string}</span>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </AppScreen>
+      </Scene>
+      <Scene i={4}>
+        <AppScreen active="Reporting" sub="FINMA">
+          <PageTitle title="FINMA Bericht" right={<Badge className="border border-black/30 bg-white!">Entwurf – nicht rechtsverbindlich</Badge>} />
+          <p className="mb-1 text-[6.5px] text-black/60">Übersicht der meldepflichtigen Versicherungsverträge</p>
+          <span className="mb-1.5 inline-flex rounded-[3px] bg-black/10 p-0.5 text-[6.5px]">
+            <span className="rounded-[2px] bg-white px-1">Privatpersonen</span>
+            <span className="px-1">Unternehmen</span>
+          </span>
+          <div className="grid grid-cols-3 gap-1.5">
+            {[
+              ["Bestehende Policen", "42"],
+              ["Neue Policen", "118"],
+              ["Lebensversicherungen", "27"],
+              ["Krankenversicherungen", "36"],
+              ["Schadenversicherungen", "55"],
+            ].map(([l, n], k) => (
+              <T block f={k * 0.5} key={l}>
+                <Card>
+                  <p className="text-[6px] text-black/65">{l}</p>
+                  <p className="text-[12px] font-bold">{n}</p>
+                </Card>
+              </T>
+            ))}
+          </div>
+        </AppScreen>
+      </Scene>
+    </>
+  );
+}
+
+/* ---------------------------------- Mandat -------------------------------- */
+
+function MandateFlow() {
+  const rows: [string, string, string][] = [
+    ["Krankenversicherung", "Versicherer A", "Für Beratung"],
+    ["Hausrat / Haftpflicht", "Versicherer B", "Für Beratung"],
+    ["Auto", "Versicherer C", "Informativ"],
   ];
   return (
     <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Reporting" title="Auswertung 2026" />
-        <div className="grid grid-cols-3 gap-2 text-[9.5px]">
-          {[
-            ["Kunden", "212"],
-            ["Policen", "279"],
-            ["Mandate", "188"],
-          ].map(([k, n], f) => (
-            <T block key={k} f={f}>
-              <Box>
-                <p className="text-black/50">{k}</p>
-                <p className="text-[15px] font-semibold">{n}</p>
-              </Box>
-            </T>
-          ))}
-        </div>
-        <p className="mt-2 text-[8.5px] text-black/45">Beispielzahlen</p>
+      <Scene i={0}>
+        <AppScreen set="analysis" active="Mandat">
+          <PageTitle title="Maklermandat" />
+          <Table
+            cols="1.3fr 1.1fr 1.2fr"
+            head={["Versicherungsart", "Bestehende Deckung", "Präferenz"]}
+            rows={rows.map(([a, b]) => [a, b, <Field key="p" label="Vollmacht" select>–</Field>])}
+          />
+          <p className="absolute right-2.5 bottom-2.5 left-2.5 text-[5.5px] text-black/50 italic">
+            Keine der wählbaren Vollmachten erlaubt es, Verträge ohne ausdrückliches Einverständnis der Kundin oder des Kunden zu wechseln oder abzuschliessen.
+          </p>
+        </AppScreen>
       </Scene>
-
-      <Scene i={1} className="p-3">
-        <Head crumb="Reporting · Policen" title="Nach Sparte" />
-        <Box className="space-y-1.5 text-[9.5px]">
-          {lines.map(([n, p, c], k) => (
-            <div key={n} className="grid grid-cols-[minmax(0,1fr)_90px_28px] items-center gap-2">
-              <span className="truncate">{n}</span>
-              <span className="h-2 overflow-hidden rounded-full bg-finly-lilac/60">
-                <T block f={k} className="h-full">
-                  <span className="block h-full rounded-full bg-finly-navy" style={{ width: `${p * 2}%` }} />
-                </T>
+      <Scene i={1}>
+        <AppScreen set="analysis" active="Mandat">
+          <PageTitle title="Maklermandat" />
+          <Table
+            cols="1.3fr 1.1fr 1.2fr"
+            head={["Versicherungsart", "Bestehende Deckung", "Präferenz"]}
+            rows={rows.map(([a, b, c], k) => [
+              a,
+              b,
+              <Field key="p" label="Vollmacht" select>
+                <T f={k * 0.8}>{c}</T>
+              </Field>,
+            ])}
+          />
+          <p className="mt-2 flex justify-end">
+            <NavyButton click>Next →</NavyButton>
+          </p>
+        </AppScreen>
+      </Scene>
+      <Scene i={2}>
+        <AppScreen set="analysis" active="Abschluss">
+          <PageTitle title="Abschluss" />
+          <div className="mt-6 text-center text-[8px]">
+            <p className="font-semibold">Herzlichen Glückwunsch!</p>
+            <p className="mt-1">Bitte markieren Sie die Analyse als Erledigt.</p>
+            <p className="mt-2">
+              <span className="relative inline-flex items-center gap-1 rounded-[3px] bg-[#e5b43f] px-2.5 py-1 text-[7.5px] font-semibold text-white">
+                ✦ Analyse beenden ✦
+                <NextClick />
               </span>
-              <span className="text-right font-semibold">{c}</span>
-            </div>
-          ))}
-        </Box>
-      </Scene>
-
-      <Scene i={2} className="p-3">
-        <Head crumb="Reporting · Courtagen" title="Pro Berater" />
-        <Box className="text-[9.5px]">
-          <div className="flex h-20 items-end gap-3 px-2">
-            {[
-              ["SK", 80],
-              ["MR", 62],
-              ["LB", 45],
-            ].map(([i, h], k) => (
-              <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-                <T block f={k} className="flex w-full flex-1 flex-col justify-end">
-                  <span className="block rounded-t bg-finly-navy/80" style={{ height: `${h}%` }} />
-                </T>
-                <Avatar i={i as string} />
-              </div>
-            ))}
+            </p>
           </div>
-        </Box>
+        </AppScreen>
       </Scene>
-
-      <Scene i={3} className="p-3">
-        <Head crumb="Reporting · Versicherer" title="Volumen nach Versicherer" />
-        <Box className="text-[9.5px]">
-          {[
-            ["Versicherer A", "31 %"],
-            ["Versicherer B", "24 %"],
-            ["Versicherer C", "18 %"],
-            ["Übrige", "27 %"],
-          ].map(([n, p], k) => (
-            <T block key={n} f={k} className="flex justify-between border-b border-black/5 py-1.5 last:border-0">
-              <span>{n}</span> <span className="font-semibold">{p}</span>
-            </T>
-          ))}
-        </Box>
+      <Scene i={3}>
+        <AppScreen active="Analysen">
+          <PageTitle title="Analysen" />
+          <Table
+            cols="1.2fr 1.3fr 1fr 1.2fr"
+            tools={<TableTools view="Voreinstellung" />}
+            head={["Kunde", "Erstellt am", "Status", "Berater"]}
+            rows={[
+              [C, "Freitag, 08.01.2027", <T key="s"><Badge>Signiert</Badge></T>, "sara@finpath.ch"],
+              ["Tim Weber", "Dienstag, 05.01.2027", <Badge key="s" tone="lilac">Abgeschlossen</Badge>, "marco@finpath.ch"],
+            ]}
+          />
+        </AppScreen>
       </Scene>
-
-      <Scene i={4} className="p-3">
-        <Head crumb="Reporting · FINMA" title="Jährliche Meldung" right={<Tag tone="arbeit">In Entwicklung</Tag>} />
-        <Box className="border border-dashed border-finly-navy/30 text-[10px] text-black/55 shadow-none!">
-          <p className="font-semibold text-black/70">FINMA-Reporting</p>
-          <T block className="mt-1">
-            Geplant: Die Zahlen für die jährliche Meldung als Versicherungsvermittler kommen direkt aus deinen Daten in Finly.
-          </T>
-        </Box>
+      <Scene i={4}>
+        <Dossier tab="" active="Mandate Privilegien" crumb="Mandate Privilegien">
+          <Table
+            cols="1.3fr 1.1fr 1fr 1fr"
+            tools={
+              <TableTools
+                left={
+                  <span className="flex items-center gap-0.5 text-[6px]">
+                    Gruppiert nach <Badge tone="navy">Versicherungsart</Badge>
+                  </span>
+                }
+              />
+            }
+            head={["Versicherungsart", "Bestehende Deckung", "Präferenz", "Analyse"]}
+            rows={rows.map(([a, b, c], k) => [
+              a,
+              b,
+              <T key="p" f={k * 0.6}>
+                <Badge tone={c === "Informativ" ? "gray" : "lilac"}>{c}</Badge>
+              </T>,
+              "08.01.2027",
+            ])}
+          />
+        </Dossier>
       </Scene>
     </>
   );
 }
 
-/* ------------------------------ Maklermandat ------------------------- */
-
-function MandateFlow() {
-  return (
-    <>
-      <Scene i={0} className="p-3">
-        <Head crumb="Analysen · Lea Baumann · Mandat" title="Versicherer auswählen" />
-        <Box className="grid grid-cols-2 gap-1.5 text-[9.5px]">
-          {["Versicherer A", "Versicherer B", "Versicherer C", "Krankenkasse D"].map((n, k) => (
-            <span key={n} className="flex items-center gap-1.5">
-              <T f={k} className="flex h-3.5 w-3.5 items-center justify-center rounded bg-finly-navy text-white">
-                <Check className="h-2.5 w-2.5" />
-              </T>
-              {n}
-            </span>
-          ))}
-        </Box>
-        <div className="mt-2.5 flex justify-end">
-          <Navy>Zur Unterschrift senden</Navy>
-        </div>
-      </Scene>
-
-      <Scene i={1} className="p-3">
-        <Head crumb="Mandat · Lea Baumann" title="Link gesendet" right={<Tag tone="arbeit">Zur Unterschrift</Tag>} />
-        <Box className="space-y-1.5 text-[10px]">
-          <T block className="flex items-center gap-1.5">
-            <Phone className="h-3.5 w-3.5 text-finly-navy" /> Link per SMS gesendet
-          </T>
-          <T block f={1.5} className="flex items-center gap-1.5">
-            <AtSign className="h-3.5 w-3.5 text-finly-navy" /> Zusätzlich per Mail gesendet
-          </T>
-        </Box>
-      </Scene>
-
-      <Scene i={2} className="p-3">
-        <Phone_>
-          <p className="text-center text-[8px] font-semibold">Maklermandat</p>
-          <div className="mt-1 space-y-0.5">
-            {[90, 80, 95, 70, 85, 60].map((w, k) => (
-              <span key={k} className="block h-1 rounded bg-black/15" style={{ width: `${w}%` }} />
-            ))}
-          </div>
-          <div className="mt-1.5 h-10 rounded border border-dashed border-finly-navy/40 p-1">
-            <T block f={1} className="h-full">
-              <svg viewBox="0 0 100 30" className="h-full w-full" aria-hidden="true">
-                <path d="M4 22 C 14 4, 22 4, 20 20 S 36 28, 44 12 S 60 4, 62 18 S 80 26, 96 8" fill="none" stroke="#0b1465" strokeWidth="2" />
-              </svg>
-            </T>
-          </div>
-          <span className="mt-1 flex justify-center">
-            <Navy className="text-[8px]!">Unterschreiben</Navy>
-          </span>
-        </Phone_>
-      </Scene>
-
-      <Scene i={3} className="p-3">
-        <Head crumb="Mandat · Lea Baumann" title="Unterschrieben" right={<T><Tag tone="erledigt">Unterschrieben</Tag></T>} />
-        <Box className="space-y-1.5 text-[10px]">
-          <T block f={1} className="flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Signiertes PDF liegt im Dossier
-          </T>
-          <T block f={2.5} className="flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Mandat für 4 Versicherer gültig
-          </T>
-        </Box>
-      </Scene>
-
-      <Scene i={4} className="p-3">
-        <Head crumb="Kunden · Lea Baumann" title="Mandatsprivilegien" />
-        <Box className="text-[9.5px]">
-          {[
-            ["Versicherer A", "Für Beratung"],
-            ["Versicherer B", "Für Beratung"],
-            ["Versicherer C", "Informativ"],
-            ["Krankenkasse D", "Für Beratung"],
-          ].map(([n, p], k) => (
-            <T block key={n} f={k} className="flex items-center justify-between border-b border-black/5 py-1.5 last:border-0">
-              <span>{n}</span> <Tag tone={p === "Informativ" ? "backlog" : "navy"}>{p}</Tag>
-            </T>
-          ))}
-        </Box>
-      </Scene>
-    </>
-  );
-}
-
-/* --------------------------------- export ---------------------------- */
+/* --------------------------------- export --------------------------------- */
 
 export const appFlows = {
-  aufgaben: { nav: "aufgaben", path: "app.finpath.ch · Aufgaben", body: <TasksFlow /> },
-  einnahmen: { nav: "einnahmen", path: "app.finpath.ch · Einnahmen", body: <InvoiceFlow /> },
-  courtagen: { nav: "verwaltung", path: "app.finpath.ch · Verwaltung · Courtagen", body: <CommissionFlow /> },
-  policen: { nav: "verwaltung", path: "app.finpath.ch · Verwaltung · Anträge", body: <PolicyFlow /> },
-  ausschreibung: { nav: "verwaltung", path: "app.finpath.ch · Verwaltung · Ausschreibungen", body: <TenderFlow /> },
-  leads: { nav: "leads", path: "app.finpath.ch · Leads", body: <LeadsFlow /> },
-  dossier: { nav: "kunden", path: "app.finpath.ch · Kunden", body: <DossierFlow /> },
-  beratungen: { nav: "beratungen", path: "app.finpath.ch · Beratungen", body: <ConsultationsFlow /> },
-  dokumente: { nav: "kunden", path: "app.finpath.ch · Kunden · Dokumente", body: <DocumentsFlow /> },
-  teams: { nav: "teams", path: "app.finpath.ch · Teams", body: <TeamsFlow /> },
-  pages: { nav: "pages", path: "app.finpath.ch · Pages", body: <PagesFlow /> },
-  reporting: { nav: "reporting", path: "app.finpath.ch · Reporting", body: <ReportingFlow /> },
-  mandate: { nav: "analysen", path: "app.finpath.ch · Analysen · Mandat", body: <MandateFlow /> },
+  aufgaben: { path: "app.finpath.ch · Aufgaben", body: <TasksFlow /> },
+  einnahmen: { path: "app.finpath.ch · Einnahmen · Rechnungen", body: <InvoiceFlow /> },
+  courtagen: { path: "app.finpath.ch · Einnahmen · Rechnungen", body: <CommissionFlow /> },
+  policen: { path: "app.finpath.ch · Verwaltung · Anträge", body: <PolicyFlow /> },
+  ausschreibung: { path: "app.finpath.ch · Kunden · Produkte", body: <TenderFlow /> },
+  leads: { path: "app.finpath.ch · Leads", body: <LeadsFlow /> },
+  dossier: { path: "app.finpath.ch · Kunden", body: <DossierFlow /> },
+  beratungen: { path: "app.finpath.ch · Beratungen", body: <ConsultationsFlow /> },
+  dokumente: { path: "app.finpath.ch · Kunden · Dokumente", body: <DocumentsFlow /> },
+  teams: { path: "app.finpath.ch · Teams", body: <TeamsFlow /> },
+  pages: { path: "app.finpath.ch · Pages", body: <PagesFlow /> },
+  reporting: { path: "app.finpath.ch · Reporting", body: <ReportingFlow /> },
+  mandate: { path: "app.finpath.ch · Analysen · Mandat", body: <MandateFlow /> },
 } as const;
 
 export type AppFlowKey = keyof typeof appFlows;
