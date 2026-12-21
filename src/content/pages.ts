@@ -34,10 +34,10 @@ export const roadmap = {
     "Advisely: interaktive Beratung statt PDF-Bericht",
     "KI im Antragsmanagement: Police und Antrag aus Dokumenten erfassen, auch für ganze Familien",
     "KI-Berichte: Vergleiche und Berichtsentwürfe aus den Kundendaten in Finly",
+    "FINMA-Bericht als Entwurf: meldepflichtige Verträge und Provisionen direkt aus Finly",
   ],
   now: [
     "Signaturen aus Finly für weitere Dokumente wie Beratungsprotokolle und Kündigungen",
-    "FINMA-Reporting: Zahlen für die jährliche Meldung direkt aus Finly",
   ],
   /** Only larger features (Fynn 19.12.2026: no small changes here). */
   later: [

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import {
   Bell, Building2, CalendarDays, Check, ChevronDown, Clock3, Crown, File, FileText, FolderPlus, Lock, Mail, Monitor, PenLine, Pencil,
-  Phone, Plus, Search, Settings, ShieldPlus, SquareCheck, SquareKanban, Star, Table2, Trash2, Upload, User, UserPlus,
+  Download, Phone, Plus, Search, Settings, Share2, ShieldPlus, SquareCheck, SquareKanban, Star, Table2, Trash2, Upload, User, UserPlus,
   Users, X,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -327,6 +327,90 @@ function TasksFlow() {
       </Scene>
 
       <Scene i={4}>
+        <AppScreen active="Dashboard" user="marco">
+          <PageTitle title="Dashboard" />
+          <p className="mb-1.5 text-[11px] font-bold">Hello marco@finpath.ch</p>
+          <Drawer className="sm:w-[52%]">
+            <Notifications>
+              <NotifCard kind="mention" from="sara@finpath.ch" quote="@Marco Rossi bitte die Unterlagen bis Freitag prüfen." click />
+            </Notifications>
+          </Drawer>
+        </AppScreen>
+      </Scene>
+
+      <Scene i={5}>
+        <AppScreen set="customer" active="Kunde" tabs={dossierTabs} tab="Aufgaben" user="marco">
+          <DossierKanban>
+            <TaskCard title="Gespräch" who="M" date="08.01.2027" prio="Hoch" type="Gespräch" />
+          </DossierKanban>
+          <Drawer>
+            <TaskPanelHead title="Gespräch" />
+            <p className="mt-1 text-[7.5px] font-semibold">Aktivität</p>
+            <div className="mt-1 rounded-[3px] border border-finly-navy p-1 text-[7px]">
+              <T>
+                <span className="rounded bg-finly-lilac px-0.5 font-medium text-finly-navy">@Sara Keller</span>
+              </T>
+              <T f={1}> Unterlagen geprüft, die ID-Kopie fehlt noch. Bitte kontrollieren.</T>
+              <span className="mt-1 flex justify-end">
+                <Click>
+                  <span className="rounded-[3px] bg-finly-navy px-1.5 py-0.5 text-[6.5px] text-white">Kommentieren</span>
+                </Click>
+              </span>
+            </div>
+            <Comment who="S" mail="sara@finpath.ch" when="Kommentiert · vor 1 Stunde">
+              <span className="text-finly-navy">@Marco Rossi</span> bitte die Unterlagen bis Freitag prüfen.
+            </Comment>
+          </Drawer>
+        </AppScreen>
+      </Scene>
+
+      <Scene i={6}>
+        <AppScreen set="customer" active="Kunde" tabs={dossierTabs} tab="Aufgaben" user="marco">
+          <DossierKanban>
+            <TaskCard title="Gespräch" who="M" date="08.01.2027" prio="Hoch" type="Gespräch" />
+          </DossierKanban>
+          <Drawer>
+            <TaskPanelHead title="Gespräch" />
+            <KV k="Verantwortlicher Benutzer">
+              <span className="flex items-center justify-between rounded-[3px] border border-finly-navy px-1 py-0.5">
+                <span className="inline-flex items-center gap-1">
+                  <Avatar i="M" ring="#f0a35e" /> Marco Rossi
+                </span>
+                <ChevronDown className="h-2.5 w-2.5" />
+              </span>
+            </KV>
+            <div className="relative ml-[80px] rounded-[4px] border border-black/10 bg-white py-0.5 text-[7px] shadow-lg">
+              {[
+                ["S", "Sara Keller", "#8fb8f0"],
+                ["M", "Marco Rossi", "#f0a35e"],
+                ["N", "Nina Frei", "#8fd19e"],
+              ].map(([i, n, r], k) => (
+                <T block f={k * 0.5} key={n} className={cn("relative flex items-center gap-1 px-1.5 py-[3px]", k === 0 && "bg-[#f1f3f5]")}>
+                  <Avatar i={i} ring={r} /> {n}
+                  {k === 0 && <NextClick />}
+                </T>
+              ))}
+            </div>
+            <Comment who="M" ring="#f0a35e" mail="marco@finpath.ch" when="Kommentiert · gerade eben">
+              <span className="text-finly-navy">@Sara Keller</span> Unterlagen geprüft, die ID-Kopie fehlt noch. Bitte kontrollieren.
+            </Comment>
+          </Drawer>
+        </AppScreen>
+      </Scene>
+
+      <Scene i={7}>
+        <AppScreen active="Dashboard">
+          <PageTitle title="Dashboard" />
+          <p className="mb-1.5 text-[11px] font-bold">Hello sara@finpath.ch</p>
+          <Drawer className="sm:w-[52%]">
+            <Notifications>
+              <NotifCard kind="mention" from="marco@finpath.ch" quote="@Sara Keller Unterlagen geprüft, die ID-Kopie fehlt noch. Bitte kontrollieren." click />
+            </Notifications>
+          </Drawer>
+        </AppScreen>
+      </Scene>
+
+      <Scene i={8}>
         <AppScreen active="Aufgaben">
           <PageTitle title="Aufgaben" />
           <Tabs items={["Alle Aufgaben", "Persönliche Aufgaben", "Arbeitsbereich Aufgaben"]} active="Persönliche Aufgaben" className="mb-1.5" />
@@ -363,6 +447,49 @@ function TasksFlow() {
         </AppScreen>
       </Scene>
     </>
+  );
+}
+
+/** Notification drawer behind the bell, as in Finly. */
+function Notifications({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <p className="mb-1.5 flex items-center justify-between text-[10px] font-semibold">
+        Benachrichtigungen <X className="h-2.5 w-2.5 text-black/50" />
+      </p>
+      <div className="space-y-1.5">{children}</div>
+      <span className="mt-2 inline-block rounded-[3px] bg-finly-navy px-1.5 py-0.5 text-[6.5px] font-semibold tracking-wide text-white uppercase">Alle gelesen</span>
+    </>
+  );
+}
+
+function NotifCard({ kind, from, quote, click, old }: { kind: "mention" | "comment"; from: string; quote: string; click?: boolean; old?: boolean }) {
+  return (
+    <T block className={cn("relative rounded-[4px] border border-black/10 p-1.5 text-[6.5px] shadow-sm", old && "opacity-60")}>
+      <span className="flex items-center justify-between">
+        <span className="font-semibold">{kind === "mention" ? "@ Erwähnung" : "Kommentar"}</span>
+        {!old && <Badge tone="navy">Neu</Badge>}
+      </span>
+      <span className="mt-0.5 block text-black/70">
+        {kind === "mention" ? `Du wurdest von ${from} in einer Aufgabe erwähnt.` : `${from} hat die Aufgabe «Gespräch» geändert.`}
+      </span>
+      <span className="mt-0.5 block border-l-2 border-black/15 pl-1 italic">{quote}</span>
+      <span className="mt-0.5 block text-black/45">21.12.2026</span>
+      {click && <NextClick />}
+    </T>
+  );
+}
+
+function Comment({ who, ring, mail, when, children }: { who: string; ring?: string; mail: string; when: string; children: ReactNode }) {
+  return (
+    <T block f={2} className="mt-1.5 flex items-start gap-1 border-l-2 border-[#69db7c] bg-[#ebfbee] p-1 text-[6.5px]">
+      <Avatar i={who} ring={ring} />
+      <span>
+        <b className="font-semibold">{mail}</b>
+        <span className="block text-black/55">{when}</span>
+        {children}
+      </span>
+    </T>
   );
 }
 
@@ -1001,39 +1128,97 @@ function DocumentsFlow() {
         <AppScreen active="Kunden">
           <PageTitle title="Kunden" />
           <div className="absolute inset-0 z-10 flex items-start justify-center bg-black/35 pt-5">
-            <div className="w-[min(260px,92%)] overflow-hidden rounded-md bg-white shadow-xl">
+            <div className="w-[min(270px,94%)] overflow-hidden rounded-md bg-white shadow-xl">
               <p className="flex items-center gap-1 border-b border-black/10 px-2 py-1.5 text-[8px]">
-                <Search className="h-2.5 w-2.5" /> <T>Baumann</T>
+                <Search className="h-2.5 w-2.5 text-black/50" /> <T>Kündigung Hausrat</T>
               </p>
               <div className="px-2 py-1 text-[6.5px]">
+                <p className="mt-0.5 text-[5px] font-semibold text-black/50 uppercase">Datei</p>
                 {[
-                  ["Datei", "Antrag_3a.pdf", "Lea Baumann", "Datei", "gray"],
-                  ["Dokument", "lea baumann - mandate", "Lea Baumann", "Dokument", "lilac"],
-                  ["Kunde", "Lea Baumann", "lea.baumann@example.ch", "Kunde", "green"],
-                ].map(([g, t, s, b, tone], k) => (
-                  <T block f={1 + k * 0.6} key={t}>
-                    <p className="mt-1 text-[5px] font-semibold text-black/50 uppercase">{g}</p>
-                    <p className={cn("relative flex items-center gap-1 rounded px-1 py-1", k === 1 && "bg-finly-lilac/70")}>
-                      <FileText className="h-2.5 w-2.5 shrink-0" />
+                  ["Kuendigung_Hausrat_Baumann_Lea.pdf", C],
+                  ["Kuendigung_Hausrat_Weber_Tim.pdf", "Tim Weber"],
+                  ["Hausrat_Police_Baumann_Lea.pdf", C],
+                  ["Kuendigung_Hausrat_Graf_Julia.pdf", "Julia Graf"],
+                ].map(([t, c], k) => (
+                  <T block f={1 + k * 0.5} key={t}>
+                    <p className={cn("relative mt-0.5 flex items-center gap-1 rounded px-1 py-1", k === 0 && "bg-finly-lilac/70")}>
+                      <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded bg-black/5">
+                        <File className="h-2 w-2" />
+                      </span>
                       <span className="min-w-0">
                         <span className="block truncate text-[7px]">{t}</span>
-                        <span className="block truncate text-black/50">{s}</span>
+                        <span className="block truncate text-black/50">{c}</span>
                       </span>
-                      <Badge tone={tone as BadgeTone} className="ml-auto">
-                        {b}
-                      </Badge>
-                      {k === 1 && <NextClick />}
+                      <Badge className="ml-auto">Datei</Badge>
+                      {k === 0 && <NextClick />}
                     </p>
                   </T>
                 ))}
               </div>
-              <p className="border-t border-black/10 bg-black/[0.03] px-2 py-1 text-[5.5px] text-black/55">↑ ↓ navigieren · ↵ öffnen · esc schliessen</p>
+              <p className="flex justify-between border-t border-black/10 bg-black/[0.03] px-2 py-1 text-[5.5px] text-black/55">
+                <span>↑ ↓ navigieren · ↵ öffnen · esc schliessen</span>
+                <span>4 Ergebnisse</span>
+              </p>
             </div>
           </div>
         </AppScreen>
       </Scene>
 
       <Scene i={4}>
+        <Dossier tab="Dokumente" crumb="Dokumente">
+          <Tabs items={["Dateien", "Dokumente"]} active="Dateien" gold className="mb-1.5 uppercase" />
+          <Drawer className="w-[86%] sm:w-[64%]">
+            <p className="mb-1 flex items-center justify-between text-[8px] font-semibold">
+              Kuendigung_Hausrat_Baumann_Lea.pdf
+              <X className="h-2.5 w-2.5 rounded border border-finly-navy text-finly-navy" />
+            </p>
+            <div className="grid grid-cols-[1.1fr_1fr] gap-2">
+              <div className="bg-black/5 p-1.5">
+                <T block className="space-y-[3px] bg-white p-1.5 text-[4.5px] leading-tight shadow-sm">
+                  <span className="block">Lea Baumann<br />Musterweg 5<br />8000 Zürich</span>
+                  <span className="block pl-[55%]">Versicherer A<br />Postfach<br />8000 Zürich</span>
+                  <span className="block font-semibold">Kündigung Police-Nr. 12.345.678</span>
+                  <span className="block">Sehr geehrte Damen und Herren</span>
+                  <span className="block">Ich kündige die genannte Police per 31.12.2026.</span>
+                  <span className="block h-px bg-black/20" />
+                  <span className="block h-px w-3/4 bg-black/20" />
+                  <span className="block">Freundliche Grüsse</span>
+                </T>
+                <p className="mt-1 flex justify-center gap-1 text-black/50">
+                  <span className="rounded bg-black/10 px-1 text-[6px]">−</span>
+                  <span className="rounded bg-black/10 px-1 text-[6px]">↺</span>
+                  <span className="rounded px-1 text-[6px]">+</span>
+                </p>
+              </div>
+              <div className="text-[6.5px]">
+                <Field label="Tags" select>
+                  <T f={1.5}>
+                    <Badge tone="lilac">Kündigung</Badge>
+                  </T>
+                </Field>
+                <p className="mt-1.5 flex gap-1">
+                  <LilacButton icon={Share2}>Teilen</LilacButton>
+                  <LilacButton icon={Download}>Herunterladen</LilacButton>
+                </p>
+                <p className="mt-1.5 mb-0.5 font-semibold">Details</p>
+                {[
+                  ["Typ", "application/pdf"],
+                  ["Grösse", "164 kB"],
+                  ["Pfad", <LinkChip key="p" icon={User}>{C}</LinkChip>],
+                  ["Erstellt am", "15.12.2026"],
+                ].map(([k, v]) => (
+                  <p key={k as string} className="flex justify-between py-[2px]">
+                    <span>{k}</span>
+                    <span>{v}</span>
+                  </p>
+                ))}
+              </div>
+            </div>
+          </Drawer>
+        </Dossier>
+      </Scene>
+
+      <Scene i={5}>
         <Dossier tab="Dokumente" crumb="Dokumente">
           <Tabs items={["Dateien", "Dokumente"]} active="Dokumente" gold className="mb-1.5 uppercase" />
           <Table
@@ -1466,9 +1651,7 @@ function CommissionFlow() {
         </AppScreen>
       </Scene>
 
-      <Scene i={4}>
-        <ReportingKpis />
-      </Scene>
+      <RevenueScenes />
     </>
   );
 }
@@ -1755,7 +1938,7 @@ function PagesFlow() {
 
 /* --------------------------------- Reporting ------------------------------ */
 
-function Kpi({ title, value, sub, icon: I, tone, f }: { title: string; value: string; sub: string; icon: typeof Bell; tone: string; f: number }) {
+function Kpi({ title, value, sub, icon: I, tone, f, rows }: { title: string; value: string; sub?: string; icon: typeof Bell; tone: string; f: number; rows?: [string, string][] }) {
   return (
     <T block f={f}>
       <Card className="h-full">
@@ -1763,118 +1946,309 @@ function Kpi({ title, value, sub, icon: I, tone, f }: { title: string; value: st
           {title} <I className="h-2.5 w-2.5" style={{ color: tone }} />
         </p>
         <p className="text-[10px] font-bold">{value}</p>
-        <p className="mt-1 border-t border-black/10 pt-0.5 text-[5.5px] text-black/55">{sub}</p>
+        {sub && <p className="text-[5px] text-black/55">{sub}</p>}
+        {rows && (
+          <div className="mt-1 border-t border-black/10 pt-0.5">
+            {rows.map(([a, b]) => (
+              <p key={a} className="flex justify-between text-[5.5px] text-black/60">
+                {a} <b className="font-semibold text-black/80">{b}</b>
+              </p>
+            ))}
+          </div>
+        )}
       </Card>
     </T>
   );
 }
 
-function ReportingKpis() {
+function ReportFilter() {
+  return (
+    <Card className="mb-1.5">
+      <div className="flex flex-wrap items-end justify-between gap-1">
+        <Field label="Benutzer filtern" select className="w-28">
+          Alle Benutzer
+        </Field>
+        <span className="text-[6px]">
+          <Field label="Zeitraum" className="w-32">
+            1. Januar 2027 – 31. Dezember 2027
+          </Field>
+          <span className="mt-0.5 flex gap-0.5">
+            {["Akt. Jahr", "Letztes Jahr", "Akt. Quartal", "Vorquartal"].map((c) => (
+              <span key={c} className="rounded-full border border-finly-navy px-1 text-[5px] font-semibold text-finly-navy uppercase">
+                {c}
+              </span>
+            ))}
+          </span>
+        </span>
+      </div>
+    </Card>
+  );
+}
+
+function RevenueScreen({ tab, children }: { tab: string; children: ReactNode }) {
   return (
     <AppScreen active="Reporting" sub="Einnahmen">
       <PageTitle title="Reporting" />
-      <Card className="mb-1.5">
-        <div className="flex flex-wrap items-end justify-between gap-1">
-          <Field label="Benutzer filtern" select className="w-28">
-            Alle Benutzer
-          </Field>
-          <span className="text-[6px]">
-            <Field label="Zeitraum" className="w-32">
+      <ReportFilter />
+      <Tabs items={["Übersicht", "Rechnungen", "Potenzial"]} active={tab} className="mb-1.5" />
+      {children}
+    </AppScreen>
+  );
+}
+
+function ReportingKpis() {
+  return (
+    <RevenueScreen tab="Übersicht">
+      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+        <Kpi f={0} title="Realisiertes Potenzial" value="CHF 96'400" icon={Star} tone="#862e9c" rows={[["Anzahl", "74"], ["Ø Abschlusszeit", "17 T"]]} />
+        <Kpi f={0.6} title="Rechnungen bezahlt" value="CHF 81'200" sub="Schätzung: CHF 84'000" icon={Check} tone="#2b8a3e" rows={[["Anzahl", "66"], ["Ø Durchlaufzeit", "15 T"]]} />
+        <Kpi f={1.2} title="Offene Pipeline" value="CHF 31'900" icon={Clock3} tone="#e5b43f" rows={[["Potenzial erwartet", "CHF 9'600"], ["Rechnungen offen", "CHF 22'300"]]} />
+        <Kpi f={1.8} title="Überfällig / Storniert" value="CHF 3'150" icon={X} tone="#e03131" rows={[["Überfällig", "CHF 2'700"], ["Storniert", "CHF 450"]]} />
+      </div>
+    </RevenueScreen>
+  );
+}
+
+const revHeights = [30, 12, 0, 45, 20, 8, 60, 25, 0, 38, 70, 15, 50, 22, 35, 80, 18, 42, 28, 55, 10, 64];
+
+/** Payments chart; "kategorie" stacks by income type, otherwise by punctuality with the due line. */
+function RevenueChart({ mode }: { mode: "eingang" | "kategorie" }) {
+  const legend =
+    mode === "eingang"
+      ? [
+          ["#69db7c", "Pünktlich"],
+          ["#ffa94d", "Verspätet"],
+          ["#74c0fc", "Vorzeitig"],
+          ["#ced4da", "Ohne Fälligkeit"],
+        ]
+      : [
+          ["#96f2d7", "Courtage"],
+          ["#2f9e44", "Provision"],
+          ["#3bc9db", "Honorar"],
+          ["#82954b", "Abonnement"],
+          ["#b45fd6", "Kommission"],
+        ];
+  return (
+    <Card
+      title="Zahlungseingang & Inkasso"
+      right={
+        <span className="flex rounded-[3px] bg-black/10 p-0.5 text-[5.5px] font-normal">
+          {["Zahlungseingang", "Inkasso", "Nach Kategorie"].map((t) => (
+            <span key={t} className={cn("px-1", (t === "Nach Kategorie") === (mode === "kategorie") && t !== "Inkasso" && "rounded-[2px] bg-white")}>
+              {t}
+            </span>
+          ))}
+        </span>
+      }
+    >
+      <p className="mb-1 flex flex-wrap justify-center gap-1.5 text-[5.5px]">
+        {legend.map(([c, l]) => (
+          <span key={l} className="flex items-center gap-0.5">
+            <span className="h-1.5 w-2.5" style={{ background: c }} /> {l}
+          </span>
+        ))}
+        {mode === "eingang" && <span className="flex items-center gap-0.5">┄ Fällig (Soll)</span>}
+      </p>
+      <div className="relative flex h-[110px] items-end gap-[3px] border-b border-l border-black/20 px-1">
+        {revHeights.map((h, k) => (
+          <T block f={k * 0.1} key={k} className="flex h-full flex-1 flex-col justify-end">
+            {mode === "kategorie" ? (
+              <>
+                <span className="block" style={{ height: `${h * 0.25}%`, background: "#96f2d7" }} />
+                <span className="block" style={{ height: `${h * 0.6}%`, background: "#2f9e44" }} />
+                <span className="block" style={{ height: `${h * 0.15}%`, background: k % 3 ? "#3bc9db" : "#82954b" }} />
+              </>
+            ) : (
+              <span className="block" style={{ height: `${h}%`, background: ["#69db7c", "#74c0fc", "#69db7c", "#ffa94d"][k % 4] }} />
+            )}
+          </T>
+        ))}
+        {mode === "eingang" && (
+          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline
+              fill="none"
+              stroke="#0b1465"
+              strokeWidth="0.8"
+              strokeDasharray="2 1.5"
+              points={revHeights.map((h, k) => `${(k + 0.5) * (100 / revHeights.length)},${100 - Math.min(95, h * 1.1)}`).join(" ")}
+            />
+          </svg>
+        )}
+      </div>
+    </Card>
+  );
+}
+
+function ReportingFlow() {
+  const sparten = (
+    <span className="mt-0.5 flex flex-wrap gap-0.5">
+      <Badge tone="lilac">Haushalt</Badge>
+      <Badge tone="lilac">Rechtsschutz</Badge>
+      <Badge tone="orange">Reise</Badge>
+      <Badge tone="teal">Auto</Badge>
+      <Badge tone="red">Haftpflicht</Badge>
+    </span>
+  );
+  const head = (
+    <>
+      <PageTitle title="FINMA Bericht" right={<Badge className="border border-black/30 bg-white!">Entwurf – nicht rechtsverbindlich</Badge>} />
+      <p className="mb-1 text-[6.5px] text-black/60">Übersicht der meldepflichtigen Versicherungsverträge</p>
+    </>
+  );
+  const toggle = (biz?: boolean) => (
+    <Card className="mb-1.5 flex items-center gap-1.5 py-1.5">
+      <span className="inline-flex rounded-[3px] bg-black/10 p-0.5 text-[6.5px]">
+        <span className={cn("px-1", !biz && "rounded-[2px] bg-white")}>Privatpersonen</span>
+        <span className={cn("px-1", biz && "rounded-[2px] bg-white")}>Unternehmen</span>
+      </span>
+      <span className="text-[5.5px] text-black/60">
+        {biz ? "Kranken- und Schadenversicherungen für Unternehmen." : "Lebens-, Kranken- und Schadenversicherungen für Privatpersonen."}
+      </span>
+    </Card>
+  );
+  const prov = (title: string, rows: [string, string, string, ReactNode][]) => (
+    <>
+      <p className="mb-1 text-[6.5px] font-semibold text-black/60 uppercase">{title} — 01. Jan. 2027 – 31. Dez. 2027</p>
+      {rows.map(([l, brutto, delta, badges], k) => (
+        <T block f={k * 0.5} key={l} className={cn(k === 0 ? "mb-1.5 block" : "")}>
+          <Card className={k === 0 ? "" : "mb-1"}>
+            <p className="text-[6.5px] text-black/65">{l}</p>
+            <div className="grid grid-cols-2 gap-1">
+              <span>
+                <span className="block text-[5px] text-black/55">Bruttoprovisionen</span>
+                <b className="text-[9px]">{brutto}</b>
+                <span className="block text-[5px] text-[#2b8a3e]">↗ {delta} vs. Vorperiode</span>
+              </span>
+              <span>
+                <span className="block text-[5px] text-black/55">Nettoprovisionen</span>
+                <b className="text-[9px]">{brutto}</b>
+                <span className="block text-[5px] text-black/55">Pool-Abzug: CHF 0</span>
+              </span>
+            </div>
+            {badges}
+          </Card>
+        </T>
+      ))}
+    </>
+  );
+  return (
+    <>
+      <Scene i={0}>
+        <AppScreen active="Reporting" sub="FINMA">
+          {head}
+          <Card className="mb-1.5 flex flex-wrap items-end gap-2">
+            <Field label="Berichtszeitraum" className="w-32">
               1. Januar 2027 – 31. Dezember 2027
             </Field>
-            <span className="mt-0.5 flex gap-0.5">
-              {["Akt. Jahr", "Letztes Jahr", "Akt. Quartal"].map((c) => (
+            <span className="flex gap-0.5">
+              {["Aktuelles Jahr", "Letztes Jahr", "Aktuelles Quartal"].map((c) => (
                 <span key={c} className="rounded-full border border-finly-navy px-1 text-[5px] font-semibold text-finly-navy uppercase">
                   {c}
                 </span>
               ))}
             </span>
-          </span>
-        </div>
-      </Card>
-      <Tabs items={["Übersicht", "Rechnungen", "Potenzial"]} active="Übersicht" className="mb-1.5" />
-      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-        <Kpi f={0} title="Realisiertes Potenzial" value="CHF 48'300" sub="Anzahl 31" icon={Star} tone="#862e9c" />
-        <Kpi f={0.6} title="Rechnungen bezahlt" value="CHF 41'750" sub="Ø Durchlaufzeit 14 T" icon={Check} tone="#2b8a3e" />
-        <Kpi f={1.2} title="Offene Pipeline" value="CHF 22'400" sub="Rechnungen offen" icon={Clock3} tone="#e5b43f" />
-        <Kpi f={1.8} title="Überfällig / Storniert" value="CHF 1'950" sub="Storniert CHF 400" icon={X} tone="#e03131" />
-      </div>
-    </AppScreen>
-  );
-}
-
-function ReportingFlow() {
-  return (
-    <>
-      <Scene i={0}>
-        <ReportingKpis />
+          </Card>
+          {toggle()}
+          <p className="mb-1 text-[6.5px] font-semibold text-black/60 uppercase">Versicherungsverträge — 01. Jan. 2027 – 31. Dez. 2027</p>
+          <div className="grid grid-cols-3 gap-1.5">
+            {[
+              ["Bestehende Policen", "42", "", null],
+              ["Neue Policen", "118", "+18 %", null],
+              ["Lebensversicherungen", "27", "+12 %", <Badge key="b" tone="pink">Leben</Badge>],
+              ["Krankenversicherungen", "36", "+9 %", <Badge key="b" tone="green">Krankenversicherung</Badge>],
+              ["Schadenversicherungen", "55", "+21 %", sparten],
+            ].map(([l, n, d, b], k) => (
+              <T block f={k * 0.4} key={l as string}>
+                <Card className="h-full">
+                  <p className="text-[6px] text-black/65">{l}</p>
+                  <p className="text-[12px] font-bold">{n}</p>
+                  {d && <p className="text-[5px] text-[#2b8a3e]">↗ {d} vs. Vorperiode</p>}
+                  {b}
+                </Card>
+              </T>
+            ))}
+          </div>
+        </AppScreen>
       </Scene>
       <Scene i={1}>
-        <AppScreen active="Reporting" sub="Einnahmen">
-          <PageTitle title="Reporting" />
-          <Card title="Zahlungseingang & Inkasso">
-            <p className="mb-1 flex flex-wrap justify-center gap-1.5 text-[5.5px]">
-              {[
-                ["#69db7c", "Pünktlich"],
-                ["#ffa94d", "Verspätet"],
-                ["#74c0fc", "Vorzeitig"],
-                ["#ced4da", "Ohne Fälligkeit"],
-              ].map(([c, l]) => (
-                <span key={l} className="flex items-center gap-0.5">
-                  <span className="h-1.5 w-2.5" style={{ background: c }} /> {l}
-                </span>
-              ))}
-            </p>
-            <div className="flex h-[120px] items-end gap-[3px] border-b border-l border-black/20 px-1">
-              {[30, 12, 0, 45, 20, 8, 60, 25, 0, 38, 70, 15, 50, 22, 35, 80, 18, 42, 28, 55].map((h, k) => (
-                <T block f={k * 0.12} key={k} className="flex h-full flex-1 flex-col justify-end">
-                  <span className="block" style={{ height: `${h}%`, background: ["#69db7c", "#74c0fc", "#69db7c", "#ffa94d"][k % 4] }} />
-                </T>
-              ))}
-            </div>
-          </Card>
+        <AppScreen active="Reporting" sub="FINMA">
+          {head}
+          {prov("Abschlussprovisionen", [
+            ["Alle Abschlussprovisionen", "CHF 64'800", "+16 %", null],
+            ["Lebensversicherungen", "CHF 38'200", "+11 %", <Badge key="b" tone="pink">Leben</Badge>],
+            ["Krankenversicherungen", "CHF 17'900", "+22 %", <Badge key="b" tone="green">Krankenversicherung</Badge>],
+            ["Schadenversicherungen", "CHF 8'700", "+9 %", sparten],
+          ])}
         </AppScreen>
       </Scene>
       <Scene i={2}>
-        <AppScreen active="Reporting" sub="Einnahmen">
-          <PageTitle title="Reporting" />
+        <AppScreen active="Reporting" sub="FINMA">
+          {head}
+          {prov("Bestandesprovisionen", [
+            ["Alle Bestandesprovisionen", "CHF 12'300", "+8 %", null],
+            ["Krankenversicherungen", "CHF 5'100", "+6 %", <Badge key="b" tone="green">Krankenversicherung</Badge>],
+            ["Schadenversicherungen", "CHF 7'200", "+10 %", sparten],
+          ])}
+        </AppScreen>
+      </Scene>
+      <Scene i={3}>
+        <AppScreen active="Reporting" sub="FINMA">
+          {head}
           <div className="grid grid-cols-2 gap-1.5">
-            <Card title="Pipeline-Trichter">
-              {[
-                ["Potenzial erwartet", "#e5b43f", 30],
-                ["Potenzial realisiert", "#9c4fd6", 90],
-                ["Rechnungen eingereicht", "#339af0", 45],
-                ["Rechnungen bezahlt", "#40c057", 78],
-              ].map(([l, c, w], k) => (
-                <div key={l as string} className="mb-1 text-[6px]">
-                  <p>{l as string}</p>
-                  <span className="block h-1 rounded-full bg-black/5">
-                    <T block f={k * 0.6} className="h-1 rounded-full" >
-                      <span className="block h-1 rounded-full" style={{ width: `${w}%`, background: c as string }} />
+            <Card title="Kategorienvergleich — aktuell vs. Vorperiode">
+              <div className="flex h-[120px] items-end gap-2 border-b border-l border-black/20 px-2">
+                {[
+                  ["Leben", "#e64980", 62, 50],
+                  ["Gesundheit", "#40c057", 80, 70],
+                  ["Schaden", "#0b1465", 72, 58],
+                ].map(([l, c, a, b], k) => (
+                  <div key={l as string} className="flex h-full flex-1 flex-col justify-end text-center text-[5.5px]">
+                    <T block f={k * 0.5} className="flex flex-1 items-end gap-0.5">
+                      <span className="block flex-1" style={{ height: `${a}%`, background: c as string }} />
+                      <span className="block flex-1 opacity-45" style={{ height: `${b}%`, background: c as string }} />
                     </T>
-                  </span>
-                </div>
-              ))}
+                    <span className="mt-0.5">{l as string}</span>
+                  </div>
+                ))}
+              </div>
             </Card>
-            <Card title="Konversions- & Schätzungsgesundheit">
-              {[
-                ["Abschlussquote (Potenzial)", "#40c057", 88],
-                ["Schätzungsgenauigkeit", "#e03131", 91],
-              ].map(([l, c, w], k) => (
-                <div key={l as string} className="mb-1.5 text-[6px]">
-                  <p className="flex justify-between">
-                    {l as string} <b style={{ color: c as string }}>{w as number}%</b>
-                  </p>
-                  <T block f={2.4 + k * 0.6}>
-                    <span className="block h-1 rounded-full" style={{ width: `${w}%`, background: c as string }} />
-                  </T>
-                </div>
-              ))}
+            <Card title="Verteilung nach Kategorie — aktueller Zeitraum">
+              <T block f={1.5} className="flex h-[120px] items-center justify-center">
+                <span className="block h-24 w-24 rounded-full" style={{ background: "conic-gradient(#e64980 0 30%, #40c057 30% 66%, #0b1465 66% 100%)" }}>
+                  <span className="m-6 block h-12 w-12 rounded-full bg-white" />
+                </span>
+              </T>
+              <p className="flex justify-center gap-1.5 text-[5.5px]">
+                <span>■ Leben</span>
+                <span className="text-[#40c057]">■ Gesundheit</span>
+                <span className="text-finly-navy">■ Schaden</span>
+              </p>
             </Card>
           </div>
         </AppScreen>
       </Scene>
-      <Scene i={3}>
+      <Scene i={4}>
+        <AppScreen active="Reporting" sub="FINMA">
+          {head}
+          {toggle(true)}
+          <p className="mb-1 text-[6.5px] font-semibold text-black/60 uppercase">Versicherungsverträge — 01. Jan. 2027 – 31. Dez. 2027</p>
+          <div className="grid grid-cols-3 gap-1.5">
+            {[
+              ["Bestehende Policen", "14"],
+              ["Neue Policen", "9"],
+              ["Schadenversicherungen", "9"],
+            ].map(([l, n], k) => (
+              <T block f={k * 0.5} key={l}>
+                <Card>
+                  <p className="text-[6px] text-black/65">{l}</p>
+                  <p className="text-[12px] font-bold">{n}</p>
+                </Card>
+              </T>
+            ))}
+          </div>
+        </AppScreen>
+      </Scene>
+      <Scene i={5}>
         <AppScreen active="Reporting" sub="Leads">
           <PageTitle title="Leads" />
           <Tabs items={["Allgemeine Übersicht", "Marketing Kampagnen"]} active="Allgemeine Übersicht" className="mb-1.5" />
@@ -1898,31 +2272,50 @@ function ReportingFlow() {
           </Card>
         </AppScreen>
       </Scene>
+    </>
+  );
+}
+
+/** The revenue report behind the commission flow: overview, payments, categories, invoices, potential. */
+function RevenueScenes() {
+  return (
+    <>
       <Scene i={4}>
-        <AppScreen active="Reporting" sub="FINMA">
-          <PageTitle title="FINMA Bericht" right={<Badge className="border border-black/30 bg-white!">Entwurf – nicht rechtsverbindlich</Badge>} />
-          <p className="mb-1 text-[6.5px] text-black/60">Übersicht der meldepflichtigen Versicherungsverträge</p>
-          <span className="mb-1.5 inline-flex rounded-[3px] bg-black/10 p-0.5 text-[6.5px]">
-            <span className="rounded-[2px] bg-white px-1">Privatpersonen</span>
-            <span className="px-1">Unternehmen</span>
-          </span>
-          <div className="grid grid-cols-3 gap-1.5">
-            {[
-              ["Bestehende Policen", "42"],
-              ["Neue Policen", "118"],
-              ["Lebensversicherungen", "27"],
-              ["Krankenversicherungen", "36"],
-              ["Schadenversicherungen", "55"],
-            ].map(([l, n], k) => (
-              <T block f={k * 0.5} key={l}>
-                <Card>
-                  <p className="text-[6px] text-black/65">{l}</p>
-                  <p className="text-[12px] font-bold">{n}</p>
-                </Card>
-              </T>
-            ))}
+        <ReportingKpis />
+      </Scene>
+      <Scene i={5}>
+        <RevenueScreen tab="Übersicht">
+          <RevenueChart mode="eingang" />
+        </RevenueScreen>
+      </Scene>
+      <Scene i={6}>
+        <RevenueScreen tab="Übersicht">
+          <RevenueChart mode="kategorie" />
+        </RevenueScreen>
+      </Scene>
+      <Scene i={7}>
+        <RevenueScreen tab="Rechnungen">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+            <Kpi f={0} title="Bezahlt" value="CHF 81'200" sub="Schätzung: CHF 84'000" icon={Check} tone="#2b8a3e" rows={[["Anzahl", "66"]]} />
+            <Kpi f={0.4} title="Eingereicht" value="CHF 22'300" icon={Upload} tone="#339af0" rows={[["Ø Zeit bis Annahme", "9 T"]]} />
+            <Kpi f={0.8} title="Akzeptiert" value="CHF 18'600" icon={SquareCheck} tone="#2b8a3e" rows={[["Anzahl", "21"]]} />
+            <Kpi f={1.2} title="Storniert" value="CHF 450" icon={X} tone="#e03131" rows={[["Anzahl", "1"]]} />
+            <Kpi f={1.6} title="Überfällig" value="CHF 2'700" icon={Clock3} tone="#e5b43f" rows={[["Ø Tage überfällig", "24 T"]]} />
+            <Kpi f={2} title="Abschlussquote" value="98.5 %" icon={FileText} tone="#862e9c" rows={[["Bezahlt", "66"]]} />
           </div>
-        </AppScreen>
+        </RevenueScreen>
+      </Scene>
+      <Scene i={8}>
+        <RevenueScreen tab="Potenzial">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+            <Kpi f={0} title="Realisiert" value="CHF 96'400" sub="↗ +14 % vs. Vorperiode" icon={Star} tone="#862e9c" />
+            <Kpi f={0.4} title="Erwartet" value="CHF 9'600" sub="Anzahl 8" icon={Clock3} tone="#e5b43f" />
+            <Kpi f={0.8} title="Abschlüsse" value="74" sub="↗ +9 % vs. Vorperiode" icon={Check} tone="#2b8a3e" />
+            <Kpi f={1.2} title="Ø Abschlussgrösse" value="CHF 1'300" sub="↗ +4 % vs. Vorperiode" icon={Star} tone="#2b8a3e" />
+            <Kpi f={1.6} title="Abschlussquote" value="94 %" sub="vs. Vorperiode 92 %" icon={FileText} tone="#e03131" />
+            <Kpi f={2} title="Ø Abschlusszeit" value="17 T" sub="vs. Vorperiode 18 T" icon={Clock3} tone="#339af0" />
+          </div>
+        </RevenueScreen>
       </Scene>
     </>
   );
@@ -2166,18 +2559,18 @@ function SignSteps({ done }: { done: number }) {
 /* --------------------------------- export --------------------------------- */
 
 export const appFlows = {
-  aufgaben: { path: "app.finpath.ch · Aufgaben", body: <TasksFlow /> },
+  aufgaben: { path: "app.finpath.ch · Aufgaben · Sara und Marco", body: <TasksFlow />, n: 9 },
   einnahmen: { path: "app.finpath.ch · Einnahmen · Rechnungen", body: <InvoiceFlow /> },
-  courtagen: { path: "app.finpath.ch · Einnahmen · Rechnungen", body: <CommissionFlow /> },
+  courtagen: { path: "app.finpath.ch · Einnahmen · Rechnungen und Reporting", body: <CommissionFlow />, n: 9 },
   policen: { path: "app.finpath.ch · Verwaltung · Anträge", body: <PolicyFlow /> },
   ausschreibung: { path: "app.finpath.ch · Kunden · Produkte", body: <TenderFlow /> },
   leads: { path: "app.finpath.ch · Leads", body: <LeadsFlow /> },
   dossier: { path: "app.finpath.ch · Kunden", body: <DossierFlow /> },
   beratungen: { path: "app.finpath.ch · Beratungen", body: <ConsultationsFlow /> },
-  dokumente: { path: "app.finpath.ch · Kunden · Dokumente", body: <DocumentsFlow /> },
+  dokumente: { path: "app.finpath.ch · Suche und Dokumente", body: <DocumentsFlow />, n: 6 },
   teams: { path: "app.finpath.ch · Teams", body: <TeamsFlow /> },
   pages: { path: "app.finpath.ch · Pages", body: <PagesFlow /> },
-  reporting: { path: "app.finpath.ch · Reporting", body: <ReportingFlow /> },
+  reporting: { path: "app.finpath.ch · Reporting · FINMA Bericht", body: <ReportingFlow />, n: 6 },
   mandate: { path: "app.finpath.ch · Analysen · Mandat und Signatur", body: <MandateFlow />, n: 9 },
 } as const;
 

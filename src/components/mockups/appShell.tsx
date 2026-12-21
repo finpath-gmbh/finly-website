@@ -71,7 +71,7 @@ const navSets = { main: mainNav, customer: customerNav, analysis: analysisNav };
 export type NavSet = keyof typeof navSets;
 
 /** Side navigation: labels from sm up, icons only on phones (like the collapsed menu in Finly). */
-export function SideNav({ set = "main", active, sub }: { set?: NavSet; active: string; sub?: string }) {
+export function SideNav({ set = "main", active, sub, user = "sara" }: { set?: NavSet; active: string; sub?: string; user?: "sara" | "marco" }) {
   return (
     <aside className="flex w-8 shrink-0 flex-col bg-[#f7f7f7] py-2 shadow-[0_0_14px_rgba(122,122,122,0.22)] sm:w-[112px]">
       <div className="mb-1.5 flex items-center gap-1 px-2 max-sm:justify-center">
@@ -120,10 +120,10 @@ export function SideNav({ set = "main", active, sub }: { set?: NavSet; active: s
       </ul>
       <div className="mt-auto flex items-center gap-1 px-2 pt-2 max-sm:justify-center">
         <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-finly-lilac text-[5.5px] font-semibold text-finly-navy ring-1 ring-[#f0a35e]">
-          SK
+          {user === "marco" ? "MR" : "SK"}
         </span>
         <span className="min-w-0 max-sm:hidden">
-          <span className="block truncate text-[7px] font-semibold text-finly-navy">sara@finpath.ch</span>
+          <span className="block truncate text-[7px] font-semibold text-finly-navy">{user}@finpath.ch</span>
         </span>
       </div>
     </aside>
@@ -137,8 +137,10 @@ export function AppScreen({
   sub,
   tabs,
   tab,
+  user,
   children,
 }: {
+  user?: "sara" | "marco";
   set?: NavSet;
   active: string;
   sub?: string;
@@ -148,7 +150,7 @@ export function AppScreen({
 }) {
   return (
     <div className="flex h-full min-h-[300px] bg-white text-black">
-      <SideNav set={set} active={active} sub={sub} />
+      <SideNav set={set} active={active} sub={sub} user={user} />
       <div className="relative flex min-w-0 flex-1 flex-col">
         {tabs && (
           <div className="flex items-center justify-center gap-2.5 overflow-hidden bg-finly-navy px-2 py-1.5 sm:gap-3.5">
