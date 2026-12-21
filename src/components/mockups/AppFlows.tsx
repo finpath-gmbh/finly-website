@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import {
-  Bell, Building2, CalendarDays, Check, ChevronDown, Clock3, Crown, File, FileText, FolderPlus, Lock, Mail, Pencil,
+  Bell, Building2, CalendarDays, Check, ChevronDown, Clock3, Crown, File, FileText, FolderPlus, Lock, Mail, Monitor, PenLine, Pencil,
   Phone, Plus, Search, Settings, ShieldPlus, SquareCheck, SquareKanban, Star, Table2, Trash2, Upload, User, UserPlus,
   Users, X,
 } from "lucide-react";
@@ -1985,7 +1985,123 @@ function MandateFlow() {
           </div>
         </AppScreen>
       </Scene>
+      {/* 3–7: the customer signs on the phone (as in Fynn's screen recording 21.12.2026) */}
       <Scene i={3}>
+        <PhoneFrame>
+          <div className="flex items-center gap-1 bg-[#202124] px-2 py-1.5 text-[6.5px] text-white">
+            <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white/20 text-[5px]">F</span> Finly
+          </div>
+          <div className="flex-1 bg-[#121212] p-2">
+            <T block className="rounded-lg bg-[#2a2a2c] p-2 text-[6px] leading-snug text-white/90">
+              Hallo Lea!
+              <br />
+              Um deine Zustimmung zu erteilen, klicke auf den folgenden Link:
+              <span className="relative mt-0.5 block break-all text-[#8ab4f8] underline">
+                app.finpath.ch/assessments/…/sign
+                <NextClick />
+              </span>
+              Freundliche Grüsse, dein Finpath-Team
+            </T>
+          </div>
+        </PhoneFrame>
+      </Scene>
+      <Scene i={4}>
+        <PhoneFrame url>
+          <SignSteps done={0} />
+          <p className="mt-2 text-center">
+            <span className="relative inline-flex items-center gap-1 rounded-[3px] bg-[#e5b43f] px-2 py-0.5 text-[6.5px] font-semibold text-white">
+              Fortfahren →
+              <NextClick />
+            </span>
+          </p>
+          <p className="mx-2 mt-2 bg-finly-lilac px-1.5 py-1 text-[5.5px] font-semibold text-finly-navy uppercase">Hier sehen Sie eine Übersicht über die Analyse</p>
+          <div className="mx-2 mt-1 space-y-1 text-[6px]">
+            {["Erwartungen", "Personalien", "Ziele & Wünsche"].map((t) => (
+              <p key={t} className="rounded bg-[#f4f4f6] px-1.5 py-1 font-semibold text-black/60">
+                {t}
+              </p>
+            ))}
+          </div>
+        </PhoneFrame>
+      </Scene>
+      <Scene i={5}>
+        <PhoneFrame url>
+          <SignSteps done={1} />
+          <p className="mt-1.5 text-center text-[10px] font-semibold text-finly-navy">Authentifizierung</p>
+          <p className="mx-3 text-center text-[5.5px] text-black/60">
+            Aus Sicherheitsgründen müssen wir Ihre Identität überprüfen, bevor Sie diese Bewertung unterschreiben können.
+          </p>
+          <div className="mx-2 mt-1.5 rounded-xl bg-gradient-to-b from-[#fbe7a6] to-[#fdf6dd] p-2 text-center">
+            <p className="text-[6.5px] font-semibold">Geben Sie den 5-stelligen Code ein</p>
+            <p className="mt-0.5 text-[5px] text-black/60">Ein 5-stelliger Code wurde an Ihre E-Mail-Adresse und, falls verfügbar, an Ihre Telefonnummer gesendet</p>
+            <p className="mt-1.5 flex justify-center gap-1">
+              {["4", "8", "1", "2", "7"].map((d, k) => (
+                <span key={k} className="flex h-4 w-3.5 items-center justify-center rounded-[3px] bg-finly-lilac text-[7px] font-semibold text-finly-navy">
+                  <T f={k * 0.5}>{d}</T>
+                </span>
+              ))}
+            </p>
+            <p className="mt-1 text-[5.5px] text-black/60">◷ 4 min 55 s</p>
+          </div>
+          <T block f={3} className="mx-2 mt-2 flex items-start gap-1 rounded-md bg-white p-1.5 text-[5.5px] shadow ring-1 ring-black/5">
+            <Check className="h-2.5 w-2.5 shrink-0 rounded-full bg-finly-navy p-0.5 text-white" />
+            <span>
+              <b>Erfolg!</b>
+              <br />
+              Ihre Identität wurde erfolgreich überprüft
+            </span>
+          </T>
+        </PhoneFrame>
+      </Scene>
+      <Scene i={6}>
+        <PhoneFrame url>
+          <p className="mx-2 mt-1 text-[5px] text-black/50 italic">
+            Ich bestätige hiermit, dass ich das Informationsblatt nach VAG 45 erhalten habe und die Angaben der Analyse korrekt sind. Ich bestätige hiermit, dass ich die Konditionen der Maklervollmacht gelesen habe und damit einverstanden bin.
+          </p>
+          <p className="mx-2 mt-1 border border-black/15 bg-[#f4f4f6] py-1 text-center text-[7px]">8. Januar 2027</p>
+          <p className="mx-2 mt-0.5 rounded-sm bg-[#f4f4f6] px-1 py-0.5 text-[6px]">
+            <T f={0}>Glattbrugg</T>
+          </p>
+          <div className="relative mx-2 mt-0.5 h-11 border-b border-black/20 bg-[#f4f4f6]">
+            <span className="absolute top-0.5 left-1 text-[5px] text-black/40">Ort</span>
+            <T f={1.2} className="absolute inset-0">
+              <svg viewBox="0 0 100 40" className="h-full w-full" fill="none" stroke="#111" strokeWidth="1.6" strokeLinecap="round">
+                <path d="M14 28c4-14 8-18 9-8s-2 12 3 4 8-12 9-2 3 6 8-3c3-5 6-4 6 1s4 4 8-2c3-4 6-2 9 2" />
+              </svg>
+            </T>
+          </div>
+          <p className="mx-2 text-[4.5px] text-black/40 italic">Unterschrift, Kundenname</p>
+          <div className="mx-2 mt-1 flex flex-col items-start gap-0.5">
+            {["mandate", "power_of_attorney", "vag45"].map((d) => (
+              <span key={d} className="mr-0.5 inline-flex items-center gap-0.5 rounded-full bg-[#12b886] px-1.5 py-0.5 text-[5px] text-white">
+                <Check className="h-2 w-2" /> Lea Baumann - {d}
+              </span>
+            ))}
+          </div>
+          <p className="mx-2 mt-1 flex justify-end">
+            <span className="relative inline-flex items-center gap-0.5 rounded-[3px] bg-[#e5b43f] px-2 py-0.5 text-[6.5px] font-semibold text-white">
+              ✓ Abschliessen
+              <NextClick />
+            </span>
+          </p>
+        </PhoneFrame>
+      </Scene>
+      <Scene i={7}>
+        <PhoneFrame url>
+          <SignSteps done={4} />
+          <p className="mt-3 text-center text-[8px] font-semibold">Bewertung erfolgreich unterschrieben</p>
+          <p className="text-center text-[6px] text-black/60">Tab wird in 4 Sekunden geschlossen …</p>
+          <T block f={1} className="mx-2 mt-4 flex items-start gap-1 rounded-md bg-white p-1.5 text-[5.5px] shadow ring-1 ring-black/5">
+            <Check className="h-2.5 w-2.5 shrink-0 rounded-full bg-finly-navy p-0.5 text-white" />
+            <span>
+              <b>Erfolg!</b>
+              <br />
+              Analyse erfolgreich unterschrieben
+            </span>
+          </T>
+        </PhoneFrame>
+      </Scene>
+      <Scene i={8}>
         <AppScreen active="Analysen">
           <PageTitle title="Analysen" />
           <Table
@@ -1999,32 +2115,51 @@ function MandateFlow() {
           />
         </AppScreen>
       </Scene>
-      <Scene i={4}>
-        <Dossier tab="" active="Mandate Privilegien" crumb="Mandate Privilegien">
-          <Table
-            cols="1.3fr 1.1fr 1fr 1fr"
-            tools={
-              <TableTools
-                left={
-                  <span className="flex items-center gap-0.5 text-[6px]">
-                    Gruppiert nach <Badge tone="navy">Versicherungsart</Badge>
-                  </span>
-                }
-              />
-            }
-            head={["Versicherungsart", "Bestehende Deckung", "Präferenz", "Analyse"]}
-            rows={rows.map(([a, b, c], k) => [
-              a,
-              b,
-              <T key="p" f={k * 0.6}>
-                <Badge tone={c === "Informativ" ? "gray" : "lilac"}>{c}</Badge>
-              </T>,
-              "08.01.2027",
-            ])}
-          />
-        </Dossier>
-      </Scene>
     </>
+  );
+}
+
+/** The customer's phone, shown on a soft background next to the desktop scenes. */
+function PhoneFrame({ children, url }: { children: ReactNode; url?: boolean }) {
+  return (
+    <div className="relative flex min-h-[300px] items-center justify-center bg-[#eef0f8] py-2">
+      <p className="absolute top-2 left-3 hidden text-[8px] font-semibold text-finly-navy/60 sm:block">Kundin · Handy</p>
+      <div className="flex h-[282px] w-[150px] flex-col overflow-hidden rounded-[18px] border-[4px] border-[#1f1f22] bg-white shadow-[0_10px_30px_rgba(11,20,101,0.18)]">
+        <p className="flex justify-between bg-white px-2 pt-1 text-[5px] text-black/60">
+          <span>09:45</span>
+          <span>▮▮ 100</span>
+        </p>
+        {url && <p className="mx-2 my-0.5 rounded-full bg-[#f1f3f4] py-0.5 text-center text-[5.5px] text-black/70">app.finpath.ch</p>}
+        <div className="relative flex flex-1 flex-col">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+/** The four steps of the signing page; `done` steps carry a filled check. */
+function SignSteps({ done }: { done: number }) {
+  const steps: [string, ReactNode][] = [
+    ["Zusammenfassung", <Monitor key="i" className="h-2.5 w-2.5" />],
+    ["Identitätsprüfung", <Lock key="i" className="h-2.5 w-2.5" />],
+    ["Unterschrift", <PenLine key="i" className="h-2.5 w-2.5" />],
+    ["Fertig", <Check key="i" className="h-2.5 w-2.5" />],
+  ];
+  return (
+    <ul className="mx-auto mt-2 w-fit space-y-1.5">
+      {steps.map(([t, icon], k) => (
+        <li key={t} className="flex items-center gap-1.5 text-[6px]">
+          <span
+            className={cn(
+              "flex h-4 w-4 items-center justify-center rounded-full border",
+              k < done ? "border-finly-navy bg-finly-navy text-white" : "border-black/40 text-black/70",
+            )}
+          >
+            {k < done ? <Check className="h-2.5 w-2.5" /> : icon}
+          </span>
+          {t}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -2043,7 +2178,7 @@ export const appFlows = {
   teams: { path: "app.finpath.ch · Teams", body: <TeamsFlow /> },
   pages: { path: "app.finpath.ch · Pages", body: <PagesFlow /> },
   reporting: { path: "app.finpath.ch · Reporting", body: <ReportingFlow /> },
-  mandate: { path: "app.finpath.ch · Analysen · Mandat", body: <MandateFlow /> },
+  mandate: { path: "app.finpath.ch · Analysen · Mandat und Signatur", body: <MandateFlow />, n: 9 },
 } as const;
 
 export type AppFlowKey = keyof typeof appFlows;

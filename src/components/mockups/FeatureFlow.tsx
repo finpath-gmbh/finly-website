@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { ChevronDown, Clock, Copy, Gift, Link2, Mail, MessageCircle, Play, Plus, Share2, Star } from "lucide-react";
+import { Copy, Link2, Mail, MessageCircle, Play, Share2, Star } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { appFlows, type AppFlowKey } from "./AppFlows";
-import { Button, Input, NextClick, Scene, T, v } from "./flowParts";
+import { Button, Input, NextClick, Scene, T } from "./flowParts";
 
 /*
  * Short looping walkthroughs for feature pages ("Leitvideo"), built from HTML and CSS only.
@@ -15,368 +15,488 @@ import { Button, Input, NextClick, Scene, T, v } from "./flowParts";
 export type FlowKey = "advisely" | "peerly" | AppFlowKey;
 
 /* ------------------------------------------------------------------ */
-/* Advisely: the report is built from blocks (as in the real builder)  */
+/* Advisely 2.0: the Finpath advice tool (customer file, calculators,  */
+/* presentation, report), rebuilt from the real tool 21.12.2026         */
 /* ------------------------------------------------------------------ */
 
-const AV = "#5d0ec0";
+const AP = "#5A185D"; // Advisely purple
+const AG = "#E5A93C"; // Advisely gold
 
-/** One block of the report in the Advisely look: white card, title line, plus and chevron on the right. */
-function AdvBlock({ i, title, children, className }: { i: number; title: string; children: ReactNode; className?: string }) {
+/** Header of the tool: menu, section, word mark, language switch. */
+function AdvTop({ group, title }: { group: string; title: string }) {
   return (
-    <Scene i={i} className="bg-[#f6f6f7] p-2.5 sm:p-3.5">
-      <p className="mb-1.5 flex items-center justify-between text-[8px] text-black/45">
-        <span>
-          <b style={{ color: AV }} className="font-extrabold italic">
-            ADVISELY
-          </b>{" "}
-          · Bericht für Lea Baumann
-        </span>
-        <span className="rounded-md px-1.5 py-0.5 text-[7.5px] font-semibold text-white" style={{ background: AV }}>
-          + Block
-        </span>
-      </p>
-      <div className={cn("rounded-xl bg-white p-2.5 text-[8.5px] shadow-[0_1px_6px_rgba(0,0,0,0.08)] ring-1 ring-black/5", className)}>
-        <p className="mb-2 flex items-center justify-between text-[10px]">
+    <div className="flex items-center gap-1.5 border-b border-[#E7E3EE] bg-white px-2 py-1.5">
+      <span className="flex h-4 w-4 items-center justify-center rounded border border-[#E7E3EE] text-[7px]">☰</span>
+      <span className="leading-tight">
+        <span className="block text-[4.5px] font-semibold tracking-wide text-black/45 uppercase">{group}</span>
+        <span className="block text-[6.5px] font-bold" style={{ color: AP }}>
           {title}
-          <span className="flex items-center gap-1 text-black/60">
-            <Plus className="h-3 w-3 rounded-full border border-black/50" />
-            <ChevronDown className="h-3 w-3" />
-          </span>
-        </p>
-        {children}
-      </div>
-    </Scene>
-  );
-}
-
-function Pill({ ok, children }: { ok: boolean; children: ReactNode }) {
-  return (
-    <span className={cn("rounded-full px-1.5 py-0.5 text-[6.5px] font-semibold uppercase", ok ? "bg-[#dcfce7] text-[#15803d]" : "bg-[#ffe4e6] text-[#be123c]")}>
-      {ok ? "✓ " : "⚠ "}
-      {children}
-    </span>
-  );
-}
-
-/** Income chart as in the Disability Calculation block: three periods, salary and wish as dashed lines. */
-function IncomeChart({ title, ok, bars, legend }: { title: string; ok: boolean; bars: [string, number][][]; legend: [string, string][] }) {
-  return (
-    <div className="mb-1">
-      <p className="flex items-center justify-between text-[8px] font-bold">
-        {title}
-        <T f={2}>
-          <Pill ok={ok}>{ok ? "Ziel erreicht" : "Deckungslücke"}</Pill>
-        </T>
-      </p>
-      <div className="relative mt-1 grid h-[86px] grid-cols-3 items-end gap-4 border-b border-black/10 px-2">
-        <span className="absolute inset-x-0 top-[12%] border-t border-dashed border-[#818cf8]" />
-        <span className="absolute top-[4%] left-1/2 -translate-x-1/2 text-[5.5px] text-[#6366f1]">LOHN</span>
-        <span className="absolute inset-x-0 top-[26%] border-t border-dashed border-[#e11d48]" />
-        <span className="absolute top-[18%] left-1/2 -translate-x-1/2 text-[5.5px] text-[#e11d48]">WUNSCH</span>
-        {bars.map((stack, k) => (
-          <T block f={k * 0.6} key={k} className="flex h-full flex-col justify-end">
-            {stack.map(([c, h], n) => (
-              <span key={n} className="block" style={{ height: `${h}%`, background: c }} />
-            ))}
-          </T>
-        ))}
-      </div>
-      <p className="mt-0.5 grid grid-cols-3 text-center text-[6px] text-black/45">
-        <span>3 Tage</span>
-        <span>Wartefrist</span>
-        <span>Dauerleistung</span>
-      </p>
-      <p className="mt-0.5 flex justify-center gap-2 text-[6px] text-black/55">
-        {legend.map(([c, l]) => (
-          <span key={l} className="flex items-center gap-0.5">
-            <span className="h-1.5 w-1.5" style={{ background: c }} /> {l}
+        </span>
+      </span>
+      <span className="ml-1 text-[8px] font-bold" style={{ color: AP }}>
+        Fin<span style={{ color: AG }}>Path</span>
+      </span>
+      <span className="hidden border-l border-[#E7E3EE] pl-1.5 text-[4.5px] font-semibold tracking-widest text-black/45 uppercase sm:inline">Beratungstool</span>
+      <span className="ml-auto flex gap-0.5 rounded-full border border-[#E7E3EE] p-0.5 text-[4.5px] font-semibold text-black/50">
+        {["DE", "EN", "FR", "IT", "ES"].map((l) => (
+          <span key={l} className={cn("rounded-full px-1 py-0.5", l === "DE" && "text-white")} style={l === "DE" ? { background: AP } : undefined}>
+            {l}
           </span>
         ))}
-      </p>
+      </span>
     </div>
   );
 }
 
-const blocks = [
-  "Text",
-  "Note",
-  "Disability Calculation",
-  "Finance Plan",
-  "HI Comparison",
-  "Insurance Policy Offer Comparison",
-  "Pension Plan Offer Comparison",
-  "Retirement Plan",
-  "Impact",
-  "Tangible Value",
-  "Feedback",
-  "Referral Link",
-];
-
-function CompareTable({ head, rows }: { head: [string, string]; rows: [string, string, string, boolean][] }) {
+/** Screen of the tool: header plus a light lilac page. */
+function AdvScreen({ i, group, title, children }: { i: number; group: string; title: string; children: ReactNode }) {
   return (
-    <table className="w-full text-left text-[7.5px]">
-      <thead>
-        <tr className="bg-[#f4f4f5] text-black/55">
-          <th className="px-1 py-1 font-medium" />
-          <th className="px-1 py-1 font-medium">{head[0]}</th>
-          <th className="px-1 py-1 font-medium">{head[1]}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(([a, b, c, better], k) => (
-          <tr key={a} className="border-t border-black/5">
-            <td className="px-1 py-[3px] text-black/70">{a}</td>
-            <td className="px-1 py-[3px]">{b}</td>
-            <td className="px-1 py-[3px]">
-              <T f={k * 0.4} className={cn("block rounded-sm px-0.5", better && "bg-[#dcfce7]")}>
-                {c}
-              </T>
-            </td>
-          </tr>
+    <Scene i={i} className="flex flex-col bg-[#FAF8FC] text-[#1B1530]">
+      <AdvTop group={group} title={title} />
+      <div className="relative flex-1 p-2">{children}</div>
+    </Scene>
+  );
+}
+
+function ACard({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("rounded-lg border border-[#E7E3EE] bg-white p-2 shadow-[0_4px_14px_rgba(90,24,93,0.06)]", className)}>{children}</div>;
+}
+
+function APill({ on, children, click }: { on?: boolean; children: ReactNode; click?: boolean }) {
+  return (
+    <span
+      className={cn("relative inline-flex items-center gap-0.5 rounded-full border px-1.5 py-0.5 text-[5.5px] font-semibold whitespace-nowrap", on ? "text-white" : "border-[#E7E3EE] bg-white text-black/60")}
+      style={on ? { background: AP, borderColor: AP } : undefined}
+    >
+      {children}
+      {click && <NextClick />}
+    </span>
+  );
+}
+
+function Kpi({ k, val, sub, hero, tone }: { k: string; val: ReactNode; sub?: string; hero?: boolean; tone?: string }) {
+  return (
+    <div className={cn("rounded-lg border p-1.5", hero ? "text-white" : "border-[#E7E3EE] bg-white")} style={hero ? { background: AP, borderColor: AP } : undefined}>
+      <p className={cn("text-[4.5px] font-semibold tracking-wide uppercase", hero ? "text-white/75" : "text-black/45")}>{k}</p>
+      <p className="text-[9px] leading-tight font-extrabold" style={tone ? { color: tone } : undefined}>
+        {val}
+      </p>
+      {sub && <p className={cn("text-[4.5px]", hero ? "text-white/75" : "text-black/45")}>{sub}</p>}
+    </div>
+  );
+}
+
+/** Customer file header and the two tab rows. */
+function DossierHead({ main, sub }: { main: number; sub?: string }) {
+  const mains = ["Daten & Ziele", "Beratung vorbereiten", "Kundenansicht präsentieren", "Bericht erstellen"];
+  const subs = ["Übersicht", "Person & Pension", "Vermögen & Sparen", "Ziele", "Umsetzung", "Absicherung"];
+  return (
+    <>
+      <ACard className="flex items-center gap-1.5 py-1.5">
+        <span className="text-[8px]">👥</span>
+        <span className="leading-tight">
+          <span className="block text-[4.5px] font-semibold text-black/45 uppercase">Kunde</span>
+          <span className="block text-[7.5px] font-bold" style={{ color: AP }}>
+            Lea Baumann
+          </span>
+        </span>
+        <span className="ml-auto hidden gap-0.5 sm:flex">
+          {["Backup", "Kunden importieren", "+ Neuer Kunde"].map((t) => (
+            <APill key={t}>{t}</APill>
+          ))}
+        </span>
+      </ACard>
+      <div className="mt-1 flex w-fit max-w-full gap-0.5 overflow-hidden rounded-full border border-[#E7E3EE] bg-white p-0.5">
+        {mains.map((t, k) => (
+          <APill key={t} on={k === main}>
+            {t}
+          </APill>
         ))}
-      </tbody>
-    </table>
+      </div>
+      {sub && (
+        <div className="mt-1 flex flex-wrap gap-0.5">
+          {subs.map((t) => (
+            <APill key={t} on={t === sub}>
+              {t}
+            </APill>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
 function AdviselyFlow() {
   return (
     <>
-      {/* 0. The advisor adds a block */}
-      <Scene i={0} className="bg-[#f6f6f7] p-2.5 sm:p-3.5">
-        <div className="rounded-xl bg-white p-2.5 shadow-[0_6px_30px_rgba(0,0,0,0.12)] ring-1 ring-black/5">
-          <p className="mb-1.5 flex items-center justify-between text-[10px] font-medium">
-            Block hinzufügen <span className="text-black/40">✕</span>
+      {/* 0. Customer file: person and pension */}
+      <AdvScreen i={0} group="Kunden" title="Kunden-Dossier">
+        <DossierHead main={0} sub="Person & Pension" />
+        <ACard className="mt-1.5">
+          <p className="border-b-2 pb-0.5 text-[10px] font-extrabold" style={{ color: AP, borderColor: AP }}>
+            <T>Lea Baumann</T>
           </p>
-          <p className="mb-2 rounded-md border border-black/10 px-1.5 py-1 text-[8px] text-black/40">
-            <T className="text-black">Disab</T>
+          <div className="mt-1.5 grid grid-cols-2 gap-1.5 text-[6px] sm:grid-cols-4">
+            {[
+              ["Jahrgang", "1990"],
+              ["Geschlecht", "Frau"],
+              ["Wohnort (PLZ Ort)", "8152 Glattbrugg"],
+              ["Einkommen brutto / Jahr", "CHF 95'000"],
+              ["Vermögen heute (liquid)", "CHF 40'000"],
+              ["Sparrate / Monat", "CHF 600"],
+              ["Pensionierung mit (Alter)", "65"],
+              ["PK-Guthaben heute", "CHF 62'000"],
+            ].map(([l, val], k) => (
+              <span key={l}>
+                <span className="block text-[4.5px] font-semibold text-black/55">{l}</span>
+                <span className="block rounded border border-[#E7E3EE] px-1 py-0.5 font-semibold">
+                  <T f={k * 0.35 + 0.4}>{val}</T>
+                </span>
+              </span>
+            ))}
+          </div>
+          <p className="mt-1.5 flex flex-wrap items-center gap-0.5 text-[5px] font-semibold text-black/55">
+            Anlageprofil: <APill>konservativ 0/2/3 %</APill>
+            <T f={3.4}>
+              <APill on click>
+                ausgewogen 0/3/5 %
+              </APill>
+            </T>
+            <APill>dynamisch 0.5/4/6 %</APill>
           </p>
-          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
-            {blocks.map((b) => (
-              <div
-                key={b}
-                className={cn("relative rounded-md border p-1 text-center text-[6.5px]", b === "Disability Calculation" ? "border-[#5d0ec0] ring-2 ring-[#5d0ec0]/25" : "border-black/10")}
-              >
-                <span className="mb-0.5 flex h-7 items-end justify-center gap-0.5 rounded bg-[#fafafa] p-1">
-                  {[50, 80, 65].map((h, k) => (
-                    <span key={k} className="w-2" style={{ height: `${h}%`, background: ["#c7d2fe", "#6366f1", "#fbbf24"][k] }} />
+        </ACard>
+      </AdvScreen>
+
+      {/* 1. Overview of the customer */}
+      <AdvScreen i={1} group="Kunden" title="Kunden-Dossier">
+        <DossierHead main={0} sub="Übersicht" />
+        <ACard className="mt-1.5">
+          <p className="flex items-center gap-1">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full text-[5.5px] font-bold text-white" style={{ background: AP }}>
+              LB
+            </span>
+            <span className="text-[8px] font-bold">Lea Baumann</span>
+            <span className="text-[5px] text-black/45">36 Jahre · Jg. 1990</span>
+            <span className="ml-auto rounded border border-[#E7E3EE] px-1 text-[5.5px]">Status: Neu</span>
+          </p>
+          <div className="mt-1.5 grid grid-cols-3 gap-1">
+            <Kpi k="Einkommen" val="CHF 95'000" sub="brutto pro Jahr" />
+            <Kpi k="Vermögen liquid" val="CHF 40'000" />
+            <Kpi k="Sparrate" val="CHF 600" sub="/ Mt." />
+            <Kpi k="Pensionierung" val="65 (2055)" sub="AHV ab 65" />
+            <Kpi k="AHV + PK" val="CHF 3'950" sub="/ Mt." />
+            <T block f={1}>
+              <Kpi k="Ziele" val="2 von 3" sub="realistisch" hero />
+            </T>
+          </div>
+          <p className="mt-1.5 flex items-center gap-1 text-[5px] text-black/55">
+            <span className="h-1 w-14 overflow-hidden rounded-full bg-[#EEE8F2]">
+              <span className="block h-full w-[86%]" style={{ background: AG }} />
+            </span>
+            86 % erfasst
+          </p>
+        </ACard>
+      </AdvScreen>
+
+      {/* 2. Goals with progress */}
+      <AdvScreen i={2} group="Kunden" title="Kunden-Dossier">
+        <DossierHead main={0} sub="Ziele" />
+        <ACard className="mt-1.5 space-y-1.5">
+          {[
+            ["🏠", "Eigenheim in 8 Jahren", "CHF 200'000", 72, "#14855F", "realistisch"],
+            ["🌅", "Wunschpension 80 % vom Lohn", "CHF 6'330 / Mt.", 62, "#C2410C", "Lücke CHF 2'380 / Mt."],
+            ["🛟", "Notreserve 3 Monatslöhne", "CHF 24'000", 100, "#14855F", "erreicht"],
+          ].map(([ico, t, target, pct, col, badge], k) => (
+            <div key={t as string} className="grid grid-cols-[14px_minmax(0,1fr)] gap-1 border-t border-[#E7E3EE] pt-1 first:border-0 first:pt-0">
+              <span className="flex h-3.5 w-3.5 items-center justify-center rounded bg-[#F7F0F8] text-[6px]">{ico}</span>
+              <span>
+                <span className="flex items-center justify-between text-[6.5px] font-bold">
+                  {t}
+                  <span className="rounded-full bg-[#F7F0F8] px-1 text-[5px]" style={{ color: col as string }}>
+                    {badge}
+                  </span>
+                </span>
+                <span className="mt-0.5 block h-1.5 overflow-hidden rounded-full bg-[#EEE8F2]">
+                  <T f={k * 0.6} className="block h-full rounded-full" >
+                    <span className="block h-1.5 rounded-full" style={{ width: `${pct}%`, background: col as string }} />
+                  </T>
+                </span>
+                <span className="text-[5px] text-black/45">Ziel {target}</span>
+              </span>
+            </div>
+          ))}
+          <p className="flex flex-wrap gap-0.5 pt-0.5">
+            {["📈 Zinseszins", "⌂ Hypothek", "3a Säule 3a", "✚ Invalidität"].map((t, k) => (
+              <APill key={t} click={k === 3}>
+                {t}
+              </APill>
+            ))}
+          </p>
+        </ACard>
+      </AdvScreen>
+
+      {/* 3. Disability: accident and illness */}
+      <AdvScreen i={3} group="Vorsorge & EU" title="Invalidität Unfall/Krankheit">
+        <div className="grid grid-cols-4 gap-1">
+          <Kpi k="Bei Unfall" val="CHF 6'750" sub="pro Monat · 90 % des Lohns" tone="#14855F" />
+          <Kpi k="Bei Krankheit" val="CHF 4'380" sub="pro Monat · 58 %" tone="#C2410C" />
+          <Kpi k="Lücke Krankheit" val="CHF 1'620" sub="zum Ziel von 80 %" hero />
+          <Kpi k="Lücke Unfall" val="CHF 0" sub="Ziel erreicht" />
+        </div>
+        <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+          {[
+            ["Unfall", true, [[["#D9D3E5", 84]], [["#2F6FDE", 74]], [["#2F6FDE", 40], ["#5A185D", 34]]]],
+            ["Krankheit", false, [[["#D9D3E5", 84]], [["#C2410C", 74]], [["#14855F", 22], ["#5A185D", 26]]]],
+          ].map(([t, ok, cols]) => (
+            <ACard key={t as string}>
+              <p className="flex items-center justify-between text-[5.5px] font-bold tracking-wide uppercase">
+                {t as string}
+                <span className={cn("rounded-full px-1 py-0.5 text-[4.5px]", ok ? "bg-[#E6F4EE] text-[#14855F]" : "bg-[#FBEAE4] text-[#C2410C]")}>
+                  {ok ? "✓ Ziel erreicht" : "⚠ Deckungslücke"}
+                </span>
+              </p>
+              <div className="relative mt-1 grid h-20 grid-cols-3 items-end gap-1 border-b border-[#E7E3EE]">
+                <span className="absolute top-[16%] right-0 left-0 border-t border-dashed border-[#8E7BAF]" />
+                <span className="absolute top-[26%] right-0 left-0 border-t border-dashed border-[#C2410C]" />
+                {(cols as [string, number][][]).map((stack, k) => (
+                  <T key={k} f={k * 0.5} className="flex h-full flex-col justify-end gap-px">
+                    {!ok && k === 2 && (
+                      <span className="flex h-[26%] items-center justify-center border border-dashed border-[#C2410C] bg-[repeating-linear-gradient(135deg,rgba(194,65,12,.16)_0_3px,transparent_3px_6px)] text-[4.5px] font-bold text-[#C2410C]">
+                        −19&apos;400
+                      </span>
+                    )}
+                    {stack.map(([c, h], j) => (
+                      <span key={j} className="block rounded-t-[2px]" style={{ height: `${h}%`, background: c }} />
+                    ))}
+                  </T>
+                ))}
+              </div>
+              <p className="mt-0.5 grid grid-cols-3 text-center text-[4.5px] text-black/45">
+                <span>Erste Tage (Lohn)</span>
+                <span>Wartefrist / Taggeld</span>
+                <span>Dauerleistung (Rente)</span>
+              </p>
+            </ACard>
+          ))}
+        </div>
+      </AdvScreen>
+
+      {/* 4. Calculator: Pillar 3a tax savings */}
+      <AdvScreen i={4} group="Vorsorge & EU" title="Säule 3a">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-1.5 sm:grid-cols-[0.8fr_2fr]">
+          <ACard className="hidden space-y-1 text-[5.5px] sm:block">
+            <p className="text-[7px] font-bold">Steuerersparnis Säule 3a</p>
+            {[
+              ["Wohnort", "8152 Glattbrugg · ZH"],
+              ["Zivilstand", "Ledig"],
+              ["Bruttojahreslohn", "CHF 95'000"],
+              ["3a-Einzahlung pro Jahr", "CHF 7'258"],
+            ].map(([l, val], k) => (
+              <span key={l} className="block">
+                <span className="block font-semibold text-black/55">{l}</span>
+                <span className="block rounded border border-[#E7E3EE] px-1 py-0.5 font-semibold">
+                  <T f={k * 0.4}>{val}</T>
+                </span>
+              </span>
+            ))}
+          </ACard>
+          <div>
+            <div className="grid grid-cols-2 gap-1 sm:grid-cols-4">
+              <Kpi k="Steuerersparnis / Jahr" val="CHF 1'750" sub="Bund + Kanton/Gemeinde" hero />
+              <Kpi k="Grenzsteuersatz ca." val="24 %" tone={AP} />
+              <Kpi k="Effektive Kosten" val="CHF 5'508" sub="statt CHF 7'258" />
+              <Kpi k="Ersparnis bis Pension" val="CHF 52'500" sub="bis Referenzalter 65" tone="#B57C13" />
+            </div>
+            <ACard className="mt-1">
+              <p className="text-[6.5px] font-bold">Dein 3a bis zur Pensionierung</p>
+              <div className="mt-1 flex h-20 items-end gap-[2px] border-b border-[#E7E3EE]">
+                {Array.from({ length: 28 }, (_, k) => (
+                  <T key={k} f={k * 0.08} className="block flex-1 rounded-t-[1px] bg-[#8A4E8D]">
+                    <span className="block" style={{ height: `${Math.round(4 + (k * k) / 8.4)}px` }} />
+                  </T>
+                ))}
+              </div>
+              <p className="mt-0.5 flex gap-2 text-[4.5px] text-black/50">
+                <span>■ 3a-Guthaben</span>
+                <span style={{ color: AG }}>■ Kumulierte Steuerersparnis</span>
+              </p>
+            </ACard>
+          </div>
+        </div>
+      </AdvScreen>
+
+      {/* 5. Calculator: mortgage */}
+      <AdvScreen i={5} group="Beratung" title="Hypothek & Tragbarkeit">
+        <div className="grid grid-cols-4 gap-1">
+          <Kpi k="Tragbarkeit" val="29.5 %" sub="tragbar · max. 33 %" tone="#14855F" />
+          <Kpi k="Max. Kaufpreis" val="CHF 1'084'000" sub="bei diesem Einkommen" hero />
+          <Kpi k="Effektive Kosten" val="CHF 2'421" sub="pro Monat" />
+          <Kpi k="Eigenmittel" val="25.0 %" tone="#14855F" />
+        </div>
+        <ACard className="mt-1.5">
+          <p className="text-[6.5px] font-bold">Tragbarkeit auf einen Blick</p>
+          <div className="relative mt-1 h-1.5 rounded-full bg-[#EEE8F2]">
+            <T className="block h-full w-[59%] rounded-full bg-[#14855F]">
+              <span />
+            </T>
+            <span className="absolute -top-0.5 left-[66%] h-2.5 w-px bg-black/60" />
+          </div>
+          <p className="mt-0.5 flex justify-between text-[4.5px] text-black/45">
+            <span>0 %</span>
+            <span>33 %</span>
+            <span>50 %</span>
+          </p>
+          <div className="mt-1.5 grid grid-cols-2 gap-2 text-[5.5px]">
+            {[
+              ["Zins 5 %", "CHF 37'500"],
+              ["Nebenkosten 1 %", "CHF 10'000"],
+              ["Amortisation (15 J.)", "CHF 5'556"],
+              ["Total", "CHF 53'056"],
+            ].map(([a, b]) => (
+              <p key={a} className="flex justify-between border-b border-[#E7E3EE] pb-0.5">
+                {a}
+                <b>{b}</b>
+              </p>
+            ))}
+          </div>
+          <div className="mt-1.5 rounded-lg bg-[#F7F0F8] p-1.5">
+            <p className="text-[4.5px] font-semibold text-black/45 uppercase">Kaufpreis</p>
+            <p className="text-[9px] font-extrabold" style={{ color: AP }}>
+              CHF 1&apos;000&apos;000
+            </p>
+            <div className="relative mt-1 h-1 rounded-full" style={{ background: `linear-gradient(90deg,#EEDDF0,${AP})` }}>
+              <T f={1} className="absolute -top-1 left-[30%] h-3 w-3 rounded-full border-2 border-[#E5A93C]" >
+                <span className="block h-full w-full rounded-full" style={{ background: AP }} />
+              </T>
+            </div>
+          </div>
+        </ACard>
+      </AdvScreen>
+
+      {/* 6. Measures from the catalogue */}
+      <AdvScreen i={6} group="Kunden" title="Kunden-Dossier">
+        <DossierHead main={0} sub="Umsetzung" />
+        <ACard className="mt-1.5">
+          <p className="text-[7px] font-bold">✅ Massnahmen & Umsetzung</p>
+          <T block className="mt-1 flex items-center gap-1 border-b border-[#E7E3EE] py-0.5 text-[6px]">
+            <span className="flex-1">3a-Konto eröffnen und jährlich einzahlen</span>
+            <span className="rounded-full bg-[#E6F4EE] px-1 text-[5px] font-bold text-[#14633F]">kurzfristig</span>
+          </T>
+          <T f={1} block className="flex items-center gap-1 border-b border-[#E7E3EE] py-0.5 text-[6px]">
+            <span className="flex-1">Erwerbsunfähigkeitsrente abschliessen</span>
+            <span className="rounded-full bg-[#FDF0E1] px-1 text-[5px] font-bold text-[#B45309]">mittelfristig</span>
+          </T>
+          <p className="mt-1.5 text-[5.5px] font-bold" style={{ color: AP }}>
+            ▾ Katalog: typische Massnahmen nach Bereich
+          </p>
+          <div className="mt-0.5 space-y-0.5 text-[5px]">
+            {[
+              ["💧 Liquidität & Reserve", ["+ Notreserve aufbauen", "+ Budget erstellen"]],
+              ["🏦 Säule 3a", ["+ 3a-Konto eröffnen", "+ 3a in Wertschriften anlegen"]],
+              ["🛡 Absicherung", ["+ Erwerbsunfähigkeitsrente abschliessen", "+ Todesfallrisiko absichern"]],
+            ].map(([g, items]) => (
+              <p key={g as string} className="flex flex-wrap items-center gap-0.5">
+                <b className="w-16 shrink-0">{g as string}</b>
+                {(items as string[]).map((t) => (
+                  <APill key={t}>{t}</APill>
+                ))}
+              </p>
+            ))}
+          </div>
+          <p className="mt-1.5 flex justify-end">
+            <APill on click>
+              🧩 Beratung vorbereiten
+            </APill>
+          </p>
+        </ACard>
+      </AdvScreen>
+
+      {/* 7. Present to the customer */}
+      <AdvScreen i={7} group="Beratung" title="Präsentation">
+        <ACard className="grid h-40 grid-cols-[1.2fr_1fr] items-center gap-2 p-3">
+          <span>
+            <span className="block text-[6px] font-bold" style={{ color: AG }}>
+              03
+            </span>
+            <span className="block text-[11px] leading-tight font-extrabold">Deine Ausgangslage</span>
+            <T block f={0.5} className="mt-1 text-[6px] text-black/60">
+              Mit 65 fehlen rund CHF 2&apos;380 pro Monat zum Ziel von 80 % des Lohns.
+            </T>
+          </span>
+          <T f={1} className="flex h-28 items-end justify-center gap-1">
+            {[["#D9D3E5", 80], [AP, 52], [AG, 18]].map(([c, h], k) => (
+              <span key={k} className="block w-5 rounded-t" style={{ height: `${h}%`, background: c as string }} />
+            ))}
+          </T>
+        </ACard>
+        <div className="mt-1.5 flex items-center gap-1 text-[5.5px]">
+          <span className="rounded-full border border-[#E7E3EE] bg-white px-1">‹</span>
+          <span className="leading-tight">
+            <b className="block">Ausgangslage</b>
+            <span className="text-black/45">Folie 3 / 11</span>
+          </span>
+          <span className="rounded-full border border-[#E7E3EE] bg-white px-1">›</span>
+          <APill>▦ Übersicht</APill>
+          <APill>✎ Notizen</APill>
+          <APill on>⛶ Vollbild</APill>
+          <span className="h-0.5 flex-1 rounded-full bg-[#EEDDF0]">
+            <span className="block h-full w-[27%]" style={{ background: AG }} />
+          </span>
+        </div>
+      </AdvScreen>
+
+      {/* 8. Report */}
+      <Scene i={8} className="flex flex-col bg-[#FAF8FC] text-[#1B1530]">
+        <div className="flex items-center gap-1 border-b border-[#E7E3EE] bg-white px-2 py-1 text-[5.5px]">
+          <b className="text-[7px]" style={{ color: AP }}>
+            FinPath
+          </b>
+          <span>Lea Baumann</span>
+          <APill>← Zurück zur Übersicht</APill>
+          <span className="ml-auto">
+            <APill on click>
+              📥 Bericht exportieren (PDF)
+            </APill>
+          </span>
+        </div>
+        <div className="flex gap-2 bg-white px-2 py-0.5 text-[5.5px] font-semibold text-black/55">
+          <span style={{ color: AP }}>Ist-Situation</span>
+          <span>Sicherheitsszenarien</span>
+          <span>Grundlagen</span>
+        </div>
+        <div className="p-2">
+          <ACard>
+            <p className="text-[9px] font-extrabold" style={{ color: AP }}>
+              Lea Baumann
+            </p>
+            <p className="text-[5px] text-black/45">Bericht zur Finanz- und Vorsorgeberatung · 08.01.2027</p>
+          </ACard>
+          <ACard className="mt-1.5">
+            <p className="text-[6.5px] font-bold">👤 Ausgangslage</p>
+            <T block className="mt-1 rounded-lg p-1.5 text-white" >
+              <span className="block rounded-lg p-1.5" style={{ background: AP }}>
+                <span className="block text-[7.5px] font-bold">Im Alter fehlen rund CHF 2&apos;380 Rente pro Monat</span>
+                <span className="mt-1 grid grid-cols-4 gap-1">
+                  {[
+                    ["CHF 3'950", "Rente heute absehbar"],
+                    ["CHF 2'380", "Lücke zum Ziel pro Monat"],
+                    ["CHF 1'450", "zusätzlich sparen pro Monat"],
+                    ["58 %", "IV-Deckung bei Krankheit"],
+                  ].map(([a, b]) => (
+                    <span key={a} className="rounded bg-white/15 p-1">
+                      <b className="block text-[7px]">{a}</b>
+                      <span className="block text-[4.5px] text-white/80">{b}</span>
+                    </span>
                   ))}
                 </span>
-                <span className="block truncate">{b}</span>
-                {b === "Disability Calculation" && <NextClick />}
-              </div>
-            ))}
-          </div>
+              </span>
+            </T>
+            <p className="mt-1 text-[5px] text-black/55">
+              Lea Baumann ist 36 Jahre alt, ledig, keine Kinder. Das Bruttoeinkommen beträgt CHF 95&apos;000 pro Jahr …
+            </p>
+          </ACard>
         </div>
       </Scene>
-
-      {/* 1. Disability: accident */}
-      <AdvBlock i={1} title="Invalidität 77 %, CHF 4'400">
-        <IncomeChart
-          title="UNFALL"
-          ok
-          bars={[
-            [["#c7d2fe", 88]],
-            [["#6366f1", 76]],
-            [["#6366f1", 44], ["#fbbf24", 36]],
-          ]}
-          legend={[["#fbbf24", "IV"], ["#c7d2fe", "Lohn"], ["#6366f1", "UVG"]]}
-        />
-      </AdvBlock>
-
-      {/* 2. Disability: illness */}
-      <AdvBlock i={2} title="Invalidität 77 %, CHF 4'400">
-        <IncomeChart
-          title="KRANKHEIT"
-          ok={false}
-          bars={[
-            [["#c7d2fe", 88]],
-            [["#fbbf24", 76]],
-            [["#e07000", 34], ["#fbbf24", 32]],
-          ]}
-          legend={[["#e07000", "BVG"], ["#fbbf24", "IV / KTG"], ["#c7d2fe", "Lohn"]]}
-        />
-      </AdvBlock>
-
-      {/* 3. Retirement plan */}
-      <AdvBlock i={3} title="Pensionsplanung">
-        <p className="mb-1.5 flex flex-wrap items-center gap-1 text-[6.5px]">
-          Szenario wählen:
-          {["Sparrate 3,5 %", "Sparrate 7 %", "Sparrate 10,5 %"].map((s, k) => (
-            <span key={s} className={cn("rounded-full px-1.5 py-0.5", k === 0 ? "text-white" : "border border-black/15 text-black/55")} style={k === 0 ? { background: AV } : undefined}>
-              {s}
-            </span>
-          ))}
-        </p>
-        <div className="flex items-end justify-between rounded-lg border border-[#bbf7d0] bg-[#f0fdf4] p-2">
-          <span>
-            <span className="block text-[5.5px] text-black/50 uppercase">Proj. monatliche Rente (heutiger Wert)</span>
-            <T className="text-[14px] font-bold">
-              <span style={{ color: AV }}>CHF 4&apos;850.00</span>
-            </T>
-            <span className="text-[7px] text-black/50"> / Monat</span>
-          </span>
-          <T f={1} className="text-right">
-            <span className="block text-[5.5px] text-black/50 uppercase">Status</span>
-            <span className="text-[11px] font-bold text-[#16a34a]">Vollständig gedeckt</span>
-          </T>
-        </div>
-        <table className="mt-1.5 w-full text-[7px] tabular-nums">
-          <thead>
-            <tr className="text-[5.5px] text-black/45 uppercase">
-              <th className="py-0.5 text-left font-medium">Jahr</th>
-              <th className="py-0.5 text-left font-medium">Alter</th>
-              <th className="py-0.5 text-right font-medium">Bedarf nach AHV</th>
-              <th className="py-0.5 text-right font-medium">Bedarf Barwert nach AHV</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ["2055", "65", "38'720", "24'105"],
-              ["2056", "66", "39'494", "24'105"],
-              ["2057", "67", "40'284", "24'105"],
-              ["2058", "68", "41'090", "24'105"],
-            ].map(([y, a, b, c], k) => (
-              <tr key={y} data-fill="" style={v({ "--f": 1.5 + k * 0.4 })} className="border-t border-black/5">
-                <td className="py-[2px]">{y}</td>
-                <td>{a}</td>
-                <td className="text-right text-[#ea580c]">CHF {b}</td>
-                <td className="text-right text-[#4f46e5]">CHF {c}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </AdvBlock>
-
-      {/* 4. Financial plan */}
-      <AdvBlock i={4} title="Finanzplan">
-        <p className="mb-1.5 flex gap-2 border-b border-black/10 text-[7px]">
-          {["Ziele", "Vermögen", "Schätzungen", "Finanzplan"].map((t) => (
-            <span key={t} className={cn("pb-0.5", t === "Finanzplan" && "border-b-2 font-semibold")} style={t === "Finanzplan" ? { borderColor: AV, color: AV } : undefined}>
-              {t}
-            </span>
-          ))}
-        </p>
-        <T block className="mb-1 rounded-md border border-[#bbf7d0] bg-[#f0fdf4] px-1.5 py-1 text-[7px] font-semibold text-[#15803d]">
-          ✓ Die Ziele sind mit diesem Plan finanzierbar
-        </T>
-        <table className="w-full text-right text-[7px] tabular-nums">
-          <thead>
-            <tr className="text-[5.5px] uppercase">
-              <th className="py-0.5 text-left font-medium text-black/45">Jahr</th>
-              <th className="py-0.5 font-medium text-[#4f46e5]">Konto</th>
-              <th className="py-0.5 font-medium text-[#4f46e5]">Wertschriften</th>
-              <th className="py-0.5 font-medium text-[#ea580c]">Säule 3a</th>
-              <th className="py-0.5 font-medium text-black/45">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ["2027", "23'292", "33'040", "51'445", "107'777"],
-              ["2028", "28'208", "40'362", "60'246", "128'816"],
-              ["2029", "33'150", "47'976", "69'312", "150'438"],
-              ["2030", "38'115", "55'895", "78'649", "172'659"],
-              ["2031", "43'106", "64'131", "88'267", "195'504"],
-            ].map(([y, a, b, c, t], k) => (
-              <tr key={y} data-fill="" style={v({ "--f": 1 + k * 0.4 })} className="border-t border-black/5">
-                <td className="py-[2px] text-left">{y}</td>
-                <td>{a}</td>
-                <td>{b}</td>
-                <td>{c}</td>
-                <td className="font-semibold">{t}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="mt-1 text-[6px] text-black/40">Beispielrechnung mit Annahmen zu Sparrate, Rendite und Inflation.</p>
-      </AdvBlock>
-
-      {/* 5. Health insurance comparison */}
-      <AdvBlock i={5} title="Krankenversicherungsvergleich">
-        <CompareTable
-          head={["Heute", "Vorschlag"]}
-          rows={[
-            ["Gesamtprämie", "CHF 512", "CHF 461", true],
-            ["Franchise", "CHF 300", "CHF 2'500", false],
-            ["Modell", "Standard", "Hausarzt", false],
-            ["Brillen / Kontaktlinsen", "–", "CHF 300 (3 Jahre)", true],
-            ["Spital / Abteilung", "Allgemein", "Halbprivat", true],
-          ]}
-        />
-        <T block f={2.4} className="mt-1.5">
-          <p className="mb-0.5 text-[8px] font-semibold">Finanzieller Vorteil</p>
-          <p className="flex justify-between rounded-md bg-[#f4f4f5] px-1.5 py-1 text-[7.5px]">
-            Prämie pro Jahr <b className="text-[#16a34a]">− CHF 612</b>
-          </p>
-        </T>
-      </AdvBlock>
-
-      {/* 6. Pension solutions */}
-      <AdvBlock i={6} title="Vorsorgelösungsvergleich">
-        <CompareTable
-          head={["3a-Konto", "3a-Wertschriften"]}
-          rows={[
-            ["Einzahlung pro Jahr", "CHF 7'258", "CHF 7'258", false],
-            ["Erwartete Rendite", "1,0 %", "3,5 %", true],
-            ["Kosten pro Jahr", "0,0 %", "0,5 %", false],
-            ["Kapital mit 65 (Modell)", "CHF 214'300", "CHF 279'800", true],
-            ["Steuerersparnis pro Jahr", "CHF 1'900", "CHF 1'900", false],
-          ]}
-        />
-        <p className="mt-1.5 text-[6px] text-black/40">Modellrechnung. Keine Garantie für künftige Renditen.</p>
-      </AdvBlock>
-
-      {/* 7. Tangible value */}
-      <AdvBlock i={7} title="Mehrwert der Beratung">
-        <div className="grid grid-cols-2 gap-2">
-          <div>
-            <p className="mb-1 flex items-center gap-1 text-[8px] font-semibold">
-              <Gift className="h-3 w-3" style={{ color: AV }} /> Das entspricht zum Beispiel …
-            </p>
-            {["2 Wochenenden in den Bergen", "1 Jahr Fitnessabo", "12 Abendessen zu zweit"].map((t, k) => (
-              <T block f={k * 0.5} key={t} className="mb-1 rounded-md border border-black/10 bg-[#fafafa] px-1.5 py-1 text-[7px]">
-                {t}
-              </T>
-            ))}
-          </div>
-          <div>
-            <p className="mb-1 flex items-center gap-1 text-[8px] font-semibold">
-              <Clock className="h-3 w-3 text-[#eab308]" /> Eingesparte Zeit
-            </p>
-            {[
-              ["Steuererklärung", "2H"],
-              ["Krankenkassenwechsel", "1H"],
-              ["Offerten vergleichen", "3H"],
-            ].map(([t, h], k) => (
-              <T block f={1.5 + k * 0.5} key={t} className="mb-1 flex items-center justify-between rounded-md border border-[#fde68a] bg-[#fffbeb] px-1.5 py-1 text-[7px]">
-                {t}
-                <span className="rounded-full border border-[#fdba74] bg-white px-1 text-[6px] font-semibold text-[#c2410c]">{h} gespart</span>
-              </T>
-            ))}
-          </div>
-        </div>
-      </AdvBlock>
-
-      {/* 8. Feedback and referral */}
-      <AdvBlock i={8} title="Abschluss">
-        <div className="rounded-lg border border-black/10 p-2 text-center">
-          <p className="text-[7px] text-black/55">Wie findest du die Zusammenarbeit?</p>
-          <p className="text-[10px] font-bold">Auf einer Skala von 0 bis 10</p>
-          <p className="mt-0.5 flex justify-center gap-0.5 text-[#fbbf24]">
-            {[0, 1, 2, 3, 4].map((s) => (
-              <T key={s} f={s * 0.4}>
-                <Star className="h-3 w-3 fill-current" />
-              </T>
-            ))}
-          </p>
-        </div>
-        <T block f={2.6} className="mt-1.5 overflow-hidden rounded-lg bg-gradient-to-r from-[#4f46e5] to-[#6d5dfc] p-2.5 text-white">
-          <p className="text-[9px]">Möchtest du mich weiterempfehlen? Ich mache es dir so einfach wie möglich.</p>
-          <Button className="mt-1.5 bg-white/20 text-[8px] text-white">
-            <Share2 className="h-3 w-3" /> Empfehlen
-          </Button>
-        </T>
-      </AdvBlock>
     </>
   );
 }
@@ -403,22 +523,31 @@ function DialogStep({ step, title, children }: { step: number; title: string; ch
 function PeerlyFlow() {
   return (
     <>
-      <AdvBlock i={0} title="Abschluss">
-        <div className="rounded-lg border border-black/10 p-2 text-center opacity-60">
-          <p className="text-[10px] font-bold">Auf einer Skala von 0 bis 10</p>
-          <p className="mt-0.5 flex justify-center gap-0.5 text-[#fbbf24]">
-            {[0, 1, 2, 3, 4].map((s) => (
-              <Star key={s} className="h-3 w-3 fill-current" />
-            ))}
-          </p>
+      <Scene i={0} className="flex flex-col bg-[#FAF8FC] text-[#1B1530]">
+        <div className="flex items-center gap-1 border-b border-[#E7E3EE] bg-white px-2 py-1 text-[6px]">
+          <b className="text-[8px]" style={{ color: AP }}>
+            FinPath
+          </b>
+          <span>Bericht für Anna Muster</span>
         </div>
-        <div className="mt-1.5 overflow-hidden rounded-lg bg-gradient-to-r from-[#4f46e5] to-[#6d5dfc] p-3 text-white">
-          <p className="text-[10px]">Möchtest du mich weiterempfehlen? Ich mache es dir so einfach wie möglich.</p>
-          <Button className="mt-2 bg-white/20 text-[9px] text-white">
-            <Share2 className="h-3 w-3" /> Empfehlen
-          </Button>
+        <div className="space-y-1.5 p-2.5">
+          <ACard className="text-center opacity-60">
+            <p className="text-[8px] font-bold">Wie zufrieden bist du mit der Beratung?</p>
+            <p className="mt-0.5 flex justify-center gap-0.5" style={{ color: AG }}>
+              {[0, 1, 2, 3, 4].map((k) => (
+                <Star key={k} className="h-3 w-3 fill-current" />
+              ))}
+            </p>
+          </ACard>
+          <div className="rounded-lg p-3 text-white" style={{ background: AP }}>
+            <p className="text-[10px] font-semibold">Möchtest du uns weiterempfehlen? Wir machen es dir so einfach wie möglich.</p>
+            <Button className="mt-2 text-[9px] text-[#1B1530]" >
+              <span className="absolute inset-0 rounded-full" style={{ background: AG }} />
+              <Share2 className="relative h-3 w-3" /> <span className="relative">Empfehlen</span>
+            </Button>
+          </div>
         </div>
-      </AdvBlock>
+      </Scene>
 
       <Scene i={1} className="bg-[#f4f5fb] p-3.5 sm:p-4">
         <DialogStep step={1} title="Deine Angaben">
@@ -555,7 +684,7 @@ function WindowBar({ path, label }: { path: string; label: string }) {
 }
 
 const sequences: Record<"advisely" | "peerly", { n: 6 | 9; path: string; label: string; body: ReactNode }> = {
-  advisely: { n: 9, path: "Advisely · Bericht für Lea Baumann", label: "Ablauf", body: <AdviselyFlow /> },
+  advisely: { n: 9, path: "Advisely · Kunden-Dossier Lea Baumann", label: "Ablauf", body: <AdviselyFlow /> },
   peerly: { n: 6, path: "Advisely · Empfehlen mit Peerly", label: "Kundenansicht", body: <PeerlyFlow /> },
 };
 
@@ -577,7 +706,7 @@ export function FeatureFlow({ flow }: { flow: FlowKey }) {
   }
   const app = appFlows[flow];
   return (
-    <div className="fl-play fl-n5 font-sans" aria-hidden="true">
+    <div className={cn("fl-play font-sans", `fl-n${"n" in app ? app.n : 5}`)} aria-hidden="true">
       <div className="fl-window">
         <WindowBar path={app.path} label="Ablauf" />
         <div className="h-0.5 bg-finly-lilac/60">

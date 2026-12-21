@@ -111,22 +111,22 @@ export const features: Feature[] = [
     status: "Beta · in jeder Lizenz",
     short: "Interaktive Beratung statt langer PDF-Berichte: Vorsorge, Steuern und Vergleiche live im Gespräch.",
     intro:
-      "Advisely ist das Beratungstool, mit dem Finpath selbst berät. Statt eines langen PDF-Berichts zeigst du deiner Kundin Vorsorge, Steuern und Vergleiche interaktiv. Advisely ist in der Beta-Phase und in jeder Finly-Lizenz enthalten. Am meisten bringt es mit den Claude-Lernpaketen aus Support Plus, weil Claude Advisely dann aus den Daten in Finly befüllt.",
+      "Advisely ist das Beratungstool, mit dem Finpath selbst berät. Im Kunden-Dossier erfasst du Person, Vermögen und Ziele und siehst sofort, wie realistisch sie sind. Rechner für Säule 3a, Hypothek, Invalidität, Kaufkraft und Krankenkasse zeigst du live im Gespräch, danach präsentierst du die Kundenansicht und erstellst den Bericht als PDF. Advisely ist in der Beta-Phase und in jeder Finly-Lizenz enthalten. Am meisten bringt es mit den Claude-Lernpaketen aus Support Plus, weil Claude Advisely dann aus den Daten in Finly befüllt.",
     view: "advisely",
     flow: "advisely",
     points: [
-      { title: "Interaktiv statt PDF", text: "Die Kundin sieht live, was jede Entscheidung bewirkt." },
-      { title: "Vergleiche im Gespräch", text: "Varianten nebeneinander, verständlich als Grafik statt als Tabelle." },
-      { title: "Klare Empfehlung", text: "Am Ende steht eine Empfehlung, die die Kundin nachvollziehen kann." },
+      { title: "Kunden-Dossier mit Zielen", text: "Eigenheim, Wunschpension oder Notreserve: Du siehst sofort, welche Ziele realistisch sind und wo eine Lücke bleibt." },
+      { title: "Rechner im Gespräch", text: "Säule 3a, Hypothek, Invalidität und mehr, verständlich als Grafik statt als Tabelle." },
+      { title: "Präsentation und Bericht", text: "Massnahmen aus dem Katalog wählen, der Kundin präsentieren und als PDF-Bericht abgeben." },
       { title: "Mit Finly verbunden", text: "Die Daten aus der Bedarfsanalyse bilden die Grundlage für die Beratung." },
     ],
     example: {
       title: "Beispiel: Vorsorgeberatung",
       steps: [
         "Die Bedarfsanalyse in Finly ist abgeschlossen.",
-        "Im Beratungsgespräch öffnest du Advisely und zeigst die Lücke im Erwerbsausfall.",
-        "Ihr vergleicht zwei Varianten direkt am Bildschirm.",
-        "Die Kundin entscheidet, du hältst die Empfehlung fest.",
+        "Im Kunden-Dossier siehst du die Lücke bei der Wunschpension und im Erwerbsausfall.",
+        "Im Gespräch rechnet ihr die Säule 3a und die Absicherung live durch.",
+        "Du hältst die Massnahmen fest und gibst den Bericht als PDF ab.",
       ],
     },
   },
@@ -164,7 +164,7 @@ export const features: Feature[] = [
     title: "Mandate und digitale Unterschrift",
     short: "Maklermandat digital unterschreiben und Mandatsprivilegien pro Versicherer festhalten.",
     intro:
-      "Das Maklermandat ist Teil der Analyse. Die Kundin unterschreibt digital auf dem Tablet oder Handy, das signierte Dokument liegt sofort im Dossier. Pro Versicherer hältst du fest, wofür die Einwilligung gilt.",
+      "Das Maklermandat ist Teil der Analyse. Nach dem Abschluss erhält die Kundin einen Link per SMS und Mail. Sie bestätigt ihre Identität mit einem 5-stelligen Code, sieht Mandat, Vollmacht und Informationsblatt nach VAG 45 ein und unterschreibt auf dem Handy. Die Analyse ist danach signiert, die Dokumente liegen im Dossier. Pro Versicherer hältst du fest, wofür die Einwilligung gilt.",
     view: "mandate",
     flow: "mandate",
     points: [
@@ -177,7 +177,7 @@ export const features: Feature[] = [
       title: "Beispiel: Abschluss der Erstberatung",
       steps: [
         "Nach der Analyse wählt die Kundin die Versicherer aus.",
-        "Sie unterschreibt auf dem Tablet oder auf ihrem Handy.",
+        "Sie bestätigt ihre Identität mit einem Code und unterschreibt auf ihrem Handy.",
         "Finly legt das Mandat ab und erstellt die Aufgabe für die Ausschreibung.",
       ],
     },
