@@ -51,7 +51,7 @@ export default function PricingPage() {
       </section>
 
       <section className="container-fp pb-28">
-        <div className="fp-frame rounded-[2rem] bg-brand-purple p-8 text-center text-white sm:p-12">
+        <div className="fp-lines-dark rounded-[2rem] bg-brand-purple p-8 text-center text-white sm:p-12">
           <h2 className="text-3xl font-bold tracking-tight">Starte gratis</h2>
           <p className="mx-auto mt-3 max-w-xl text-white/75">Du kannst jederzeit auf eine Lizenz mit Support wechseln.</p>
           <SmartLink href={links.start} className="btn-gold mt-7">

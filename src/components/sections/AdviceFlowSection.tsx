@@ -49,7 +49,7 @@ export function AdviceFlowSection({ id }: { id?: string }) {
       </ol>
 
       <Reveal>
-        <div className="fp-frame mt-8 rounded-[2rem] bg-brand-gold-soft p-7 sm:p-9">
+        <div className="mt-8 rounded-[2rem] bg-brand-gold-soft p-7 sm:p-9">
           <h3 className="text-xl font-semibold">{adviceFlow.role.title}</h3>
           <ul className="mt-5 grid gap-5 sm:grid-cols-3">
             {adviceFlow.role.points.map((p) => (

@@ -318,7 +318,7 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="container-fp pb-28">
-        <div className="fp-frame relative overflow-hidden rounded-3xl px-8 py-14 text-center sm:px-16">
+        <div className="relative overflow-hidden rounded-3xl px-8 py-14 text-center sm:px-16">
           <div className="fp-mesh absolute inset-0 -z-10" />
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{cta.title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-brand-ink/80">{cta.text}</p>
