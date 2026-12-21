@@ -81,7 +81,7 @@ export const journey = {
     { icon: "Send", title: "Ausschreibung", text: "Aus den Analysedaten eine Ausschreibung erstellen, zum Beispiel für die Motorfahrzeugversicherung." },
     { icon: "FileSignature", title: "Antrag", text: "Offerten, Anträge und Policen verknüpft. KI-Unterstützung im Antragsmanagement in Beta." },
     { icon: "ShieldCheck", title: "Police", text: "Policen mit Versicherer, Prämie und Dokumenten direkt beim Kunden." },
-    { icon: "Receipt", title: "Abrechnung", text: "Courtagen pro Berater aufteilen, Honorare per QR-Rechnung abrechnen. FINMA-Reporting in Entwicklung." },
+    { icon: "Receipt", title: "Abrechnung", text: "Courtagen pro Berater aufteilen, Honorare per QR-Rechnung abrechnen. FINMA-Bericht als Entwurf." },
   ],
 };
 
@@ -119,7 +119,7 @@ export const features = {
     {
       icon: "BarChart3",
       title: "Reporting und FINMA",
-      text: "Auswertungen nach Sparte, Versicherer und Berater. Das FINMA-Reporting ist in Entwicklung.",
+      text: "Auswertungen nach Sparte, Versicherer und Berater, dazu der FINMA-Bericht als Entwurf.",
     },
     {
       icon: "Presentation",

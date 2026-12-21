@@ -8,5 +8,7 @@ type Redirect = Awaited<ReturnType<NonNullable<NextConfig["redirects"]>>>[number
  */
 export const redirects: Redirect[] = [
   // The privacy policy is Finpath's (rule Fynn 19.12.2026).
+  // Feature page removed (Fynn 21.12.2026).
+  { source: "/funktionen/beratungen", destination: "/funktionen", permanent: true },
   { source: "/datenschutz", destination: "https://finpath.ch/datenschutz", permanent: true },
 ];
