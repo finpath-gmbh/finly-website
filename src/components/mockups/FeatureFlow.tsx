@@ -210,7 +210,7 @@ function AdviselyFlow() {
             <Kpi k="Vermögen liquid" val="CHF 40'000" />
             <Kpi k="Sparrate" val="CHF 600" sub="/ Mt." />
             <Kpi k="Pensionierung" val="65 (2055)" sub="AHV ab 65" />
-            <Kpi k="AHV + PK" val="CHF 3'950" sub="/ Mt." />
+            <Kpi k="AHV + PK" val="CHF 2'773" sub="/ Mt." />
             <T block f={1}>
               <Kpi k="Ziele" val="2 von 3" sub="realistisch" hero />
             </T>
@@ -460,39 +460,92 @@ function AdviselyFlow() {
         </ACard>
       </AdvScreen>
 
-      {/* 7. Present to the customer */}
-      <AdvScreen i={7} group="Beratung" title="Präsentation">
-        <ACard className="grid h-40 grid-cols-[1.2fr_1fr] items-center gap-2 p-3">
-          <span>
-            <span className="block text-[6px] font-bold" style={{ color: AG }}>
-              03
-            </span>
-            <span className="block text-[11px] leading-tight font-extrabold">Deine Ausgangslage</span>
-            <T block f={0.5} className="mt-1 text-[6px] text-black/60">
-              Mit 65 fehlen rund CHF 2&apos;380 pro Monat zum Ziel von 80 % des Lohns.
-            </T>
+      {/* 7. Present to the customer: customer view as in the tool */}
+      <Scene i={7} className="flex flex-col bg-[#F3F1F6] text-[#1B1530]">
+        <div className="flex items-center gap-1 border-b border-[#E7E3EE] bg-white px-2 py-1 text-[5px]">
+          <b className="text-[7px]" style={{ color: AP }}>
+            FinPath
+          </b>
+          <span className="font-semibold">Lea Baumann</span>
+          <span className="rounded-full border border-[#E7E3EE] px-1">‹</span>
+          <span className="rounded-full border border-[#E7E3EE] px-2 font-semibold">
+            <T>1 / 6 · Finanzplan Standard</T>
           </span>
-          <T f={1} className="flex h-28 items-end justify-center gap-1">
-            {[["#D9D3E5", 80], [AP, 52], [AG, 18]].map(([c, h], k) => (
-              <span key={k} className="block w-5 rounded-t" style={{ height: `${h}%`, background: c as string }} />
-            ))}
-          </T>
-        </ACard>
-        <div className="mt-1.5 flex items-center gap-1 text-[5.5px]">
-          <span className="rounded-full border border-[#E7E3EE] bg-white px-1">‹</span>
-          <span className="leading-tight">
-            <b className="block">Ausgangslage</b>
-            <span className="text-black/45">Folie 3 / 11</span>
+          <span className="rounded-full border border-[#E7E3EE] px-1">›</span>
+          <span className="ml-auto hidden gap-0.5 sm:flex">
+            <APill>– 100 % +</APill>
+            <APill>☰ Alle anzeigen</APill>
+            <APill>⛶ Vollbild</APill>
           </span>
-          <span className="rounded-full border border-[#E7E3EE] bg-white px-1">›</span>
-          <APill>▦ Übersicht</APill>
-          <APill>✎ Notizen</APill>
-          <APill on>⛶ Vollbild</APill>
-          <span className="h-0.5 flex-1 rounded-full bg-[#EEDDF0]">
-            <span className="block h-full w-[27%]" style={{ background: AG }} />
-          </span>
+          <APill on>📄 Bericht erstellen</APill>
+          <APill>🖨 Drucken / PDF</APill>
         </div>
-      </AdvScreen>
+        <div className="space-y-1.5 p-2">
+          <ACard className="flex items-center gap-1.5 py-1.5">
+            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#F3ECF6] text-[8px]">👤</span>
+            <span className="leading-tight">
+              <span className="block text-[9px] font-extrabold" style={{ color: AP }}>
+                Lea Baumann
+              </span>
+              <span className="block text-[4.5px] text-black/45">Finanzberatung · 08.01.2027 · Einkommen: CHF 95&apos;000</span>
+            </span>
+          </ACard>
+          <ACard>
+            <span className="rounded px-1 py-0.5 text-[5px] font-bold text-white" style={{ background: AP }}>
+              Vorsorge
+            </span>
+            <p className="mt-1 text-[8px] font-semibold">🔢 Finanzplan Standard</p>
+            <T block f={0.6} className="mt-1 rounded-lg p-1.5 text-white" >
+              <span className="block rounded-lg p-1.5" style={{ background: AP }}>
+                <span className="block text-[7px] font-bold">Im Alter fehlen rund CHF 3&apos;560 Rente pro Monat</span>
+                <span className="mt-1 grid grid-cols-4 gap-1">
+                  {[
+                    ["CHF 2'773", "Rente Lea heute absehbar"],
+                    ["CHF 3'560", "Lücke zum Ziel pro Monat"],
+                    ["CHF 2'037", "zusätzlich sparen pro Monat"],
+                    ["56 %", "IV-Deckung bei Krankheit"],
+                  ].map(([x, y]) => (
+                    <span key={x} className="rounded bg-white/15 p-1">
+                      <b className="block text-[7px]">{x}</b>
+                      <span className="block text-[4.5px] text-white/80">{y}</span>
+                    </span>
+                  ))}
+                </span>
+              </span>
+            </T>
+            <p className="mt-1.5 text-[6px] font-bold">Übersicht der Szenarien</p>
+            <div className="mt-0.5 text-[5px]">
+              <p className="grid grid-cols-[1.2fr_1fr_1fr_1fr_0.8fr] border-b border-[#E7E3EE] py-0.5 font-semibold text-black/45 uppercase">
+                <span>Szenario</span>
+                <span>Phase</span>
+                <span>Einkommen / Mt.</span>
+                <span>Ziel / Mt.</span>
+                <span>Lücke</span>
+              </p>
+              {[
+                ["🌅 Alter", "ab 65 (2055)", "CHF 2'773", "CHF 6'333", "−CHF 3'560"],
+                ["🤒 Krankheit", "Taggeld bis 2 Jahre", "CHF 6'333", "CHF 6'333", "✓"],
+                ["♿ Invalidität Krankheit", "IV-Rente dauerhaft", "CHF 4'464", "CHF 6'333", "−CHF 1'869"],
+                ["🚑 Invalidität Unfall", "Rente dauerhaft", "CHF 7'125", "CHF 6'333", "✓"],
+              ].map((r, k) => (
+                <T block f={1.2 + k * 0.4} key={r[0]}>
+                  <span className="grid grid-cols-[1.2fr_1fr_1fr_1fr_0.8fr] border-b border-[#E7E3EE] py-0.5">
+                    {r.map((c, n) => (
+                      <span key={n} className={cn(n === 0 && "font-semibold", n === 4 && (c === "✓" ? "text-[#2b8a3e]" : "font-bold text-[#C2410C]"))}>
+                        {c}
+                      </span>
+                    ))}
+                  </span>
+                </T>
+              ))}
+            </div>
+            <p className="mt-1 text-[4.5px] font-semibold text-black/45 uppercase">💬 Kommentar</p>
+            <p className="rounded border border-[#EFE6C8] bg-[#FFFDF2] px-1 py-0.5 text-[5px]">
+              <T f={3}>Lea möchte die Lücke im Alter mit der Säule 3a schliessen.</T>
+            </p>
+          </ACard>
+        </div>
+      </Scene>
 
       {/* 8. Report */}
       <Scene i={8} className="flex flex-col bg-[#FAF8FC] text-[#1B1530]">
@@ -524,13 +577,13 @@ function AdviselyFlow() {
             <p className="text-[6.5px] font-bold">👤 Ausgangslage</p>
             <T block className="mt-1 rounded-lg p-1.5 text-white" >
               <span className="block rounded-lg p-1.5" style={{ background: AP }}>
-                <span className="block text-[7.5px] font-bold">Im Alter fehlen rund CHF 2&apos;380 Rente pro Monat</span>
+                <span className="block text-[7.5px] font-bold">Im Alter fehlen rund CHF 3&apos;560 Rente pro Monat</span>
                 <span className="mt-1 grid grid-cols-4 gap-1">
                   {[
-                    ["CHF 3'950", "Rente heute absehbar"],
-                    ["CHF 2'380", "Lücke zum Ziel pro Monat"],
-                    ["CHF 1'450", "zusätzlich sparen pro Monat"],
-                    ["58 %", "IV-Deckung bei Krankheit"],
+                    ["CHF 2'773", "Rente heute absehbar"],
+                    ["CHF 3'560", "Lücke zum Ziel pro Monat"],
+                    ["CHF 2'037", "zusätzlich sparen pro Monat"],
+                    ["56 %", "IV-Deckung bei Krankheit"],
                   ].map(([a, b]) => (
                     <span key={a} className="rounded bg-white/15 p-1">
                       <b className="block text-[7px]">{a}</b>
