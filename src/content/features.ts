@@ -104,30 +104,6 @@ export const features: Feature[] = [
     },
   },
   {
-    slug: "beratungen",
-    icon: "CalendarCheck",
-    group: "Beraten",
-    title: "Beratungen und Termine",
-    short: "Alle geplanten Beratungen mit Analysestatus und automatischer Erinnerung an die Kunden.",
-    intro:
-      "Unter «Beratungen» siehst du alle geplanten Termine mit dem Stand der Analyse. Die Kundin wird vorher automatisch erinnert, auf dem Kanal, den du festlegst.",
-    view: "consultations",
-    flow: "beratungen",
-    points: [
-      { title: "Analysestatus pro Termin", text: "Du weisst vor jedem Termin, was schon erfasst ist." },
-      { title: "Erinnerungen", text: "Kunden werden vor dem Termin erinnert. Weniger verpasste Gespräche." },
-      { title: "Alles verknüpft", text: "Termin, Kunde, Analyse und Aufgaben hängen zusammen." },
-    ],
-    example: {
-      title: "Beispiel: Wochenplanung",
-      steps: [
-        "Am Montag siehst du alle Beratungen der Woche.",
-        "Bei zwei Terminen ist die Analyse noch offen: du schickst die Unterlagenliste.",
-        "Die Kunden bekommen ihre Erinnerung automatisch.",
-      ],
-    },
-  },
-  {
     slug: "advisely",
     icon: "Presentation",
     group: "Beraten",
