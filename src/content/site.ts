@@ -15,6 +15,7 @@ export const company = {
   /** TODO(Fynn): Eigene Finly-Adresse? Bis dahin landen Anfragen bei Finpath. */
   email: "info@finpath.ch",
   linkedin: "https://www.linkedin.com/company/finpath-gmbh/",
+  instagram: "https://www.instagram.com/finpath.ch/",
 } as const;
 
 export const links = {
@@ -64,6 +65,7 @@ export const footer = {
       title: "Folge uns",
       links: [
         { label: "LinkedIn", href: company.linkedin },
+        { label: "Instagram", href: company.instagram },
         { label: "Finpath", href: links.finpath },
       ],
     },

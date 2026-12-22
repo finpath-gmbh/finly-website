@@ -251,6 +251,39 @@ body {
   animation: fl-pulse 2s ease-in-out infinite;
 }
 /* Progress bars that fill once when the page loads */
+/* Mandate card: the signature is written live, then the "signed" line appears. 7 s per round. */
+.fl-sign-line {
+  stroke-dasharray: 1 1.2;
+  animation: fl-sign-line 7s linear infinite;
+}
+.fl-sign-pen {
+  offset-rotate: 0deg;
+  animation: fl-sign-pen 7s linear infinite;
+}
+.fl-sign-done {
+  animation: fl-sign-done 7s ease-out infinite;
+}
+@keyframes fl-sign-line {
+  0%, 10% { stroke-dashoffset: 1.1; opacity: 1; }
+  24% { stroke-dashoffset: 0.66; }
+  29% { stroke-dashoffset: 0.6; }
+  45% { stroke-dashoffset: 0; }
+  95% { stroke-dashoffset: 0; opacity: 1; }
+  99%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes fl-sign-pen {
+  0%, 4% { offset-distance: 0%; opacity: 0; }
+  8%, 10% { offset-distance: 0%; opacity: 1; }
+  24% { offset-distance: 34%; }
+  29% { offset-distance: 40%; }
+  45% { offset-distance: 100%; opacity: 1; }
+  50%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes fl-sign-done {
+  0%, 50% { opacity: 0; transform: translateY(4px); }
+  55%, 95% { opacity: 1; transform: none; }
+  99%, 100% { opacity: 0; transform: none; }
+}
 .fl-fill {
   transform-origin: left center;
   animation: fl-fill 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
@@ -621,8 +654,13 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .fl-pulse,
-  .fl-fill {
+  .fl-fill,
+  .fl-sign-line,
+  .fl-sign-done {
     animation: none !important;
+  }
+  .fl-sign-pen {
+    display: none;
   }
 }
 
