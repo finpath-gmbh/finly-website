@@ -590,7 +590,10 @@ export function PagesView() {
   );
 }
 
-/** Mandate with digital signature. */
+const signaturePath =
+  "M8 42 C 22 10, 34 12, 30 38 S 52 52, 60 30 S 78 8, 84 34 S 100 50, 112 28 C 120 14, 128 20, 126 34 C 124 46, 140 44, 150 30 S 176 18, 190 32 S 206 40, 214 26";
+
+/** Mandate with digital signature. The signature writes itself in a loop (CSS only, see .fl-sign in globals.css). */
 export function MandateView() {
   return (
     <div className="fl-window mx-auto max-w-sm rotate-[-2deg] p-6 font-sans" aria-hidden="true">
@@ -613,17 +616,16 @@ export function MandateView() {
       </ul>
       <div className="mt-4 rounded-xl border border-dashed border-finly-navy/30 p-3">
         <p className="text-[10px] font-semibold text-black/45">Unterschrift Kundin</p>
-        <svg viewBox="0 0 220 60" className="mt-1 h-11 w-full text-finly-navy">
-          <path
-            d="M8 42 C 22 10, 34 12, 30 38 S 52 52, 60 30 S 78 8, 84 34 S 100 50, 112 28 C 120 14, 128 20, 126 34 C 124 46, 140 44, 150 30 S 176 18, 190 32 S 206 40, 214 26"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
+        <svg viewBox="0 0 220 60" className="mt-1 h-11 w-full overflow-visible text-finly-navy">
+          <path className="fl-sign-line" d={signaturePath} pathLength={1} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Pen, drawn with its tip at 0/0 so it follows the line */}
+          <g className="fl-sign-pen" style={{ offsetPath: `path("${signaturePath}")` }}>
+            <path d="M0 0 L3 -8 L15 -20 L20 -15 L8 -3 Z" fill="#fff" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+            <path d="M0 0 L3 -8 L8 -3 Z" fill="currentColor" />
+          </g>
         </svg>
       </div>
-      <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+      <p className="fl-sign-done mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
         <Check className="h-3.5 w-3.5" /> Signiert · im Kundendossier abgelegt
       </p>
     </div>
