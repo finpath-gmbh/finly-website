@@ -11,8 +11,8 @@
 export const tracking = {
   /** Not used on finly.finpath.ch (see above). */
   metaPixelId: "",
-  /** Google Analytics 4 measurement ID, "G-XXXXXXX". TODO: ID von Fynn eintragen. */
-  googleTagId: "",
+  /** Google Analytics 4 measurement ID, "G-XXXXXXX". Property «Finpath», Stream finly.finpath.ch (finpath4@gmail.com). */
+  googleTagId: "G-WBHH4XR44F",
   /** Not used on finly.finpath.ch (see above). */
   googleAdsId: "",
   googleAdsLeadLabel: "",
