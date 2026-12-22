@@ -43,7 +43,7 @@ export function organization() {
       addressCountry: "CH",
     },
     identifier: [{ "@type": "PropertyValue", name: "UID", value: company.uid }],
-    sameAs: [company.linkedin],
+    sameAs: [company.linkedin, company.instagram],
   };
 }
 
