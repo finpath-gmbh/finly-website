@@ -3,12 +3,14 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { ogImage, site } from "@/lib/site";
 
+import { CookieConsent, TrackPageViews } from "@/components/consent/CookieConsent";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { Poppins } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { siteGraph } from "@/lib/structuredData";
+import { Suspense } from "react";
 
 /** Self-hosted by next/font at build time: visitors' browsers never contact Google. */
 const poppins = Poppins({
@@ -54,6 +56,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter />
+          <CookieConsent />
+          <Suspense fallback={null}>
+            <TrackPageViews />
+          </Suspense>
         </MotionProvider>
       </body>
     </html>
