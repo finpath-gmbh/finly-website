@@ -178,21 +178,21 @@ export const features: Feature[] = [
     icon: "Send",
     group: "Verwalten",
     title: "Ausschreibungen und Offerten",
-    short: "Aus den Analysedaten eine Ausschreibung machen, Offerten vergleichen und den Antrag stellen.",
+    short: "Ausschreibung aus dem Dossier, Offerten direkt von den Versicherern, dann der Antrag.",
     intro:
-      "Finly erstellt die Ausschreibung aus den Daten der Analyse, zum Beispiel für die Motorfahrzeugversicherung.",
+      "Finly füllt die Ausschreibung aus dem Dossier aus. Die Versicherer erhalten einen Link und laden ihre Offerte direkt hoch.",
     view: "tender",
     flow: "ausschreibung",
     points: [
-      { title: "Daten aus der Analyse", text: "Kein erneutes Abtippen." },
-      { title: "Offerten vergleichen", text: "Nebeneinander statt in Mails." },
+      { title: "Daten aus dem Dossier", text: "Kein erneutes Abtippen." },
+      { title: "Versicherer laden direkt hoch", text: "Offerten landen im Dossier, nicht im Postfach." },
       { title: "Weiter zum Antrag", text: "Mit der gewählten Offerte." },
     ],
     example: {
       title: "Beispiel: Autoversicherung wechseln",
       steps: [
-        "Du startest die Ausschreibung.",
-        "Die Offerten kommen zurück.",
+        "Du wählst Auto, Deckung und Versicherer.",
+        "Die Versicherer laden ihre Offerte hoch.",
         "Du gehst mit der besten weiter.",
       ],
     },
