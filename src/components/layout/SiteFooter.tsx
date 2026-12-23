@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { company, footer } from "@/content/site";
 import { Wordmark } from "@/components/brand/Wordmark";
+import { CookieSettingsButton } from "@/components/consent/CookieConsent";
 
 /** The year is cached for a day, so prerendered pages stay static and still show the current year. */
 async function CurrentYear() {
@@ -44,6 +45,7 @@ export function SiteFooter() {
                 {link.label}
               </SmartLink>
             ))}
+            <CookieSettingsButton className="cursor-pointer hover:text-white" />
           </nav>
         </div>
       </div>
