@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import {
   Bell, Building2, CalendarDays, Check, ChevronDown, Clock3, Crown, File, FileText, FolderPlus, Lock, Mail, Monitor, PenLine, Pencil,
   Download, Phone, Plus, Search, Settings, Share2, ShieldPlus, SquareCheck, SquareKanban, Star, Table2, Trash2, Upload, User, UserPlus,
-  Users, X,
+  Users, X, Car, CreditCard, Heart, Home, MessageSquare, PawPrint, Plane, Scale, Shield,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import {
@@ -1399,6 +1399,47 @@ function ProductsTabs({ active, children }: { active: string; children: ReactNod
   );
 }
 
+/** Stepper of the tender wizard: six steps as in the app. */
+function TenderSteps({ at }: { at: number }) {
+  const icons = [FileText, MessageSquare, Car, CreditCard, ChevronDown, Mail];
+  return (
+    <div className="mb-1.5 flex items-center">
+      {icons.map((I, k) => (
+        <span key={k} className="flex flex-1 items-center last:flex-none">
+          <span
+            className={cn(
+              "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
+              k < at ? "border-finly-navy bg-finly-navy text-white" : k === at ? "border-finly-navy text-finly-navy" : "border-black/30 text-black/45",
+            )}
+          >
+            {k < at ? <Check className="h-2.5 w-2.5" /> : <I className="h-2 w-2" />}
+          </span>
+          {k < icons.length - 1 && <span className={cn("mx-1 h-px flex-1", k < at ? "bg-finly-navy" : "bg-black/20")} />}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function TenderWizard({ at, children }: { at: number; children: ReactNode }) {
+  return (
+    <Dossier tab="Produkte">
+      <p className="mb-1 text-[8.5px] font-semibold">Neue Ausschreibung</p>
+      <TenderSteps at={at} />
+      <Card>{children}</Card>
+    </Dossier>
+  );
+}
+
+const insurers = [
+  ["Versicherer A", "offerten@versicherer-a.ch"],
+  ["Versicherer B", "motor@versicherer-b.ch"],
+  ["Versicherer C", "offerte@versicherer-c.ch"],
+  ["Versicherer D", "info@versicherer-d.ch"],
+  ["Versicherer E", "info@versicherer-e.ch"],
+  ["Versicherer F", "info@versicherer-f.ch"],
+];
+
 function TenderFlow() {
   const offers = [
     ["Versicherer A", "CHF 412.40"],
@@ -1407,56 +1448,252 @@ function TenderFlow() {
   ];
   return (
     <>
+      {/* 0. New tender: pick the line of business */}
       <Scene i={0}>
-        <ProductsTabs active="Ausschreibungen">
-          <p className="mb-1 flex justify-end">
-            <LilacButton icon={Plus} click>
-              Ausschreibung
-            </LilacButton>
-          </p>
-          <Table cols="0.8fr 1.1fr 1fr 0.9fr 0.9fr" tools={<TableTools />} head={["Status", "Sparte", "Prämienzahlung", "Beginn", "Ablauf"]} rows={[["Keine Einträge", "", "", "", ""]]} />
-        </ProductsTabs>
+        <Dossier tab="Produkte">
+          <p className="mb-1.5 text-[8.5px] font-semibold">Neue Ausschreibung</p>
+          <div className="grid grid-cols-3 gap-1.5">
+            {[
+              [Car, "Auto"],
+              [Home, "Haus"],
+              [Shield, "Haftpflicht"],
+              [Scale, "Rechtsschutz"],
+              [Plane, "Reise"],
+              [PawPrint, "Tier"],
+              [Heart, "Gesundheit"],
+            ].map(([I, t], k) => {
+              const Icon = I as typeof Car;
+              return (
+                <span
+                  key={t as string}
+                  className={cn(
+                    "relative flex flex-col items-center gap-0.5 rounded-md border py-2 text-[7px]",
+                    k === 0 ? "border-finly-navy bg-white text-finly-navy" : "border-transparent bg-black/15 text-black/45",
+                  )}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {t as string}
+                  {k === 0 && <NextClick />}
+                </span>
+              );
+            })}
+          </div>
+        </Dossier>
       </Scene>
 
+      {/* 1. Contract data, filled from the customer and the vehicle */}
       <Scene i={1}>
-        <ProductsTabs active="Ausschreibungen">
-          <Table
-            cols="0.8fr 1.1fr 1fr 0.9fr 0.9fr"
-            tools={<TableTools />}
-            head={["Status", "Sparte", "Prämienzahlung", "Beginn", "Ablauf"]}
-            rows={[
-              [
-                <T key="s"><Badge tone="green">Offen</Badge></T>,
-                <T key="p" f={0.6}><Badge tone="lilac">Haushalt</Badge></T>,
-                <T key="z" f={1.2}>jährlich</T>,
-                <T key="b" f={1.8}>01.04.2027</T>,
-                <T key="a" f={2.4}>31.03.2030</T>,
-              ],
-            ]}
-          />
-          <Toast f={3}>Ausschreibung an 3 Anbieter</Toast>
-        </ProductsTabs>
+        <TenderWizard at={0}>
+          <p className="mb-1.5 rounded-[3px] bg-finly-lilac/70 px-1.5 py-1 text-[6px]">
+            <b>Wähle ein Fahrzeug aus</b> · Die Ausschreibung wird mit den bestehenden Daten ausgefüllt.
+            <Field label="Fahrzeug auswählen *" select className="mt-1">
+              <T>VW Golf 1.5 TSI</T>
+            </Field>
+          </p>
+          <p className="mb-1 text-[8px] font-semibold">Allgemeine Vertragsdaten</p>
+          <div className="grid grid-cols-[2fr_0.6fr_0.7fr_1.3fr] gap-1">
+            <Field label="Strasse *"><T f={0.5}>Seestrasse</T></Field>
+            <Field label="Nr. *"><T f={0.5}>12</T></Field>
+            <Field label="PLZ *"><T f={0.5}>8002</T></Field>
+            <Field label="Ort *"><T f={0.5}>Zürich</T></Field>
+          </div>
+          <div className="mt-1 grid grid-cols-3 gap-1">
+            <Field label="Beginn"><T f={1.2}>01.04.2027</T></Field>
+            <Field label="Laufzeit" select><T f={1.6}>3 Jahre</T></Field>
+            <Field label="Ablauf"><T f={1.8}>01.04.2030</T></Field>
+            <Field label="Sprache" select><T f={2.2}>Deutsch</T></Field>
+            <Field label="Zahlungsweise" select><T f={2.5}>Jährlich</T></Field>
+          </div>
+          <p className="mt-1.5 flex justify-end">
+            <NavyButton click>Weiter →</NavyButton>
+          </p>
+        </TenderWizard>
       </Scene>
 
+      {/* 2. Coverage */}
       <Scene i={2}>
-        <ProductsTabs active="Offerten">
-          <Table
-            cols="0.3fr 1.1fr 0.9fr 0.8fr 0.9fr 0.9fr"
-            tools={<TableTools />}
-            head={["", "Anbieter", "Sparte", "Status", "Prämie", "Ersteller"]}
-            rows={offers.map(([a, p], k) => [
-              <span key="c" className="block h-2 w-2 rounded-[2px] border border-black/40" />,
-              <T key="a" f={k * 0.7}>{a}</T>,
-              <Badge key="s" tone="lilac">Haushalt</Badge>,
-              <Badge key="st">Offen</Badge>,
-              p,
-              "sara@finpath.ch",
-            ])}
-          />
-        </ProductsTabs>
+        <TenderWizard at={3}>
+          <p className="mb-1 text-[8px] font-semibold">Deckungswunsch</p>
+          <p className="flex items-center gap-1.5 text-[6.5px]">
+            Deckung
+            <span className="relative h-1 w-16 rounded-full bg-black/15">
+              <span className="absolute -top-[2px] left-1/2 h-2 w-2 rounded-full bg-finly-gold" />
+            </span>
+            Preis
+          </p>
+          <p className="mt-1 flex gap-2 text-[6.5px]">
+            {["Keine Kasko", "Teilkasko", "Vollkasko"].map((t) => (
+              <span key={t} className="flex items-center gap-0.5">
+                <span className={cn("h-2 w-2 rounded-full border border-finly-navy", t === "Teilkasko" && "border-[3px]")} />
+                {t}
+              </span>
+            ))}
+          </p>
+          <p className="mt-1 flex gap-2 text-[6.5px]">
+            <span className="flex items-center gap-0.5">
+              <span className="h-2 w-3.5 rounded-full bg-finly-navy" /> Grobfahrlässigkeit
+            </span>
+            <span className="flex items-center gap-0.5">
+              <span className="h-2 w-3.5 rounded-full bg-black/15" /> Bonusschutz
+            </span>
+          </p>
+          <div className="mt-1.5 grid grid-cols-2 gap-1">
+            <Field label="Selbstbehalt" select><T f={0.6}>CHF 500</T></Field>
+            <Field label="Selbstbehalt unter 25" select>CHF 1&apos;000</Field>
+          </div>
+          <p className="mt-1.5 mb-0.5 text-[7px] font-semibold">Erweiterungen</p>
+          <div className="grid grid-cols-2 gap-x-2 text-[6.5px]">
+            {["Assistance · Europa", "Parkschaden", "Glasbruch Plus", "Persönliche Effekte"].map((t, k) => (
+              <T key={t} f={1 + k * 0.4} className="flex items-center gap-0.5 py-[2px]">
+                <Check className="h-2 w-2 text-finly-navy" /> {t}
+              </T>
+            ))}
+          </div>
+          <p className="mt-1 flex justify-end">
+            <NavyButton click>Weiter →</NavyButton>
+          </p>
+        </TenderWizard>
       </Scene>
 
+      {/* 3. Choose the insurers */}
       <Scene i={3}>
+        <TenderWizard at={4}>
+          <p className="mb-1 text-[8px] font-semibold">Auswahl Gesellschaften</p>
+          <div className="grid grid-cols-3 gap-1">
+            {insurers.map(([n, m], k) => {
+              const card = (
+                <span className="block rounded-[4px] border border-finly-navy/60 px-1 py-1.5 text-center">
+                  <span className="block text-[7.5px]">{n}</span>
+                  <span className="block truncate text-[5px] text-black/50">{m}</span>
+                </span>
+              );
+              return k < 3 ? (
+                <T key={n} f={0.5 + k * 0.5} className="block rounded-[4px] bg-finly-lilac">
+                  {card}
+                </T>
+              ) : (
+                <span key={n}>{card}</span>
+              );
+            })}
+          </div>
+          <p className="mt-1.5 flex items-center justify-between gap-1 border-t border-black/10 pt-1 text-[6px]">
+            <span>
+              <b>Automatische Auslesung von Offerten</b> · hochgeladene Offerten liest die KI aus (Fahrzeug)
+            </span>
+            <T f={2.2} className="h-2 w-3.5 shrink-0 rounded-full bg-finly-navy" />
+          </p>
+          <p className="mt-1 flex justify-end">
+            <NavyButton click>Weiter →</NavyButton>
+          </p>
+        </TenderWizard>
+      </Scene>
+
+      {/* 4. Send: deadline, documents, notes */}
+      <Scene i={4}>
+        <TenderWizard at={5}>
+          <p className="mb-1 text-[8px] font-semibold">Versand</p>
+          <div className="grid grid-cols-2 gap-1.5">
+            <div>
+              <p className="text-[6.5px]">Frist für Offerierung</p>
+              <Field label="Datum" className="mt-0.5 w-20"><T>15.03.2027</T></Field>
+              <p className="mt-1 text-[6.5px] font-semibold">Dokumente</p>
+              <span className="mt-0.5 block rounded-[3px] border border-dashed border-black/30 p-1 text-[5.5px] text-black/55">
+                <T f={0.8} className="flex items-center gap-0.5 text-black/80">
+                  <FileText className="h-2 w-2" /> Fahrzeugausweis.pdf
+                </T>
+                <T f={1.2} className="flex items-center gap-0.5 text-black/80">
+                  <FileText className="h-2 w-2" /> Police-bisher.pdf
+                </T>
+              </span>
+            </div>
+            <div>
+              <p className="text-[6.5px] font-semibold">Anmerkungen</p>
+              <Field label="Anmerkungen für alle Anbieter" className="mt-0.5">
+                <T f={1.6}>Bitte mit Bonusschutz offerieren.</T>
+              </Field>
+            </div>
+          </div>
+          <p className="mt-1.5 flex justify-end">
+            <NavyButton click>Erstellen ✓</NavyButton>
+          </p>
+          <Toast f={2.4}>Ausschreibung an 3 Anbieter gesendet</Toast>
+        </TenderWizard>
+      </Scene>
+
+      {/* 5. What the insurer receives */}
+      <Scene i={5}>
+        <div className="flex h-full min-h-[300px] flex-col bg-[#eef0f8] p-2">
+          <p className="mb-1 flex items-center gap-1 text-[7px] text-black/60">
+            <Mail className="h-2.5 w-2.5" /> Posteingang Versicherer A
+          </p>
+          <div className="mx-auto w-full max-w-[290px] rounded-lg bg-[#f3f4f6] p-3 text-[6.5px] text-[#334155] shadow">
+            <p className="mb-1.5 text-center text-[9px] font-semibold text-black">Einladung: Offerte einreichen</p>
+            <p>Guten Tag,</p>
+            <p className="mt-1">
+              Sie wurden von einem Finanzberater eingeladen, eine <b>Versicherungsofferte</b> über <b>Finly</b> einzureichen.
+            </p>
+            <p className="mt-1">
+              Die Anfrage betrifft <b>{C}</b> und das Fahrzeug <b>VW Golf 1.5 TSI</b>.
+            </p>
+            <p className="relative mt-1.5 w-fit font-semibold text-finly-navy underline">
+              Jetzt Offerte hochladen →
+              <NextClick />
+            </p>
+            <p className="mt-1.5 text-[5.5px] text-black/45">Automatisch im Auftrag des Beraters versendet.</p>
+          </div>
+        </div>
+      </Scene>
+
+      {/* 6. Insurer portal: details, upload, comments */}
+      <Scene i={6}>
+        <div className="flex h-full min-h-[300px] flex-col bg-[#f4f5fb]">
+          <p className="bg-finly-navy px-2 py-1 text-[9px] font-semibold text-white">Finly</p>
+          <div className="space-y-1.5 p-2">
+            <Card>
+              <p className="text-[9px] font-semibold">Offertenanfrage</p>
+              <p className="mt-0.5 text-[6.5px]">
+                <b>Anbieter:</b> <Badge tone="lilac">Versicherer A</Badge> · <b>Status:</b> <Badge>Offen</Badge>
+              </p>
+              <p className="text-[6.5px]">
+                <b>Notizen:</b> Bitte mit Bonusschutz offerieren.
+              </p>
+            </Card>
+            <Card>
+              <p className="flex items-center gap-1 text-[8px] font-semibold">
+                Ausschreibungsdetails <Badge tone="teal">Auto</Badge>
+              </p>
+              <div className="mt-0.5 grid grid-cols-3 gap-x-1 text-[6px]">
+                <span><b>Versicherungsnehmerin:</b> {C}</span>
+                <span><b>Beginn:</b> 01.04.2027</span>
+                <span><b>Offertenfrist:</b> 15.03.2027</span>
+                <span><b>Kasko:</b> Teilkasko</span>
+                <span><b>Selbstbehalt:</b> CHF 500</span>
+                <span><b>Fahrzeug:</b> VW Golf 1.5 TSI</span>
+              </div>
+            </Card>
+            <Card>
+              <p className="text-[8px] font-semibold">Offerte hochladen</p>
+              <Field label="Wähle die Offerte zum Hochladen" className="mt-1">
+                <T>Offerte-Versicherer-A.pdf</T>
+              </Field>
+              <p className="mt-1">
+                <NavyButton click className="w-full justify-center">
+                  Hochladen
+                </NavyButton>
+              </p>
+            </Card>
+            <Card>
+              <p className="text-[8px] font-semibold">Kommentare</p>
+              <p className="mt-0.5 rounded-[3px] border border-black/15 px-1 py-0.5 text-[6px]">
+                <T f={1.4}>Bonusschutz ist in der Offerte enthalten.</T>
+              </p>
+            </Card>
+          </div>
+        </div>
+      </Scene>
+
+      {/* 7. Offers come back: accept the best one */}
+      <Scene i={7}>
         <ProductsTabs active="Offerten">
           <Table
             cols="0.3fr 1.1fr 0.9fr 0.8fr 0.9fr 0.9fr"
@@ -1471,7 +1708,7 @@ function TenderFlow() {
                 <span key="c" className="block h-2 w-2 rounded-[2px] border border-black/40" />
               ),
               a,
-              <Badge key="s" tone="lilac">Haushalt</Badge>,
+              <Badge key="s" tone="teal">Auto</Badge>,
               k === 1 ? <T key="st" f={0.8}><Badge tone="green">Angenommen</Badge></T> : <Badge key="st">Offen</Badge>,
               p,
               "sara@finpath.ch",
@@ -1483,7 +1720,8 @@ function TenderFlow() {
         </ProductsTabs>
       </Scene>
 
-      <Scene i={4}>
+      {/* 8. Application from the accepted offer */}
+      <Scene i={8}>
         <ProductsTabs active="Anträge">
           <Table
             cols="1fr 0.9fr 0.9fr 1fr 0.9fr"
@@ -1493,7 +1731,7 @@ function TenderFlow() {
               [
                 <T key="n">neu</T>,
                 <T key="s" f={0.6}><Badge>Offen</Badge></T>,
-                <Badge key="p" tone="lilac">Haushalt</Badge>,
+                <Badge key="p" tone="teal">Auto</Badge>,
                 <Badge key="a" tone="grape">Versicherer B</Badge>,
                 "01.04.2027",
               ],
@@ -2608,7 +2846,7 @@ export const appFlows = {
   einnahmen: { path: "app.finpath.ch · Einnahmen · Rechnungen", body: <InvoiceFlow /> },
   courtagen: { path: "app.finpath.ch · Einnahmen · Rechnungen und Reporting", body: <CommissionFlow />, n: 9 },
   policen: { path: "app.finpath.ch · Verwaltung · Anträge", body: <PolicyFlow /> },
-  ausschreibung: { path: "app.finpath.ch · Kunden · Produkte", body: <TenderFlow /> },
+  ausschreibung: { path: "app.finpath.ch · Kunden · Ausschreibung und Versicherer-Ansicht", body: <TenderFlow />, n: 9 },
   leads: { path: "app.finpath.ch · Leads", body: <LeadsFlow /> },
   dossier: { path: "app.finpath.ch · Kunden", body: <DossierFlow /> },
   beratungen: { path: "app.finpath.ch · Beratungen", body: <ConsultationsFlow /> },
