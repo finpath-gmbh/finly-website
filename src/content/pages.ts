@@ -6,7 +6,7 @@
 /* ------------------------------ Roadmap ------------------------------ */
 
 export const roadmapMeta = {
-  title: "Roadmap",
+  title: "Roadmap: neue Funktionen für Finanzberater",
   description: "Wo Finly heute steht und was als Nächstes kommt: verfügbare Funktionen, laufende Entwicklung und geplante Erweiterungen.",
 };
 
@@ -57,13 +57,13 @@ export const roadmap = {
 /* ------------------------------ Partner ------------------------------ */
 
 export const pricingMeta = {
-  title: "Preise",
+  title: "Preise: CRM für Versicherungsbroker ab CHF 0",
   description:
     "Finly-Lizenzen pro Berater: Gratis, Self-Service, Support und Support Plus. Dazu Einrichtung, Finly Live und Zusatzdienste. Alle Preise exkl. MWST.",
 };
 
 export const partnerMeta = {
-  title: "Partnerprogramm",
+  title: "Partnerprogramm für unabhängige Broker",
   description:
     "Das Finpath-Partnerprogramm für unabhängige Broker: System, Marketing, KI-Einrichtung inklusive Datenschutz und Innendienst. In Vorbereitung.",
 };

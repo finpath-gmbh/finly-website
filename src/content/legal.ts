@@ -22,16 +22,16 @@ export const impressumRows = [
 export const impressumNote =
   "Für die Inhalte verlinkter Websites sind ausschliesslich deren Betreiber verantwortlich. Alle Bilder der Software zeigen Beispieldaten.";
 
-export const legalDraftNote = "Entwurf vom 19.12.2026. Vor der Veröffentlichung rechtlich prüfen lassen.";
+export const legalDraftNote = "Vorläufige Fassung vom 19.12.2026. Die definitive Fassung folgt.";
 
 /* ------------------------------ AGB ------------------------------ */
 
 export const agbMeta = {
-  title: "AGB",
+  title: "AGB für das CRM Finly",
   description: "Allgemeine Geschäftsbedingungen der Finpath GmbH für die Nutzung der Software Finly.",
 };
 
-export const agbVersion = "Entwurf 0.1 · Stand: 19.12.2026";
+export const agbVersion = "Vorläufige Fassung 0.1 · Stand: 19.12.2026";
 
 export const agbSections: { title: string; html: string }[] = [
   {

@@ -11,7 +11,7 @@ export function LegalPage({ eyebrow, title, children }: { eyebrow: string; title
   );
 }
 
-/** Visible placeholder for content that is still missing. */
-export function Todo({ children }: { children: ReactNode }) {
-  return <p className="rounded-2xl border border-brand-gold bg-brand-gold-soft p-5 text-sm font-medium">TODO: {children}</p>;
+/** Highlighted note above a legal text, e.g. that it is a preliminary version. */
+export function Notice({ children }: { children: ReactNode }) {
+  return <p className="rounded-2xl border border-brand-gold bg-brand-gold-soft p-5 text-sm font-medium">{children}</p>;
 }

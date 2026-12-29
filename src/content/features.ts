@@ -11,6 +11,8 @@ export interface Feature {
   icon: string;
   group: "Beraten" | "Verwalten" | "Organisieren";
   title: string;
+  /** Page title for search engines: says what it is and for whom, also without the context of the site. */
+  metaTitle: string;
   short: string;
   intro: string;
   view: ViewName;
@@ -32,6 +34,7 @@ export const features: Feature[] = [
     icon: "ClipboardList",
     group: "Beraten",
     title: "Bedarfsanalyse",
+    metaTitle: "Digitale Bedarfsanalyse für Finanzberater",
     short: "Ein geführtes Gespräch in 10 Schritten. Was ihr erfasst, landet direkt im Kundendossier.",
     intro:
       "Die Bedarfsanalyse führt dich Schritt für Schritt durch das Kundengespräch, ohne Papier und ohne doppelte Eingabe.",
@@ -56,6 +59,7 @@ export const features: Feature[] = [
     icon: "Users",
     group: "Beraten",
     title: "Kundendossier",
+    metaTitle: "Digitales Kundendossier für Versicherungsbroker",
     short: "Alles über eine Kundin an einem Ort: Profil, Produkte, Zahlen, Ziele, Dokumente und Analysen.",
     intro:
       "Alles zu einer Kundin oder einem Haushalt an einem Ort, von der Krankenkasse bis zum Mandat.",
@@ -80,6 +84,7 @@ export const features: Feature[] = [
     icon: "UserPlus",
     group: "Beraten",
     title: "Leads",
+    metaTitle: "Leads verwalten für Finanz- und Versicherungsberater",
     short: "Interessenten mit Quelle erfassen, zuweisen und nachfassen, auch unterwegs auf dem Handy.",
     intro:
       "Jeder Kontakt wird zum Lead mit Status und zuständigem Berater. Wird er Kunde, wandern alle Angaben mit.",
@@ -104,6 +109,7 @@ export const features: Feature[] = [
     icon: "Presentation",
     group: "Beraten",
     title: "Advisely",
+    metaTitle: "Advisely: VVG- und Vorsorgevergleiche für Berater",
     status: "Beta · in jeder Lizenz",
     short: "Interaktive Beratung mit automatischen Vergleichen für Krankenzusatz (VVG) und Vorsorgepolicen (3a/3b).",
     intro:
@@ -129,6 +135,7 @@ export const features: Feature[] = [
     icon: "Share2",
     group: "Beraten",
     title: "Peerly: Empfehlungen",
+    metaTitle: "Peerly: Kundenempfehlungen für Finanzberater",
     // Fynn 19.12.2026: Peerly ist für Lizenznehmer verfügbar.
     short: "Deine Kunden empfehlen dich direkt aus dem Beratungsbericht weiter, per WhatsApp oder Mail.",
     intro:
@@ -154,6 +161,7 @@ export const features: Feature[] = [
     icon: "FileSignature",
     group: "Verwalten",
     title: "Mandate und digitale Unterschrift",
+    metaTitle: "Maklermandat digital unterschreiben",
     short: "Maklermandat digital unterschreiben und Mandatsprivilegien pro Versicherer festhalten.",
     intro:
       "Das Maklermandat ist Teil der Analyse. Die Kundin unterschreibt auf dem Handy, die Dokumente liegen danach im Dossier.",
@@ -178,6 +186,7 @@ export const features: Feature[] = [
     icon: "Send",
     group: "Verwalten",
     title: "Ausschreibungen und Offerten",
+    metaTitle: "Ausschreibungen und Offerten für Versicherungsbroker",
     short: "Ausschreibung aus dem Dossier, Offerten direkt von den Versicherern, dann der Antrag.",
     intro:
       "Finly füllt die Ausschreibung aus dem Dossier aus. Die Versicherer erhalten einen Link und laden ihre Offerte direkt hoch.",
@@ -202,6 +211,7 @@ export const features: Feature[] = [
     icon: "ShieldCheck",
     group: "Verwalten",
     title: "Anträge und Policen",
+    metaTitle: "Anträge und Policen verwalten für Versicherungsbroker",
     status: "KI-Unterstützung in Beta",
     short: "Anträge und Policen mit Ablauf, Kündigungsrecht und Prämie, mit automatischen Aufgaben. KI-Unterstützung in Beta.",
     intro:
@@ -228,6 +238,7 @@ export const features: Feature[] = [
     icon: "SquareKanban",
     group: "Organisieren",
     title: "Aufgaben",
+    metaTitle: "Aufgaben und Kanban-Board für Beratungsbüros",
     short: "Persönliche und Team-Aufgaben als Tabelle oder Kanban-Board, mit gespeicherten Ansichten.",
     intro:
       "Alles wird zur Aufgabe, verknüpft mit Kunde und Berater, als Tabelle oder Kanban.",
@@ -252,6 +263,7 @@ export const features: Feature[] = [
     icon: "FolderOpen",
     group: "Organisieren",
     title: "Dokumente und Vorlagen",
+    metaTitle: "Kundendokumente und PDF-Vorlagen für Broker",
     short: "Dateien pro Kunde in Ordnern, dazu eigene PDF-Vorlagen, vorausgefüllt mit Kundendaten.",
     intro:
       "Jeder Kunde hat seine Ablage direkt im CRM. Die Suche findet jedes Dokument, die Vorschau öffnet es sofort.",
@@ -276,6 +288,7 @@ export const features: Feature[] = [
     icon: "Coins",
     group: "Verwalten",
     title: "Provisionen und Courtagen",
+    metaTitle: "Courtagen und Provisionen pro Berater abrechnen",
     short: "Courtagen pro Police erwartet und erhalten, sauber aufgeteilt auf jeden Berater und jede Rolle.",
     intro:
       "Pro Police siehst du, welche Vergütung erwartet wird und wer beteiligt ist. Das Reporting zeigt das ganze Unternehmen.",
@@ -300,6 +313,7 @@ export const features: Feature[] = [
     icon: "BarChart3",
     group: "Verwalten",
     title: "Reporting und FINMA",
+    metaTitle: "Reporting und FINMA-Bericht für Broker",
     short: "FINMA-Bericht als Entwurf, dazu Auswertungen zu Kunden, Policen und Einnahmen.",
     intro:
       "Auswertungen aus deinen Daten in Finly, dazu der FINMA-Bericht als Entwurf. Du prüfst die Zahlen vor der Meldung.",
@@ -324,6 +338,7 @@ export const features: Feature[] = [
     icon: "Receipt",
     group: "Organisieren",
     title: "Einnahmen und Abrechnung",
+    metaTitle: "Honorare und QR-Rechnungen für Finanzberater",
     short: "Honorare per QR-Rechnung, Einnahmen im Blick und erwartete Abrechnungen pro Police.",
     intro:
       "Einnahmen, Rechnungen und erwartete Abrechnungen im Blick. Die KI erstellt Rechnungen und gleicht monatlich mit dem E-Banking ab.",
@@ -348,6 +363,7 @@ export const features: Feature[] = [
     icon: "Lock",
     group: "Organisieren",
     title: "Teams und Rollen",
+    metaTitle: "Teams, Rollen und Rechte im Beratungsbüro",
     short: "Ein Arbeitsbereich pro Büro, Teams und Unterteams, Rollen für Berater und Innendienst.",
     intro:
       "Bilde dein Büro mit Teams und Rollen ab. Jede Person sieht, was sie für ihre Arbeit braucht.",
@@ -372,6 +388,7 @@ export const features: Feature[] = [
     icon: "SquarePen",
     group: "Organisieren",
     title: "Pages: euer Büro-Wiki",
+    metaTitle: "Pages: das Wiki für dein Beratungsbüro",
     short: "Abläufe, Checklisten und Vorlagen für das Team direkt in Finly festhalten.",
     intro:
       "Abläufe und Regeln dort aufschreiben, wo ihr arbeitet.",
@@ -413,7 +430,7 @@ export function relatedFeatures(feature: Feature) {
 }
 
 export const featuresMeta = {
-  title: "Funktionen",
+  title: "Funktionen: CRM für Finanz- und Versicherungsberater",
   description:
     "Alle Funktionen von Finly im Überblick: Bedarfsanalyse, Advisely, Peerly, Kundendossier, Leads, Mandate, Ausschreibungen, Policen, Courtagen, Reporting, Aufgaben, Dokumente und Teams.",
 };
