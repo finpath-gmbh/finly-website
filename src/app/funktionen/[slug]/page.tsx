@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/funktionen/[slug]
   const { slug } = await params;
   const feature = getFeature(slug);
   if (!feature) return {};
-  return pageMetadata({ title: `${feature.title} in Finly`, description: feature.short }, `/funktionen/${feature.slug}`);
+  return pageMetadata({ title: feature.metaTitle, description: feature.short }, `/funktionen/${feature.slug}`);
 }
 
 export default async function FeaturePage({ params }: PageProps<"/funktionen/[slug]">) {
